@@ -1,0 +1,143 @@
+# Request targets via ci/<targets>/<name> or workflow_dispatch (all, linux, windows or macos).
+# Request every release-blocking target for each release candidate.
+# Tested systems: Linux x86_64 (kernel 7.3, glibc 2.44); Windows 11 x64 build 26200; macOS 27 on Apple silicon; Rust 1.100.1.
+# Linux: the pinned Arch container provides glibc 2.44 on ubuntu-26.04 (host glibc 2.43); it uses the hosted kernel.
+# Windows: windows-2025-vs2026 runs Server 2025 x64 build 26100, the closest hosted x64 image to Windows 11 build 26200.
+# Compiler patch parity is not established. The hosted job does not establish support for Windows Server.
+# macOS: xcode-27 runs macOS 27.0.1 arm64 with full Xcode instead of the command-line tools SDK.
+# Hosted jobs download tools and locked crates. The native tests described by CX-TEST-HERMETIC use local inputs and build offline.
+name: Selected source checks
+on:
+  push:
+    branches: ["ci/**"]
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "all, linux, windows or macos"
+        type: choice
+        options: [all, linux, windows, macos]
+        default: all
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}-${{ inputs.targets }}
+  cancel-in-progress: true
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+defaults:
+  run:
+    shell: bash
+jobs:
+  linux:
+    env:
+      UV_SHA: 5acfd9177cfecf0bf87578f059728215ccc884388988f55f7a65041b57387d91
+    timeout-minutes: 90
+    name: Indexed sources (ubuntu-26.04)
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'linux')) ||
+      (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/linux/')))
+    runs-on: ubuntu-26.04
+    container: archlinux@sha256:97119fd9e21219b02b3c14ba256c9d3c0d031d07fc26c836c41ed793beeb5b74
+    steps: &check
+      - name: Prepare Arch checkout tools
+        if: runner.os == 'Linux'
+        run: |
+          echo "Server = https://archive.archlinux.org/repos/2026/11/08/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
+          for attempt in {1..6}; do
+            if pacman -Sy --noconfirm --needed git jq base-devel rustup tar; then break; fi
+            if [[ $attempt == 6 ]]; then
+              echo '::error::Could not install the checkout tools. No source check ran. Check the Arch archive mirror before restarting the job.'
+              exit 1
+            fi
+            echo "::warning::Checkout tools unavailable on attempt $attempt/6. Retrying in 30 seconds."
+            sleep 30
+          done
+          libc=$(getconf GNU_LIBC_VERSION)
+          echo "::notice::$(uname -m) $libc"
+          [[ $(uname -m) == x86_64 && $libc == 'glibc 2.44' ]] || { echo '::error::Linux target unexamined. Use the pinned x86_64 image with glibc 2.44.'; exit 1; }
+      - name: Check macOS preview image
+        if: runner.os == 'macOS'
+        run: |
+          version=$(sw_vers -productVersion)
+          echo "::notice::$(uname -m) macOS $version ($(sw_vers -buildVersion))"
+          if [[ $(uname -m) != arm64 ]] || ! awk -F. '$1 == 27 && ($2 > 0 || $3 >= 1) {ok=1} END {exit !ok}' <<< "$version"; then
+            echo '::error::macOS target unexamined. Use an arm64 macOS 27 image at 27.0.1 or later.'
+            exit 1
+          fi
+      - name: Check Windows image
+        if: runner.os == 'Windows'
+        run: |
+          version=$(cmd //c ver | tr -d '\r')
+          echo "::notice::$ImageOS $ImageVersion $RUNNER_ARCH $version"
+          [[ $RUNNER_ARCH == X64 && $version =~ 10\.0\.26100\.[0-9]+ ]] || { echo '::error::Windows target unexamined. Use the pinned x64 Windows Server image, build 10.0.26100.'; exit 1; }
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: critx-guidelines
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: CritX-AI/ReGen
+          ref: v2.1.1
+          path: regen
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867 # v7.1.6
+        id: uv
+        with:
+          version: '0.13.8'
+          checksum: ${{ env.UV_SHA }}
+          enable-cache: false
+      - name: Select native Python
+        id: python
+        run: |
+          uv venv --managed-python --python 3.14.0 "$RUNNER_TEMP/venv"
+          if [[ $RUNNER_OS == Windows ]]; then bin=Scripts; else bin=bin; fi
+          echo "$RUNNER_TEMP/venv/$bin" >> "$GITHUB_PATH"
+      - name: Install pinned ReGen
+        working-directory: critx-guidelines
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 install --locked --path ../regen/crates/regen-cli --root "$RUNNER_TEMP/tools"
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+      - name: Verify offline sources and compare the complete guide with two HEAD builds
+        working-directory: critx-guidelines
+        run: |
+          if [[ ! -e public ]]; then regen run --root .; fi
+          python ci/verify_sources.py --guide public
+      - name: Check indexed policy sources
+        working-directory: critx-guidelines
+        run: |
+          jq -ebr '
+            [.records, .chapters, .release_policy, .profiles, .lints, .checks, .schemas,
+             .upstream.file, .upstream.licence_file, .upstream.decisions] | .. | strings |
+            if test("^[A-Za-z0-9_./-]+\\z") and (split("/") | all(. != "" and . != "." and . != ".."))
+            then . else error("Invalid path in guidelines.json. Use a relative policy source path.") end
+          ' guidelines.json | while IFS= read -r path; do
+            if [[ ! -f $path ]]; then
+              echo "::error file=guidelines.json::Indexed source missing. Restore the file or correct its entry: ${path:0:256}"
+              exit 1
+            fi
+          done
+
+  macos:
+    env:
+      UV_SHA: 6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558
+    timeout-minutes: 90
+    name: Indexed sources (xcode-27)
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'macos')) ||
+      (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/macos/')))
+    runs-on: xcode-27
+    steps: *check
+
+  windows:
+    env:
+      UV_SHA: 529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8
+    timeout-minutes: 90
+    name: Indexed sources (windows-2025-vs2026)
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'windows')) ||
+      (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/windows/')))
+    runs-on: windows-2025-vs2026
+    steps: *check

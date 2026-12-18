@@ -1,0 +1,356 @@
+{
+  "format": "critx.assurance-case/2",
+  "case": {
+    "id": "critx-guidelines",
+    "title": "CritX development guidelines assurance case",
+    "subject": "The CritX development guidelines, version 1.2.1, as bound by cert-input.json",
+    "root_goal": "G1",
+    "revision": {
+      "number": 93,
+      "predecessor_sha256": "sha256:8d87a50dd061e435064ec0d865a0c455b7d1c8e5963d61f9a3f52d7a113f1e27"
+    },
+    "modules": []
+  },
+  "nodes": [
+    {
+      "id": "G1",
+      "kind": "goal",
+      "statement": "The selected guidelines match the frozen Microsoft pins and notice, preserve the governing criteria with the planned release expectations, pass the schema, ID and reference checks and yield identical guide trees in two local builds.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "design_goal"
+    },
+    {
+      "id": "C1",
+      "kind": "context",
+      "statement": "The index, policies, profiles, chapters, schemas, lint baseline, upstream pin and rendering inputs selected in cert-input.json.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "A1",
+      "kind": "assumption",
+      "statement": "The pinned examiner, source verifier and ReGen ran as documented. The final inventory and the assessment selection bind the same originals by key, length and SHA-256 except for this case and the assessment and double-build records under renewal.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "S1",
+      "kind": "strategy",
+      "statement": "Compare the selected policy and schema roles with the frozen 1.2.0 baseline, allowing only the planned version and status changes. Check the local Microsoft sources against those pins, examine the records and compare two clean guide builds.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "C2",
+      "kind": "context",
+      "statement": "The build comparison covers the complete local output, including agent text and assets. Semantic fidelity and comparison with published bytes are outside its scope (GAPS.md, row 5).",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G2",
+      "kind": "goal",
+      "statement": "The local Microsoft text matches the frozen digest, the index and adoption record agree on the pinned commit, every cited rule anchor resolves and the Microsoft MIT notice is intact.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "design_goal"
+    },
+    {
+      "id": "Sn1",
+      "kind": "solution",
+      "statement": "The local copy of the Microsoft Pragmatic Rust Guidelines, identified by SHA-256.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "upstream/microsoft-pragmatic-rust-guidelines.txt",
+        "sha256": "sha256:e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn2",
+      "kind": "solution",
+      "statement": "The MIT license text naming Microsoft Corporation.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "upstream/LICENSE-MIT-microsoft.txt",
+        "sha256": "sha256:7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn6",
+      "kind": "solution",
+      "statement": "The policy index names the Microsoft commit, the text digest and the paths to the text and notice.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "guidelines.json",
+        "sha256": "sha256:15458755315fe16f42ef2640ca0dda06f85dd72babfed7fa34636837e3fa812d",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CG1",
+      "kind": "goal",
+      "statement": "CG1 addressed by limiting G2 to local integrity. The text and notice match the pinned bytes and the cited anchors resolve. An independent retrieval from the Microsoft commit remains outside the claim.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "observed"
+    },
+    {
+      "id": "CG2",
+      "kind": "goal",
+      "statement": "CG2 addressed by comparing the proposed policy and schemas with the frozen 1.2.0 baseline independently of the self-assessment. All criteria and schema bindings remain intact except for the planned version and status expectations.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "observed"
+    },
+    {
+      "id": "G3",
+      "kind": "goal",
+      "statement": "The records in the indexed schema roles conform to their selected schemas.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "observed"
+    },
+    {
+      "id": "G4",
+      "kind": "goal",
+      "statement": "The selected definition IDs are unique across the policy and glossary. The examined goal references, chapter rule IDs and upstream anchors resolve.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "observed"
+    },
+    {
+      "id": "G5",
+      "kind": "goal",
+      "statement": "Two fresh local builds from the same rendering inputs produce byte-identical guide trees.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "observed"
+    },
+    {
+      "id": "Sn7",
+      "kind": "solution",
+      "statement": "The offline check matches the Microsoft text and commit pins to policy 1.2.0, resolves all 25 cited anchors and matches the Microsoft MIT license bytes. G2 concerns only these local checks. The same receipt reports 171 distinct definition IDs across the policy and glossary.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "evidence/source-verification.json",
+        "sha256": "sha256:de988749c9983d821822b162a4204795202aeddb294c32af8de2283aca6847ec",
+        "kind": "observed",
+        "dimension": "observed_execution",
+        "class": "technical_check",
+        "property": "The local Microsoft text matches the frozen digest, the index and adoption record agree on the pinned commit, every cited rule anchor resolves and the Microsoft MIT notice is intact. The selected definition IDs are unique across the policy and glossary."
+      }
+    },
+    {
+      "id": "Sn8",
+      "kind": "solution",
+      "statement": "The verifier compares all 30 criteria with the frozen policy and all eight schema roles, paths and digests with their baseline. Only the expected version and status change to 1.2.1 and release.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "evidence/source-verification.json",
+        "sha256": "sha256:de988749c9983d821822b162a4204795202aeddb294c32af8de2283aca6847ec",
+        "kind": "observed",
+        "dimension": "observed_execution",
+        "class": "technical_check",
+        "property": "The selected criteria and schemas preserve the 1.2.0 baseline except for the planned version and status expectations."
+      }
+    },
+    {
+      "id": "Sn3",
+      "kind": "solution",
+      "statement": "The schema rows pair each examined record with its schema. The case checks refer to the revision before Sn3, Sn4 and Sn5 were attached.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "evidence/assessment.json",
+        "sha256": "sha256:7a7f192525ace5725e32ab9e1d9fdf34592dd9bd548fcf92216be8e2fe5ef15f",
+        "kind": "observed",
+        "dimension": "schema_validated",
+        "class": "technical_check",
+        "property": "The records in the indexed schema roles conform to their selected schemas."
+      }
+    },
+    {
+      "id": "Sn4",
+      "kind": "solution",
+      "statement": "The same assessment reports ID uniqueness and checks goal references, chapter rule IDs, upstream anchors and headings.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "evidence/assessment.json",
+        "sha256": "sha256:7a7f192525ace5725e32ab9e1d9fdf34592dd9bd548fcf92216be8e2fe5ef15f",
+        "kind": "observed",
+        "dimension": "evidence_linked",
+        "class": "technical_check",
+        "property": "The examined IDs are unique and the examined goal references, chapter rule IDs and upstream anchors resolve."
+      }
+    },
+    {
+      "id": "Sn5",
+      "kind": "solution",
+      "statement": "The comparison cites the source assessment by digest and reports identical paths and file bytes for both fresh builds.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "evidence/double-build.json",
+        "sha256": "sha256:3523f4eee72c3998cd3ae5838d8958a811b36aa65658ac84e5c73f63358c7ebb",
+        "kind": "observed",
+        "dimension": "observed_execution",
+        "class": "technical_check",
+        "property": "Two fresh local builds from the same rendering inputs produce byte-identical guide trees."
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "L-1",
+      "kind": "in_context_of",
+      "from": "G1",
+      "to": "C1"
+    },
+    {
+      "id": "L-2",
+      "kind": "supported_by",
+      "from": "G1",
+      "to": "S1"
+    },
+    {
+      "id": "L-3",
+      "kind": "in_context_of",
+      "from": "S1",
+      "to": "A1"
+    },
+    {
+      "id": "L-4",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G2"
+    },
+    {
+      "id": "L-5",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G3"
+    },
+    {
+      "id": "L-6",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G4"
+    },
+    {
+      "id": "L-7",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G5"
+    },
+    {
+      "id": "L-8",
+      "kind": "in_context_of",
+      "from": "S1",
+      "to": "C2"
+    },
+    {
+      "id": "L-9",
+      "kind": "supported_by",
+      "from": "G2",
+      "to": "Sn1"
+    },
+    {
+      "id": "L-10",
+      "kind": "supported_by",
+      "from": "G2",
+      "to": "Sn2"
+    },
+    {
+      "id": "L-14",
+      "kind": "supported_by",
+      "from": "G2",
+      "to": "Sn6"
+    },
+    {
+      "id": "L-15",
+      "kind": "supported_by",
+      "from": "G2",
+      "to": "CG1"
+    },
+    {
+      "id": "L-16",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "CG2"
+    },
+    {
+      "id": "L-17",
+      "kind": "supported_by",
+      "from": "CG1",
+      "to": "Sn7"
+    },
+    {
+      "id": "L-18",
+      "kind": "supported_by",
+      "from": "CG2",
+      "to": "Sn8"
+    },
+    {
+      "id": "L-11",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn3"
+    },
+    {
+      "id": "L-12",
+      "kind": "supported_by",
+      "from": "G4",
+      "to": "Sn4"
+    },
+    {
+      "id": "L-13",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn5"
+    },
+    {
+      "id": "L-19",
+      "kind": "supported_by",
+      "from": "G4",
+      "to": "Sn7"
+    }
+  ],
+  "authority_boundary": {
+    "domain_acceptance": false,
+    "external_authority": false
+  }
+}

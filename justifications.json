@@ -1,0 +1,41 @@
+{
+  "format": "critx.guideline-justifications/1",
+  "usage": "Start the reason for every `#[expect(…, reason)]`, crate exception, tailoring, or deferral with a class ID. Inventory each entry by rule, scope, class, and reason. For planning tailoring, also record the authority and revisit trigger or target; record kernel, platform, and lint exceptions at their actual scope.",
+  "classes": [
+    {
+      "id": "J-FALSE-POSITIVE",
+      "applies_when": "The rule does not apply to this code",
+      "example": "`indexing_slicing` on an index a Kani harness proves in bounds"
+    },
+    {
+      "id": "J-GENERATED",
+      "applies_when": "A tool generates the code",
+      "example": "Bindings, parser tables"
+    },
+    {
+      "id": "J-PLATFORM",
+      "applies_when": "A platform API or behavior requires it",
+      "example": "Windows Job Objects, macOS process tracking"
+    },
+    {
+      "id": "J-INTERFACE",
+      "applies_when": "An external interface or format fixes it",
+      "example": "Field spellings of a published format"
+    },
+    {
+      "id": "J-TEST",
+      "applies_when": "Test-only code",
+      "example": "`unwrap` in fixtures"
+    },
+    {
+      "id": "J-PERFORMANCE",
+      "applies_when": "A measured hot path with a cited measurement; never waives `unsafe` rules or a safety precondition",
+      "example": "`indexing_slicing` in a profiled loop whose bounds are asserted before it"
+    },
+    {
+      "id": "J-DEFERRED",
+      "applies_when": "Scoped owner authorization moves a named activity to a target release. Record the target release, reopening trigger, and a reference to the planning record where the owner authorized this scope. A candidate may list a proposed deferral as authorization pending; until authorized, it is not a release deferral. A deferral never passes a claim; weaken or drop unsupported release claims",
+      "example": "A candidate proposes moving the full Kani run for a shipped harness to a named later release and reopening it when an enrolled runner can run the harness within the required bounds. Until the inventory cites the owner's planning authorization, the activity remains outstanding"
+    }
+  ]
+}

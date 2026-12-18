@@ -1,0 +1,5 @@
+| Target | Enrolled environment (minimum) |
+| --- | --- |
+{% for e in data.tested_environments -%}
+| `{{ e.target }}` | {{ e.minimum }} |
+{% endfor %}

@@ -1,0 +1,127 @@
+{
+  "format": "critx.guideline-rules/1",
+  "family": "verify",
+  "prefix": "CX-VERIFY-",
+  "title": "Formal verification",
+  "rules": [
+    {
+      "id": "CX-VERIFY-INTENT",
+      "title": "Intent first, then the proof",
+      "level": "must",
+      "statement": "State the property, input domain, and ruled-out failure before writing a harness, theorem, or Miri suite. Link that intent to its requirement or planned criterion, and to the GSN goal when a release argument is required. Review assertions, bounds, assumptions, stubs, and hypotheses against the recorded intent; report any weaker or shifted property explicitly.",
+      "checked_by": [
+        {"kind": "review", "by": "Proof review against the recorded intent"}
+      ],
+      "rationale": "The formalization matches the intent: first state what a proof is for and what it is meant to establish, then develop it, then check that what was actually proven matches that statement.",
+      "serves": ["G9"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-CLAIM",
+      "title": "Every proof serves a named claim",
+      "level": "must",
+      "statement": "Name the claim each harness or theorem supports, and cite its result from the matching GSN goal for a release. State every harness bound, assumption, and stub, and use `kani::cover!` to confirm the checked property is reachable; state every theorem's hypotheses and report only what those conditions establish.",
+      "checked_by": [
+        {"kind": "tool", "by": "CERT examination of bound proof results and their cited claims"},
+        {"kind": "tool", "by": "`kani::cover!` reachability in the Kani result"},
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "A proof counts only for its named property, verified inputs and actual scope; the release argument explains which shipped claim uses it.",
+      "serves": ["G9"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-ADJACENT",
+      "title": "Proofs sit next to the code",
+      "level": "must",
+      "statement": "Place harnesses beside the production code under `#[cfg(kani)]`, or in a proof crate that includes the production source by path. A proof over a copied implementation establishes nothing about the shipped code.",
+      "checked_by": [
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "A proof over a copy of the code proves nothing about the code.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-TIE",
+      "title": "Lean models need a mechanical tie",
+      "level": "must",
+      "statement": "Cite a Lean model as Rust evidence only through a mechanical tie, such as comparing model-generated cases against the production kernel. A theorem transfers to Rust only where that comparison is exhaustive over the claimed domain, including encodings and rejections. Otherwise, report sampled Rust agreement as test evidence for the compared cases (V2, or V3 when the sample systematically covers declared input classes) beside the model theorem, and label untied models as documentation.",
+      "checked_by": [
+        {"kind": "tool", "by": "Agreement check against the Rust kernel"},
+        {"kind": "review", "by": "Review of the claimed domain against the comparison"}
+      ],
+      "rationale": "A Lean model's relevance is shown by the agreement check, and only as far as the check covers the claimed domain.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-PIN",
+      "title": "Proof tool versions pinned",
+      "level": "must",
+      "statement": "Pin Lean and Kani (including its bundled compiler) in `proof-tools.toml` and record those versions in every result, separate from any MSRV. Record the proof crate's features, target, and cfgs, and justify any difference from the production build.",
+      "checked_by": [
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "Without the actual toolchain and configuration, a result cannot be compared with a new build or reused for the same property.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-CLEAN",
+      "title": "Only standard axioms",
+      "level": "must",
+      "statement": "Confirm via `#print axioms` that each claimed theorem depends only on Lean's standard axioms plus the native-computation axiom for listed `native_decide` uses on finite enumerations. `sorryAx` or any other axiom invalidates the result.",
+      "checked_by": [
+        {"kind": "tool", "by": "`#print axioms` check in the Lean build"}
+      ],
+      "rationale": "A proof counts as evidence only when it is tied to the shipped code, current for its source and attached to a node of the GSN argument.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-RUN",
+      "title": "Guarded runs, classified outcomes",
+      "level": "must",
+      "statement": "Run Kani under the validation guard on Linux hosts where available, passing `-j N --output-format=terse` with `N` sized to the module's peak memory; elsewhere, apply and record the runner's containment. Sentinel runs may diagnose build or resource failures but earn no proof credit. Classify outcomes as pass, property failure, insufficient unwinding, timeout, or resource exhaustion; only a completed required check with passing unwinding assertions earns proof credit.",
+      "checked_by": [
+        {"kind": "tool", "by": "Runner containment in the run record"},
+        {"kind": "tool", "by": "Outcome classification in the Kani result record"}
+      ],
+      "rationale": "Resource failures name the needed remedy without looking like a failed property or a completed proof.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-FRESH",
+      "title": "Results count only for their source",
+      "level": "must",
+      "statement": "Credit a result only for the verifier inputs and scope it actually checked. Follow the release-type activity table for required scope and freshness; only a row requiring a fresh run on the release commit disqualifies otherwise matching evidence. Report stale or missing required results without pass credit.",
+      "checked_by": [
+        {"kind": "tool", "by": "Trace check (CX-TRACE-CHECK)"},
+        {"kind": "tool", "by": "CERT examination of freshness and current bindings for the required activities"}
+      ],
+      "rationale": "A stale proof is reported as stale, not quietly counted at a lower level.",
+      "serves": ["G11"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-INCREMENTAL",
+      "title": "Proofs follow the change",
+      "level": "must",
+      "statement": "Rerun checks for affected or unknown inputs: production and generated source, harness, model, generator, driver, dependencies and lock, tools, flags, features, target, assumptions, stubs, and bounds. Reuse matching evidence only for the same property, domain, targets, required methods, and normative policy digest when release-type freshness permits; prose or layout changes that no verifier consumes do not invalidate a proof.",
+      "checked_by": [
+        {"kind": "tool", "by": "Trace graph (CX-TRACE-IMPACT)"}
+      ],
+      "rationale": "Many small checks replace large verification ceremonies.",
+      "serves": ["G4"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-SCOPE",
+      "title": "Kernels come with harnesses",
+      "level": "must",
+      "statement": "Add a Kani harness for every new shipped total kernel function or bound helper in `critx-wire`, `critx-protocol`, and CERT's kernels. Use tests for other code unless its property specifically warrants a proof.",
+      "checked_by": [
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "Pick the method by the property: no panic or overflow in a bounded helper is a Kani property.",
+      "since": "1.0.0"
+    }
+  ]
+}

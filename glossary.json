@@ -1,0 +1,400 @@
+{
+  "format": "regen.glossary/1",
+  "id": "critx-guidelines",
+  "title": "CritX guidelines glossary",
+  "language": "en",
+  "domains": [
+    {"id": "assurance", "label": "Assurance", "description": "The GSN argument, its claims, and the evidence behind them."},
+    {"id": "lifecycle", "label": "Work lifecycle", "description": "How work is specified, run, reviewed, and decided."},
+    {"id": "release", "label": "Release and tailoring", "description": "How verification effort fits a release and how deviations are recorded."},
+    {"id": "checks", "label": "Rules and checks", "description": "How rules are checked and how readers behave at limits."},
+    {"id": "traceability", "label": "Traceability", "description": "How design, implementation, and verification link together."},
+    {"id": "platforms", "label": "Platforms", "description": "Where platform support claims come from."}
+  ],
+  "entries": [
+    {
+      "id": "gsn-argument",
+      "term": "GSN argument",
+      "forms": {"plural": ["GSN arguments"], "aliases": ["assurance argument"]},
+      "match": "auto",
+      "definition": "The central safety and security argument in goal structuring notation, structured with one module per product. It states claims, their scope, and their supporting evidence; ReGen renders it.",
+      "domains": ["assurance"],
+      "level": "intermediate",
+      "related": ["claim", "solution", "evidence"]
+    },
+    {
+      "id": "claim",
+      "term": "claim",
+      "forms": {"plural": ["claims"]},
+      "match": "auto",
+      "definition": "A statement about an identified property and scope. Every technical claim names its input domain, target platforms, and required evidence method.",
+      "domains": ["assurance"],
+      "level": "basic",
+      "related": ["gsn-argument", "verification-strength"]
+    },
+    {
+      "id": "evidence",
+      "term": "evidence",
+      "match": "auto",
+      "definition": "An observation or verification result, such as a test, proof, or review, that supports a declared claim. Its bindings identify the exact subject and inputs that affect the result.",
+      "domains": ["assurance"],
+      "level": "basic",
+      "related": ["solution", "platform-cell"]
+    },
+    {
+      "id": "solution",
+      "term": "solution",
+      "qualifier": "of a GSN argument",
+      "forms": {"plural": ["solutions"]},
+      "match": "auto",
+      "definition": "A node of the [[gsn-argument|GSN argument]] that cites evidence for a claim and displays its verification strength, freshness, and covered source digest.",
+      "domains": ["assurance"],
+      "level": "intermediate",
+      "related": ["evidence", "claim"]
+    },
+    {
+      "id": "verification-strength",
+      "term": "verification strength",
+      "forms": {"aliases": ["strength level", "strength levels"]},
+      "match": "auto",
+      "definition": "The method required for a claim: V1 independent review, V2 examples, V3 systematic tests, V4 bounded proof, or V5 model proof with code agreement. V4 and V5 also require a complementary method; levels represent distinct methods, not interchangeable scores.",
+      "domains": ["assurance"],
+      "level": "intermediate",
+      "related": ["claim", "evidence"]
+    },
+    {
+      "id": "assumption-of-use",
+      "term": "assumption of use",
+      "forms": {"plural": ["assumptions of use"], "abbreviations": ["AoU"], "abbreviation_plurals": ["AoUs"]},
+      "match": "auto",
+      "definition": "A condition the user establishes so CritX's claims hold, numbered from AoU-1 and cited by a GSN context node.",
+      "domains": ["assurance"],
+      "level": "basic",
+      "related": ["gsn-argument", "enrolled-runner"]
+    },
+    {
+      "id": "evidence-basis-criterion",
+      "term": "evidence-basis criterion",
+      "forms": {"plural": ["evidence-basis criteria"], "aliases": ["evidence-basis acceptance criterion"]},
+      "match": "auto",
+      "definition": "A criterion with a frozen, measurable condition that closes on current passing examination results for every required check and target.",
+      "domains": ["assurance"],
+      "level": "specialist",
+      "related": ["deterministic-check", "owner-basis-criterion"]
+    },
+    {
+      "id": "deferral",
+      "term": "deferral",
+      "forms": {"plural": ["deferrals"]},
+      "match": "auto",
+      "definition": "An owner-approved planning exception that moves an activity to a later release. It names the scope, reason, authority, target release, and revisit trigger, and provides no support for the claim.",
+      "domains": ["release"],
+      "level": "basic",
+      "related": ["tailoring", "justification-class"]
+    },
+    {
+      "id": "tailoring",
+      "term": "tailoring",
+      "match": "auto",
+      "definition": "A scoped adaptation to a rule or activity recorded with its rule, scope, reason, authority, and revisit trigger; tailoring never removes a mandatory risk floor.",
+      "domains": ["release"],
+      "level": "intermediate",
+      "related": ["deferral", "work-profile", "risk-class"]
+    },
+    {
+      "id": "justification-class",
+      "term": "justification class",
+      "forms": {"plural": ["justification classes"]},
+      "match": "auto",
+      "definition": "A defined category, such as `J-PLATFORM`, that opens the reason on every `#[expect]`, crate exception, and deferral.",
+      "domains": ["release"],
+      "level": "intermediate",
+      "related": ["justification-inventory", "deferral"]
+    },
+    {
+      "id": "justification-inventory",
+      "term": "justification inventory",
+      "match": "auto",
+      "definition": "A generated list of every justification by class, crate, and rule, with its reason and age; reviewed per release, its counts feed the ratchet.",
+      "domains": ["release"],
+      "level": "specialist",
+      "related": ["justification-class", "ratchet"]
+    },
+    {
+      "id": "ratchet",
+      "term": "ratchet",
+      "match": "auto",
+      "definition": "A recorded list of existing violation sites per lint and crate that may only shrink: CI fails on any unlisted site, and new crates start empty.",
+      "domains": ["checks"],
+      "level": "basic",
+      "related": ["justification-inventory"]
+    },
+    {
+      "id": "deterministic-check",
+      "term": "deterministic check",
+      "forms": {"plural": ["deterministic checks"]},
+      "match": "auto",
+      "definition": "A check that produces a reproducible verdict from the same bound inputs, tool versions, configuration, and target, with no ambient dependencies such as network or clock state.",
+      "domains": ["checks"],
+      "level": "basic",
+      "related": ["review-rule"]
+    },
+    {
+      "id": "review-rule",
+      "term": "review rule",
+      "forms": {"plural": ["review rules"]},
+      "match": "auto",
+      "definition": "A rule that requires human judgment and is checked by review against a checklist instead of a tool; review rules are kept few.",
+      "domains": ["checks"],
+      "level": "basic",
+      "related": ["deterministic-check"]
+    },
+    {
+      "id": "refusal",
+      "term": "refusal",
+      "forms": {"plural": ["refusals"]},
+      "match": "auto",
+      "definition": "A typed error record explaining why a request cannot be processed. It identifies the problem and its location where known; `next` names a concrete corrective action.",
+      "domains": ["checks"],
+      "level": "basic",
+      "related": ["bound"]
+    },
+    {
+      "id": "bound",
+      "term": "bound",
+      "qualifier": "a limit",
+      "forms": {"plural": ["bounds"]},
+      "match": "explicit",
+      "definition": "An explicit limit, such as a reader's resource budget or a proof's verified input range. A reader refuses input above its budget and names the adjustment parameter; fixed format limits do not change with that budget.",
+      "domains": ["checks"],
+      "level": "basic",
+      "related": ["refusal"]
+    },
+    {
+      "id": "trace-tag",
+      "term": "trace tag",
+      "forms": {"plural": ["trace tags"]},
+      "match": "auto",
+      "definition": "A doc-comment marker such as `Implements: D-…` or `Verifies: …` that links a module, test, harness, or theorem to what it implements or verifies.",
+      "domains": ["traceability"],
+      "level": "intermediate",
+      "related": ["trace-graph"]
+    },
+    {
+      "id": "trace-graph",
+      "term": "trace graph",
+      "match": "auto",
+      "definition": "The ReGen graph linking design records to implementation and verification. It drives trace checks and identifies which requirements, checks, and claims a change affects.",
+      "domains": ["traceability"],
+      "level": "intermediate",
+      "related": ["trace-tag"]
+    },
+    {
+      "id": "design-decision",
+      "term": "design decision",
+      "forms": {"plural": ["design decisions"]},
+      "match": "auto",
+      "definition": "A choice recorded one per file with context, options, decision, consequences, and status, cited by an ID such as `D-2026-NNN`.",
+      "domains": ["traceability"],
+      "level": "basic",
+      "related": ["concept-register"]
+    },
+    {
+      "id": "concept-register",
+      "term": "concept register",
+      "match": "auto",
+      "definition": "A register of concepts marked implemented, partially implemented, or considered, linking each entry to its code or reason; a partial entry states what remains missing.",
+      "domains": ["traceability"],
+      "level": "intermediate",
+      "related": ["design-decision"]
+    },
+    {
+      "id": "platform-cell",
+      "term": "platform cell",
+      "forms": {"plural": ["platform cells"], "aliases": ["native test cell", "native test cells", "native cell", "native cells", "test cell", "test cells"]},
+      "match": "auto",
+      "definition": "A planned runner job with a stable ID, suite, native target, resolved features, and covered units. Its recorded attempts support platform claims only for the configurations that actually ran.",
+      "domains": ["platforms"],
+      "level": "intermediate",
+      "related": ["enrolled-runner", "evidence", "release-train"]
+    },
+    {
+      "id": "owner",
+      "term": "owner",
+      "forms": {"plural": ["owners"]},
+      "match": "explicit",
+      "definition": "The person accountable for a scope who decides policy and planning exceptions, judges reserved acceptance criteria and separately authorizes release operations. An agent cannot act in this capacity.",
+      "domains": ["lifecycle", "release"],
+      "level": "basic",
+      "related": ["owner-basis-criterion", "release-authorization", "agent"]
+    },
+    {
+      "id": "author",
+      "term": "author",
+      "forms": {"plural": ["authors"]},
+      "match": "explicit",
+      "definition": "The person or agent that produces a change, checks it and justifies its exceptions. The author cannot provide independent review of that change.",
+      "domains": ["lifecycle"],
+      "level": "basic",
+      "related": ["agent", "reviewer"]
+    },
+    {
+      "id": "agent",
+      "term": "agent",
+      "forms": {"plural": ["agents"]},
+      "match": "explicit",
+      "definition": "Software that acts for a user within an assigned scope. It can propose or implement changes, run checks or perform a separate review, but cannot exercise owner authority.",
+      "domains": ["lifecycle"],
+      "level": "basic",
+      "related": ["owner", "author", "reviewer"]
+    },
+    {
+      "id": "critic",
+      "term": "critic",
+      "forms": {"plural": ["critics"]},
+      "match": "explicit",
+      "definition": "An independent evaluator of a plan before dispatch. The critic's verdict applies only to the exact plan revision examined.",
+      "domains": ["lifecycle"],
+      "level": "basic",
+      "related": ["critic-verdict", "reviewer"]
+    },
+    {
+      "id": "reviewer",
+      "term": "reviewer",
+      "forms": {"plural": ["reviewers"]},
+      "match": "explicit",
+      "definition": "A person or agent independent of the author who examines the exact delivery against its requirements and records findings. Review neither accepts the work for the owner nor authorizes release.",
+      "domains": ["lifecycle"],
+      "level": "basic",
+      "related": ["author", "critic", "risk-class"]
+    },
+    {
+      "id": "lifecycle-record",
+      "term": "lifecycle record",
+      "forms": {"plural": ["lifecycle records"]},
+      "match": "auto",
+      "definition": "A versioned record of a requirement set, plan, critic verdict, run, review, decision, or release authorization. The selected profile and risk class determine which records the work requires.",
+      "domains": ["lifecycle"],
+      "level": "basic",
+      "related": ["work-profile", "requirement-set", "critic-verdict"]
+    },
+    {
+      "id": "work-profile",
+      "term": "work profile",
+      "forms": {"plural": ["work profiles"]},
+      "match": "auto",
+      "definition": "A versioned set of lifecycle defaults and steps recorded as `critx.profile/1`: `quick` (no spec), `change` (spec), `mission` (plan), and `release`. Extensions never weaken mandatory risk floors.",
+      "domains": ["lifecycle"],
+      "level": "basic",
+      "related": ["lifecycle-record", "risk-class", "rigor", "release-type"]
+    },
+    {
+      "id": "risk-class",
+      "term": "risk class",
+      "forms": {"plural": ["risk classes"]},
+      "match": "auto",
+      "definition": "The highest applicable floor: `routine` for ordinary local edits, `consequential` for changes to a trust or decision boundary or reversible external effects, `severe` for releases, irreversible shared effects or safety-critical effects. Both higher classes require independent plan criticism and delivery review. Risk determines neither verification strength nor permission to act.",
+      "domains": ["lifecycle"],
+      "level": "basic",
+      "related": ["work-profile", "critic-verdict", "verification-strength"]
+    },
+    {
+      "id": "rigor",
+      "term": "rigor",
+      "match": "explicit",
+      "definition": "How complete the evidence must be for a result. Exploratory, scope-limited, and prototype work report observed cases; engineered completeness requires a declared population and pass condition; release-grade and critical work also reconcile every declared target and required output.",
+      "domains": ["lifecycle"],
+      "level": "intermediate",
+      "related": ["verification-strength", "risk-class", "release-type"]
+    },
+    {
+      "id": "release-type",
+      "term": "release type",
+      "forms": {"plural": ["release types"]},
+      "match": "auto",
+      "definition": "The verification column for work: `development` (including prerelease), `candidate`, or `release`. It selects activity obligations, scope, and freshness rules.",
+      "domains": ["release"],
+      "level": "basic",
+      "related": ["rigor", "release-train"]
+    },
+    {
+      "id": "requirement-set",
+      "term": "requirement set",
+      "forms": {"plural": ["requirement sets"]},
+      "match": "auto",
+      "definition": "ReGen's `regen.requirement-set/1` import of a specification, with source bindings, stable requirement IDs, normative `shall` statements, acceptance conditions, required verification strength, and any declared scope.",
+      "domains": ["lifecycle", "traceability"],
+      "level": "basic",
+      "related": ["trace-tag", "verification-strength"]
+    },
+    {
+      "id": "critic-verdict",
+      "term": "critic verdict",
+      "forms": {"plural": ["critic verdicts"]},
+      "match": "auto",
+      "definition": "An independent critic's approve, revise, or escalate verdict bound to an exact plan revision and critic run. Approval admits dispatch for that revision; delivered changes still require independent review where applicable.",
+      "domains": ["lifecycle"],
+      "level": "intermediate",
+      "related": ["risk-class", "lifecycle-record"]
+    },
+    {
+      "id": "owner-basis-criterion",
+      "term": "owner-basis criterion",
+      "forms": {"plural": ["owner-basis criteria"]},
+      "match": "auto",
+      "definition": "A criterion requiring judgment by the named domain owner. When only owner-basis criteria remain, execution ends awaiting acceptance; owner judgment never substitutes for a required technical check.",
+      "domains": ["lifecycle", "assurance"],
+      "level": "intermediate",
+      "related": ["evidence-basis-criterion", "release-authorization"]
+    },
+    {
+      "id": "inventory",
+      "term": "inventory",
+      "qualifier": "of exact bytes",
+      "match": "explicit",
+      "definition": "A canonical `critx.inventory/1` list of selected file bindings, each with a logical key, raw byte length, and SHA-256 digest. Decisions and examinations use it to identify the exact set judged.",
+      "domains": ["lifecycle", "checks"],
+      "level": "intermediate",
+      "related": ["evidence", "policy-digest"]
+    },
+    {
+      "id": "policy-digest",
+      "term": "policy digest",
+      "forms": {"plural": ["policy digests"]},
+      "match": "auto",
+      "definition": "`policy_sha256` identifies the normative guidelines inputs, excluding presentation and notices; `inventory_sha256` covers the full policy source closure.",
+      "domains": ["checks", "release"],
+      "level": "intermediate",
+      "related": ["inventory", "deterministic-check"]
+    },
+    {
+      "id": "release-train",
+      "term": "release train",
+      "forms": {"plural": ["release trains"]},
+      "match": "auto",
+      "definition": "The combined release record of exact commits, shipped units, planned runner cells, resolved dependencies, and normative policy digest. A single-product release needs no release train.",
+      "domains": ["release"],
+      "level": "intermediate",
+      "related": ["release-type", "platform-cell", "release-authorization"]
+    },
+    {
+      "id": "release-authorization",
+      "term": "release authorization",
+      "match": "auto",
+      "definition": "The owner's allow or deny for one release effect or a named batch of effects, bound to the exact promoted delivery and its fulfilled decision. It identifies the exact action, destination, and audience for each effect and stays separate from acceptance.",
+      "domains": ["release"],
+      "level": "intermediate",
+      "related": ["owner-basis-criterion", "release-train"]
+    },
+    {
+      "id": "enrolled-runner",
+      "term": "enrolled runner",
+      "forms": {"plural": ["enrolled runners"]},
+      "match": "auto",
+      "definition": "A remote machine owned and explicitly enrolled by the user that runs platform cells inside the user's trusted environment.",
+      "domains": ["platforms"],
+      "level": "intermediate",
+      "related": ["platform-cell", "assumption-of-use"]
+    }
+  ]
+}

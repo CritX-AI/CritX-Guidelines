@@ -1,0 +1,168 @@
+# CritX development guidelines
+
+**Choose the right checks for every change and tie every release claim to current evidence.**
+
+A typo needs only the affected checks. Changing a parser's refusal limit is `consequential`: trace the requirement to code, test the boundary and have the plan and delivery independently reviewed. A release is `severe`: review the entire delivery and back every safety or security claim with current evidence for the exact code and configurations you ship. State the remaining risks explicitly.
+
+CritX is single-user tooling: you run it with your agents in your own account on machines you control. Teams within and across organizations collaborate through git so every participant checks the same specifications, records, pins, and evidence and reproduces identical results from the same bytes.
+
+These guidelines cover design documentation, Rust tooling, scripting, configuration, cross-platform testing, formal verification, and release assurance evidence. The Rust rules extend Microsoft's Pragmatic Rust Guidelines with requirements for untrusted input and reproducible outputs.
+
+## Read the guide
+
+Start with the [rendered guide](https://critx.ai/guidelines/) or the [source index](chapters/index.md). GitHub renders raw `regen-include` fences and `[[term|label]]` tags in chapter sources; [build the guide](#build-from-source) and open `public/index.html` to browse rendered tables and glossary links. For agents, load the condensed [guidelines skill](skills/critx-guidelines/SKILL.md) for selective progressive-disclosure rule lookup without loading `public/agents/all.txt` upfront; use `public/agents/all.txt` when running a full-policy audit. Cite rule IDs in reviews and commits so the next reader can trace every requirement directly.
+
+### Rust rules
+
+| ID | Rule | Requirement | Checked by |
+| --- | --- | --- | --- |
+| `CX-RUST-SHIP` | Ship behavior in Rust | Use Rust by default for shipped behavior and from the outset for compiled components. Limit shipped scripts to thin host bindings and browser presentation. | Review of entry points, languages, and runtime dependencies |
+| `CX-RUST-TOOLCHAIN` | Pinned toolchain and edition | Use edition 2024, resolver 3, and Rust 1.100.x. Set published libraries’ minimum supported Rust version (MSRV) two stable releases behind the pin (1.98). | Toolchain file check, CI builds of published feature configurations at the MSRV, and feature probes on the pin |
+| `CX-RUST-LINTS` | Workspace lint baseline | Apply the pinned baseline to every member. Reject new violations and remove fixed ones from the baseline. At release, allow no outstanding violations in `critx-wire`, `critx-protocol`, or CERT kernels. | Comparison of effective lint tables with the baseline and listed deviations and Clippy diagnostics against the applicable limits |
+| `CX-RUST-REFUSE` | Untrusted input is refused, never a panic | Return a typed refusal for every user-triggered failure. Report the same documented, stable code, message, location, and corrective action in CLI and MCP. | Panic-related lints, refusal-code registry check, malformed-input tests in both interfaces, and fuzzing |
+
+### Verification strengths
+
+| Strength | Name | Evidence | What it establishes | Typical use |
+| --- | --- | --- | --- | --- |
+| <img src="docs/ranks/v1.svg" alt="" width="28" height="14"> `V1` | Reviewed | Independent review against the design documentation and rule IDs | Plausibility and design conformance, as judged | Decisions, documentation, interfaces |
+| <img src="docs/ranks/v2.svg" alt="" width="28" height="14"> `V2` | Example-tested | Specification-derived tests under nextest and golden outputs | Correct behavior on the tested cases | All code |
+| <img src="docs/ranks/v3.svg" alt="" width="28" height="14"> `V3` | Systematically tested | Tests at every limit, property-based tests, fuzzing, native cells on all three platforms, ReGen measurements for transformations | Behavior across input classes and platforms, with stated residual risk | Parsers, platform code, transformations |
+| <img src="docs/ranks/v4.svg" alt="" width="28" height="14"> `V4` | Bounded proof | Kani harness | No panic, overflow, or failed assertion for any input within the stated bound | Kernels and bound helpers |
+| <img src="docs/ranks/v5.svg" alt="" width="28" height="14"> `V5` | Tied model proof | Lean theorems plus a mechanical agreement check against the shipped Rust code | The property over the model domain. Rust credit applies only to the domain covered by the agreement check (CX-VERIFY-TIE) | Protocol semantics, acceptance rules |
+
+### Overview
+
+- [Overview](chapters/index.md). Find the policy sources and see how ReGen and CritX CERT use them.
+- [Use case and design goals](chapters/use-case.md). Check whether the guidelines fit your software. They assume a trusted local account and toolchain and exclude shared multi-user services, concurrent writers to one working tree, live cross-device sync, and local adversaries.
+- [Work modes and default tailoring](chapters/work-modes.md). Pick the right profile, checks, and planning rigor for anything from a typo to a combined release.
+- [Glossary](chapters/glossary.md). Look up definitions from the [glossary records](glossary.json).
+
+### Implementation
+
+- [Design documentation and traceability](chapters/documentation.md). Keep requirements, implementation, and verification synchronized.
+- [Rust guidelines](chapters/rust.md). Use Rust for shipped behavior and apply [CritX's adaptation of Microsoft's rules](chapters/rust.md#baseline-and-adaptation) and the workspace lint table.
+- [Scripting guidelines](chapters/scripting.md). Use Python or TypeScript for development or a thin host binding. Prefer WebAssembly from the shared Rust source for web applications.
+- [Configuration best practices](chapters/configuration.md). Resolve inherited settings, diagnose invalid overrides, and update files safely.
+- [Diagnostics and exit codes](chapters/diagnostics.md). Distinguish warnings from failures, preserve machine output and bound logs.
+
+### Verification
+
+- [Assurance and verification strategy](chapters/assurance.md). Connect each release claim to bound evidence and state what remains untested.
+- [Formal verification](chapters/verification.md). Select a proof method for a specific fault and bound what its result establishes.
+- [Cross-platform code and testing](chapters/platforms.md). Check the supported target matrix and the native suites each target requires.
+- [Check gaps](GAPS.md). Find checks that still need implementation or review.
+
+### Lifecycle
+
+- [Enforcement](chapters/enforcement.md). Run local and CI checks, shrink the lint ratchet, and document exceptions.
+- [Maintenance](chapters/maintenance.md). Pin, update, and review policy revisions across repositories.
+- [Rollout and guideline decisions](chapters/rollout.md). Measure check costs in one repository before expanding CI.
+- [Release policy](policies/release.md). Check which operations require owner authorization before publishing.
+
+## Pin the guidelines in a repository
+
+Record the full guidelines commit and the policy `version` from `guidelines.json` in your repository. For a Cargo workspace, copy [workspace lints](lints/workspace-lints.toml) into the root `Cargo.toml` and have members inherit them or carry a complete copy with [declared exceptions](chapters/rust.md#lint-baseline) so CI can check out the pinned commit and verify your effective tables. Repositories without a root `Cargo.toml` skip the lint setup.
+
+A `critx-guidelines.lock` file binds the full commit and policy version to separate digests for normative policy files and all indexed sources; see [pinning and updating](chapters/maintenance.md#pinning-and-updating) for digest boundaries and lint update rules.
+
+To give coding agents selective progressive-disclosure access to the threat model, work profiles, rule records, and check boundaries without loading `public/agents/all.txt` upfront, install [`skills/critx-guidelines`](skills/critx-guidelines/SKILL.md) with `critx-workflow host install --host claude-code|agy --root <project> --tools <bin-dir> --source-root workflow=<path> --source-root guidelines=<path>`, or copy `skills/critx-guidelines/` into your agent skills directory and set `CRITX_GUIDELINES=<path>`.
+
+For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest configuration](ci/nextest.toml). Trigger targets via a CI branch or manual dispatch, requesting every release-blocking target for each release candidate. The template tests consumer workspaces with the toolchain in `rust-toolchain.toml` (Rust 1.100.1) and documents hosted image differences from the tested native systems in its header (CX-TEST-CI-ENV); it neither verifies the policy lock nor runs evidence examination.
+
+## Policy revision
+
+Policy `1.2.1` (revision 66) applies to existing and new implementations, including how they read, resolve, validate and write configuration.
+
+Use Rust by default for every shipped implementation, from a local computation to a service or web application. Keep Python and TypeScript for development or thin bindings to independently changing hosts. For the web, prefer WebAssembly from shared Rust and limit JavaScript or TypeScript to browser bindings and presentation. Replace existing scripts when stable behavior, repeated use, safety or service reliability warrants it.
+
+The [release policy](policies/release.md) still limits routine pushes to private remotes. A named public contribution flow covers only its branch or fork push and pull request, never a default-branch landing. The owner may acknowledge release operations individually or in a named batch, either in the conversation driving the work or in a recorded release authorization; an unfinished batch resumes in a later session while its bytes and destinations still match and the owner has not withdrawn permission.
+
+The tested Rust toolchain is Rust 1.100.1, and the workflow template expects consumer workspaces pinned to that version.
+
+Owner resolutions live in [decision records](decisions.json); every new policy revision appends a `history` entry listing each changed record and its cause. Verification strengths and release-type activities in the [Assurance chapter](chapters/assurance.md) render from [verification records](verification.json). Check IDs identify catalog checks a runner must resolve; consult [check gaps and targets](GAPS.md) before assuming a named check is implemented or has run.
+
+## Build from source
+
+Use a [ReGen](https://github.com/CritX-AI/ReGen) source checkout at `../regen` with the tag `v2.1.1`. The build requires Rust 1.100.1 and Cargo's bin directory on `PATH`.
+
+```sh
+rustup toolchain install 1.100.1 --profile minimal
+git -C ../regen checkout --detach v2.1.1
+cargo +1.100.1 install --locked --path ../regen/crates/regen-cli
+```
+
+Build the guide from the repository root:
+
+```sh
+regen run --root .
+```
+
+ReGen reads the current records and renders the guide offline with the [component shell](regen/shell-library/library.json). The shell code uses the MIT License; the [CritX mark](regen/shell-library/NOTICE.txt) has separate terms. Open `public/index.html` for the HTML guide or `public/agents/all.txt` for the agent edition. Treat `public/` as disposable build output; never edit generated rule tables or agent text by hand.
+
+## Verify sources and guide output
+
+Run `python3 ci/verify_sources.py` from the repository root with Python 3.10 or later. It checks the [offline receipt](evidence/source-verification.json) against the local Microsoft text, cited heading anchors, MIT notice, definition IDs and [frozen 1.2.0 criteria](cert/baseline-1.2.0-policy.json). The only changed expectations are version and status. The schema digest covers the sorted, compact JSON map from role to path and file SHA-256. The Microsoft commit identifier comes from the governing policy. This check makes no network request.
+
+Use `python3 ci/verify_sources.py --guide public` to compare every file with two fresh builds from separate `git archive HEAD` exports. CI preserves any committed tree for comparison. For a release, run the comparison at the tagged commit with the staged guide directory as the argument. Rebuilding in that directory first would overwrite the bytes under test.
+
+## Examine the bound sources
+
+Reading the [assessment](evidence/assessment.json) or building the guide requires no examiner. To run the examination commands below, install `critx-cert` from [CritX CERT](https://critx.ai/cert) and point `EVIDENCE_EXAMINER` to it. Without the pinned CLI, report the bound sources as unexamined.
+
+Examiner: CritX CERT 0.2.0, source commit `08bee1bbfa25b0f032c43db029beda728138f5a7`, built with `cli,mcp,review-graph,archive,db-snapshots,transformation-receipts`.
+
+```sh
+"$EVIDENCE_EXAMINER" assess guidelines.json --input cert-input.json --reader critx.guidelines/2 --policy cert/policy.json --view baseline:guidelines.json=cert-input.json --format json
+"$EVIDENCE_EXAMINER" analyze assurance-case.json --input cert-input.json --reader critx.assurance-case/2 --format json
+```
+
+`assess` checks the bound bytes, schemas, IDs, cross-references, upstream pins and policy criteria. `analyze` asks whether the [argument](assurance-case.json) is complete. An open challenge can leave `completeness` unknown (exit `1`) even when structure and evidence bindings pass. Read the objection and follow the challenged inference before using the result. For example, two local builds can agree without establishing that the delivered guide matches either build.
+
+Neither command runs the checks in a consuming repository or grants acceptance or release authority.
+
+## Rebind after a reviewed change
+
+Without the pinned examiner, never renew `evidence/` or rebind `cert-input.json`; report the change as unexamined.
+
+The two commands above evaluate a proposed policy on its own terms rather than proving it preserves the governing policy. When reviewing a policy change, bind the governing base inventory via `--view baseline:guidelines.json=BASE_INVENTORY` and the governing policy bytes as a separate key via `--policy BASE_POLICY_KEY`. Supply planned version or upstream-pin expectations independently instead of copying them from the proposal, and inspect obligation changes before adoption; a proposal cannot clear a base obligation by deleting it.
+
+`cert-input.json` is a flat `critx.inventory/1` of selected original files, not a consumer lock. Because the examiner reads this inventory without discovering its closure, refresh the bindings from the repository root after review. The case uses the source receipt, assessment and double-build comparison. Generated guide trees and local settings stay outside the inventory.
+
+After reviewing changes to the offline checks or their inputs, regenerate the source receipt with `python3 ci/verify_sources.py --write-receipt`. Bind the verifier, frozen policy and receipt in both inventories and update the receipt digest in Sn7 and Sn8 before assessing the selection.
+
+To renew directly with the pinned examiner, use the same order as the maintainer command below. Keep Sn7 and Sn8 attached to CG1 and CG2 while detaching Sn3 through Sn5 and the G4-to-Sn7 link (L-19), then reattach L-19 alongside Sn3 through Sn5 in the final case. Recompute each selected file's byte length and SHA-256, excluding the assessment and double-build comparison under renewal. Save the passing `assess` JSON as `evidence/assessment.json`, then compare the guide with the two exports. Record the compared paths, sizes, digests, tool identity and assessment digest in `evidence/double-build.json`. Attach the solutions, advance the case revision, restore both evidence entries, rebind the final inventory and repeat both examinations.
+
+Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) checkout with its locked dependencies.
+
+```sh
+cargo build --locked --offline -p critx-workflow --no-default-features --features guidelines-evidence --bin critx-guidelines-evidence
+```
+
+Add the directory containing the built command to `PATH`. From the Guidelines checkout, set `REVISION` to the reviewed commit. Leave the preceding case, inventory, assessment and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to absolute executable paths. Supply their expected SHA-256 digests from the trusted build records. Resolve the [ReGen tag](#build-from-source) with `REGEN_COMMIT=$(git -C ../regen rev-parse v2.1.1^{commit})`.
+
+```bash
+set -eo pipefail
+work=$(mktemp -d)
+mkdir "$work/reviewed"
+git archive "$REVISION" | tar -xf - -C "$work/reviewed"
+critx-guidelines-evidence --source "$work/reviewed" --out "$work/renewal" \
+  --examiner "$EVIDENCE_EXAMINER" --examiner-sha256 "$EXAMINER_SHA256" \
+  --regen "$REGEN" --regen-sha256 "$REGEN_SHA256" --regen-commit "$REGEN_COMMIT"
+```
+
+To revise the argument as well, pass `--case-draft FILE` with a reviewed direct successor of the exported case. Increment its revision number by one and set `predecessor_sha256` to `sha256:` followed by the digest of the exact preceding file. Keep that draft with the intermediate case so a reader can follow the revision chain.
+
+The command writes the renewal outside the export:
+
+1. Detach solutions Sn3–Sn5, reopen their goals and examine the selected sources without relying on the evidence under renewal. The intermediate case cites the exact preceding case.
+2. Build the public guide twice from the same bound inputs in fresh directories. Compare the output population and every file byte for byte.
+3. Attach the assessment and comparison, link the final case to the intermediate revision and examine the final inventory and case.
+
+Inspect the intermediate case, both final reports and the inventory changes. Exit `0` puts the four replacement files in `$work/renewal/staged/`. Exit `3` puts them in `$work/renewal/open/` instead: the policy checks, case structure and evidence bindings passed, but the argument remains incomplete. You can retain these files together for further development. Do not count the renewal as a complete argument. On refusal, correct the reported cause and use a new output directory.
+
+After choosing a revision, copy all four files together into the reviewed tree and repeat both examinations above. The command never updates a consumer lock or publishes a guide. Compare any shipped tree with the rebuild separately.
+
+## License
+
+The policy and code use the [MIT License](LICENSE). The upstream copy retains [Microsoft's MIT notice and license](upstream/LICENSE-MIT-microsoft.txt). See the [notice](NOTICE.md) for the CritX artwork.

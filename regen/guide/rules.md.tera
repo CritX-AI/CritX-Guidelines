@@ -1,0 +1,7 @@
+| Rule | Statement | Level | Intended checks |
+| --- | --- | --- | --- |
+{% for r in data.rules -%}
+{% if r.id is not starting_with("CX-DOC-DIAG-") -%}
+| `{{ r.id }}` | **{{ r.title }}.** {{ r.statement }} | {{ r.level | capitalize }}{% if r.level_scope is defined and r.level_scope %} ({{ r.level_scope }}){% endif %} | {% for c in r.checked_by %}{% if not loop.first %}; {% endif %}{{ c.by }}{% if c.kind == "review" and c.by is not starting_with("Review") %} (review){% endif %}{% endfor %} |
+{% endif -%}
+{% endfor %}

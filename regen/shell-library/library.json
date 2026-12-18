@@ -1,0 +1,58 @@
+{
+  "format": "regen.component-library/1",
+  "id": "guidelines-shell",
+  "version": "1.0.0",
+  "license": "MIT AND LicenseRef-CritX-Artwork",
+  "notices": [
+    "NOTICE.txt"
+  ],
+  "scss_load_paths": [
+    "scss"
+  ],
+  "shell": {
+    "page_template": "layout/page.html",
+    "default_components": [
+      "theme",
+      "layout"
+    ]
+  },
+  "components": {
+    "theme": {
+      "stylesheets": [
+        "scss/guide.scss"
+      ]
+    },
+    "layout": {
+      "requires": [
+        "theme"
+      ],
+      "templates": {
+        "page.html": "templates/page.html"
+      },
+      "scripts": [
+        {
+          "path": "scripts/guide.js",
+          "kind": "defer"
+        }
+      ],
+      "assets": [
+        {
+          "source": "assets/favicon.ico",
+          "destination": "favicon.ico"
+        },
+        {
+          "source": "assets/favicon.svg",
+          "destination": "r1-tile.svg"
+        },
+        {
+          "source": "assets/r1.svg",
+          "destination": "r1.svg"
+        },
+        {
+          "source": "assets/r1-paper.svg",
+          "destination": "r1-paper.svg"
+        }
+      ]
+    }
+  }
+}

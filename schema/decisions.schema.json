@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:critx:guidelines:decisions:1",
+  "title": "CritX guideline decisions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "decisions"],
+  "properties": {
+    "format": {"const": "critx.guideline-decisions/1"},
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "state", "decision"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^D-OPEN-[0-9]{2}$"},
+          "state": {"enum": ["proposed", "closed"]},
+          "decision": {"type": "string", "minLength": 1},
+          "options": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+          "recommendation": {"type": "string", "minLength": 1},
+          "resolution": {"type": "string", "minLength": 1}
+        },
+        "if": {"properties": {"state": {"const": "proposed"}}},
+        "then": {"required": ["options", "recommendation"], "not": {"required": ["resolution"]}},
+        "else": {"required": ["resolution"], "not": {"required": ["recommendation"]}}
+      }
+    },
+    "history": {
+      "type": "array",
+      "description": "Which records each source revision changed. Use owner or a D-OPEN-nn ID for an owner decision, otherwise a short phrase.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["revision", "summary", "changes"],
+        "properties": {
+          "revision": {"type": "integer", "minimum": 1},
+          "summary": {"type": "string", "minLength": 1},
+          "changes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "by"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "by": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^(owner|D-OPEN-[0-9]{2}|.+ .+)$"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

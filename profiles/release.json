@@ -1,0 +1,8 @@
+{
+  "format": "critx.profile/1",
+  "name": "release",
+  "version": "1.0.0",
+  "defaults": {"risk_class": "severe", "rigor": "release_grade", "release_type": "candidate"},
+  "checks": ["trace"],
+  "steps": {"requirements": false, "plan": true, "critic": true, "run": true, "review": true, "decide": true, "authorize": true}
+}

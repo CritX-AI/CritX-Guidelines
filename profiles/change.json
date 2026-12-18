@@ -1,0 +1,8 @@
+{
+  "format": "critx.profile/1",
+  "name": "change",
+  "version": "1.0.0",
+  "defaults": {"risk_class": "routine", "rigor": "engineered", "release_type": "development"},
+  "checks": ["trace"],
+  "steps": {"requirements": true, "plan": false, "critic": false, "run": true, "review": false, "decide": false, "authorize": false}
+}

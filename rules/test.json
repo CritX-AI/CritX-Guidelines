@@ -1,0 +1,83 @@
+{
+  "format": "critx.guideline-rules/1",
+  "family": "test",
+  "prefix": "CX-TEST-",
+  "title": "Cross-platform testing",
+  "rules": [
+    {
+      "id": "CX-TEST-CI-ENV",
+      "title": "CI runs the native suite on a matching environment",
+      "level": "must",
+      "statement": "Run CI on explicit request, via a CI branch or manual dispatch, and only for the requested targets; run every release-blocking target for each release candidate. Match the native round's target, OS generation, pinned toolchain, and tool versions, running the suite's own stage commands and nextest profile. Pin hosted images explicitly without floating labels. When no hosted image matches the tested OS generation, keep the target and architecture, pick the nearest available desktop or server build, and document every difference and its reason; fail any requested job whose image misses that selection. Enrolled native rounds supply platform evidence; hosted images never establish support for their OS version.",
+      "checked_by": [
+        {"kind": "review", "by": "Compare the workflow with the enrolled environment, tool pins, suite stages and nextest configuration."}
+      ],
+      "rationale": "A CI failure should be reproducible on the tested runner without translating the suite.",
+      "serves": ["G1"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-TEST-HERMETIC",
+      "title": "Hermetic tests",
+      "level": "must",
+      "statement": "Build and test offline using a lock and staged dependencies, writing only to attempt-specific scratch (including Cargo output). Where supported, mount the source read-only and disable network access; otherwise record the controller's source recheck as detection only. Record the actual containment in every run.",
+      "checked_by": [
+        {"kind": "tool", "by": "Read-only source tree and no network in the cell, where the platform enforces it"},
+        {"kind": "tool", "by": "Controller source-drift check (detection)"}
+      ],
+      "rationale": "The controller's source-drift check fails the cell if a test changes the source tree, but it detects rather than proves.",
+      "serves": ["G8"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-TEST-CLOSURE",
+      "title": "Test inputs inside the source profile",
+      "level": "must",
+      "statement": "Build and test each native cell from its staged, verified inventory with locked offline dependencies, listing toolchains and system libraries separately. Scan `include_str!`, `include_bytes!`, and `CARGO_MANIFEST_DIR`-relative reads for omissions, and exercise the staged build and runtime reads to confirm closure.",
+      "checked_by": [
+        {"kind": "tool", "by": "Native cells built and run from the staged, verified inventory"},
+        {"kind": "tool", "by": "Test-closure scan before a round"}
+      ],
+      "rationale": "A source profile can omit files read through `include_str!` or `CARGO_MANIFEST_DIR`.",
+      "serves": ["G1"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-TEST-PORTABLE-DEPS",
+      "title": "Vendored trees within path bounds",
+      "level": "must",
+      "statement": "Keep vendored dependency trees within the payload's path rules. When a dependency includes unusable test fixture paths that are not required inputs, strip them only through a recorded, digest-bound payload transformation that lists every omitted file, updates vendor checksums, and builds from that exact payload.",
+      "checked_by": [
+        {"kind": "tool", "by": "Test runner payload inventory and transformation record"}
+      ],
+      "rationale": "An unpackable path prevents the runner from using even the valid files in the same payload.",
+      "serves": ["G1"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-TEST-SKIP",
+      "title": "Platform skips are declared",
+      "level": "must",
+      "statement": "Give every platform-skipped test an `ignore` reason and record the skip in the catalog so the claim names its exclusions. Cross-compilation alone earns no native support claim.",
+      "checked_by": [
+        {"kind": "tool", "by": "`ignore_without_reason` lint"},
+        {"kind": "tool", "by": "Native catalog skip record"}
+      ],
+      "rationale": "The cell's claim names what it excludes.",
+      "serves": ["G1"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-TEST-FLAKY",
+      "title": "No retry loops in tests",
+      "level": "must",
+      "statement": "Never add retry loops inside test code. The controller retries a cell only after a positively settled infrastructure failure within its frozen budget (three attempts total by default) and retains every attempt. Reconcile timeouts or lost replies instead of redispatching blindly. A later pass never erases a test or policy failure on identical inputs; a quarantined test leaves its claim open until fixed or narrowed.",
+      "checked_by": [
+        {"kind": "tool", "by": "Test runner cell attempt and stage run records"},
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "After a lost reply the original remote run may still be active; a failed test for the same inputs may expose a nondeterministic fault.",
+      "since": "1.0.0"
+    }
+  ]
+}

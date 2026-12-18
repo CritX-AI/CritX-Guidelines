@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="252" viewBox="0 0 450 210" role="img" aria-labelledby="title desc">
+  <title id="title">Guide build and examination</title>
+  <desc id="desc">From the policy sources, ReGen builds the HTML guide and agent text. CritX CERT assesses the bound policy records and analyzes the assurance case.</desc>
+  <style>
+    svg { color: #181c23; font: 19px "IBM Plex Sans", system-ui, sans-serif; }
+    .build { color: #355da8; }
+    .examine { color: #a44933; }
+    text { text-anchor: middle; fill: currentColor; }
+    .name { font-size: 21px; font-weight: 600; }
+    path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f5f7fa; }
+      .build { color: #7ca5f4; }
+      .examine { color: #e78f78; }
+    }
+  </style>
+  <path d="M132 13h20v24h-20z M137 8h20v24 M137 20h10m-10 5h10m-10 5h6"/>
+  <text class="name" x="245" y="30">Policy sources</text>
+  <g class="build">
+    <path d="M225 49v10H113q-8 0-8 8v14m-6-6 6 6 6-6"/>
+    <path d="M50 97q7-2 14 2 7-4 14-2v20q-7-2-14 2-7-4-14-2z M64 99v20"/>
+    <text class="name" x="125" y="115">ReGen</text>
+    <path d="M105 130v15m-5-5 5 5 5-5"/>
+  </g>
+  <g class="examine">
+    <path d="M225 59h112q8 0 8 8v14m-6-6 6 6 6-6"/>
+    <path d="M267 95h-9v24h17v-3 M282 104a8 8 0 1 1-16 0 8 8 0 1 1 16 0z M280 110l7 7"/>
+    <text class="name" x="363" y="115">CritX CERT</text>
+    <path d="M345 130v15m-5-5 5 5 5-5"/>
+  </g>
+  <text x="105" y="171">HTML guide</text>
+  <text x="105" y="196">Agent text</text>
+  <text x="345" y="171">Policy assessment</text>
+  <text x="345" y="196">Case analysis</text>
+</svg>
