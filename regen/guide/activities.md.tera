@@ -1,0 +1,7 @@
+{% macro rule(cell) %}{{ cell.obligation | replace(from="_", to=" ") }}; {{ cell.scope | replace(from="_", to=" ") }}; {{ cell.freshness | replace(from="_", to=" ") }}{% endmacro rule -%}
+| Activity | Catalog checks |{% for t in data.release_types %} {{ t.title }} |{% endfor %}
+| --- | --- |{% for t in data.release_types %} --- |{% endfor %}
+{% for a in data.activities_by_release_type -%}
+| {{ a.activity }} (`{{ a.id }}`) | {% for id in a.catalog_checks %}{% if not loop.first %}, {% endif %}`{{ id }}`{% endfor %} | {{ self::rule(cell=a.development) }} | {{ self::rule(cell=a.candidate) }} | {{ self::rule(cell=a.release) }} |
+{% endfor %}
+{{ data.deferral }}

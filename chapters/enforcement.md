@@ -1,0 +1,44 @@
+# Enforcement
+
+Run the same check definitions locally and in CI, scoped to the affected change and release type. Execute them directly or through a test runner so ordinary CI needs no daemon, database, or browser; opt into durable campaigns only when native execution needs restartable recovery.
+
+## Where checks run
+
+| Where | What to do |
+| --- | --- |
+| Local work | Run affected checks before handing off a change. Use the host validation guard where available (or platform resource and process limits) with a dedicated Cargo target directory per active validation; keep routine edit-test-fix loops free of manual gates. |
+| Local pre-commit | In the release repository layout, run `.githooks/pre-commit` for applicable local checks on `main`; other branches skip it. |
+| CI | Use the shared `ci/workflow-template.yml` (CX-TEST-CI-ENV), requesting targets via a CI branch or manual dispatch and comparing against trusted base rules. Select affected lint, test, proof, trace, and documentation checks; keep release trains and publication jobs out of routine CI. |
+| Native and release checks | Run planned suites and feature sets across supported targets on enrolled runners, which accept sources and run catalog suites without prompting. Count every missing required cell as unexamined, never as a pass. |
+
+Verify check availability before relying on a result; [`GAPS.md`](../GAPS.md) lists checks current tools cannot yet perform. A recorded test observation can support its own claim while another required check remains unavailable, without ever counting as a pass for that unrun obligation.
+
+For commands, hooks and services, [exercise the diagnostic contract](diagnostics.md#check-the-boundary) in the host that receives the result. A successful build alone says nothing about a tool's error output.
+
+## Ratchet
+
+Track existing violation sites by lint, crate, file, and item. New crates start empty, no change may introduce a new site, and fixing a site removes it from the baseline in the same change. Absence from a Linux-only scan does not prove a Windows-only site disappeared; require an invocation covering that target or bound source confirming removal. At release, enforce the kernel zero-violation threshold in CX-RUST-LINTS (D-OPEN-01) while non-kernel crates continue shrinking their [[ratchet|ratchet]].
+
+## Deterministic checks
+
+Pin static checks to exact tool versions, configuration, selected inputs, and target, running offline so identical inputs always reproduce the same verdict. For empirical checks, record the environment, limits, and seeds as applicable. A failure followed by a pass on unchanged inputs leaves the obligation unmet; retain both attempts, treating a passing retry after a verified infrastructure interruption as a distinct case. Reserve human review for rules requiring judgment (`checked_by` entries of kind `review`).
+
+## Justification classes
+
+Every deviation requires a defined justification class rather than free text alone. Open every `#[expect(…, reason)]`, crate exception, and deferral reason with a class ID followed by the site-specific rationale.
+
+```regen-include
+justification-classes
+```
+
+Review deviations per release from a generated [[justification-inventory|justification inventory]] grouped by class, crate, and rule, checking each class's required fields: `J-TEST` applies only to test code, and `J-PERFORMANCE` cites a measurement. For `J-DEFERRED`, verify the target release, reopening trigger, and owner planning-authorization reference. A candidate may list "authorization pending," but until the inventory cites the owner's authorization, the entry defers nothing: the activity or site remains outstanding and a release cannot carry it. Verify that each reason fits its specific site, and never claim automated inventory coverage until the check exists.
+
+## Human- and agent-tailored transformations
+
+ReGen turns the same policy records into chapter tables with linked definitions for readers and a compact `agents/all.txt` for agents. Cite stable rule IDs in reviews and findings so either audience can locate the governing requirement.
+
+## Review and acceptance
+
+Review [consequential and severe changes](work-modes.md#classify-the-change) independently and bind findings to the exact delivered bytes in `critx.review/1`. Changing a gate or its trust boundary is itself at least `consequential`.
+
+Match every [[evidence-basis-criterion|evidence-basis criterion]] to its frozen check definition, current verifier inputs, policy, and required targets. A valid CI report never covers changed verifier inputs, an untested target, or an older commit when an activity requires the release commit. Missing or stale required support remains unmet, and owner-only judgments remain pending. Neither an examination nor a fulfilled decision authorizes a release.

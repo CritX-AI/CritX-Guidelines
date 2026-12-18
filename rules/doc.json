@@ -1,0 +1,129 @@
+{
+  "format": "critx.guideline-rules/1",
+  "family": "doc",
+  "prefix": "CX-DOC-",
+  "title": "Documentation and operator diagnostics",
+  "rules": [
+    {
+      "id": "CX-DOC-TASK",
+      "title": "Instructions are numbered steps",
+      "level": "must",
+      "statement": "Write procedures as numbered steps: one action per step, the exact command, the expected result, and what to do if the outcome differs, with no narration around them.",
+      "checked_by": [
+        {"kind": "review", "by": "Review checklist"},
+        {"kind": "tool", "by": "Example runner"}
+      ],
+      "rationale": "Focus human documentation on common workflows and concrete commands rather than prose narration.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-DOC-SHOW",
+      "title": "Show structure as explorable visualizations",
+      "level": "must",
+      "statement": "Model components, interfaces, and dependencies in a ReGen-native architecture model, adding SysML v2 import when needed. Publish explorable ReGen views of structure, flows, traces, and arguments, paired with a generated navigable text view of the same nodes, edges, status, and evidence links for keyboard and screen-reader access.",
+      "checked_by": [
+        {"kind": "review", "by": "Check declared component interfaces and boundaries against the implementation"},
+        {"kind": "tool", "by": "ReGen rendering and keyboard and text-view checks on representative views"}
+      ],
+      "rationale": "One model gives readers the same structure in the diagram and accessible text and avoids a second architecture source.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-DOC-8020",
+      "title": "Main pages cover the common workflows",
+      "level": "must",
+      "statement": "Keep main pages (getting started, workflows, concepts) focused on common workflows. Move parameter catalogs, format details, edge cases, and internals to code-generated reference pages or linked appendices.",
+      "checked_by": [
+        {"kind": "tool", "by": "Page size budget"},
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "Everything beyond the common workflows is complete but kept out of the main path.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-DOC-TERMS",
+      "title": "Terms come from the glossary",
+      "level": "must",
+      "statement": "Use ReGen glossary terms in sentence case, link the first use per page, and mark intentional references explicitly wherever auto-matching would be ambiguous.",
+      "checked_by": [
+        {"kind": "tool", "by": "ReGen glossary diagnostic for unknown explicit references and ambiguous forms"}
+      ],
+      "rationale": "Every reader takes the same meaning from a term.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-DOC-CLAIMS",
+      "title": "No claims beyond the checks",
+      "level": "must",
+      "statement": "State nothing beyond what a check establishes. Run executable examples against disposable fixtures in CI; mark examples with external or owner-authorized effects and validate their arguments against the command definition without executing them. Render first-party guides, showcases and capability receipts through the product’s own project, component library and schema contracts. Do not duplicate them in hardcoded HTML, SVG or script generators. In CI, compare every committed or shipped guide tree byte for byte with a clean rebuild from the tagged source.",
+      "checked_by": [
+        {"kind": "tool", "by": "Example runner"},
+        {"kind": "tool", "by": "Drift checks"}
+      ],
+      "rationale": "A changed record shape breaks the example, not the reader.",
+      "serves": ["G10"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-DOC-AGENTS",
+      "title": "Agents learn from records and skills",
+      "level": "must",
+      "statement": "Feed agents MCP capability records, the `next` action in every refusal, and short skills with worked examples instead of long manuals. Keep skills within their size budget and link references rather than copying them.",
+      "checked_by": [
+        {"kind": "tool", "by": "Skill size test"},
+        {"kind": "tool", "by": "Parity tests"}
+      ],
+      "rationale": "Agents get their guidance through MCP and skills instead of long pages.",
+      "serves": ["G3"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-DOC-DIAG-ERROR",
+      "title": "Explain the failure and the next safe action",
+      "level": "must",
+      "statement": "Name the failed operation and affected input or field, the known cause and the next safe action. Keep the stable code and location available to callers. For a limit, report the quantities and units when known, distinguish fixed from adjustable bounds and point to the applicable setting or guide. Say which effects are known, absent or uncertain before suggesting a retry.",
+      "checked_by": [
+        {"kind": "review", "by": "Compare the failure at the user boundary with the cause, original location, available remedy and actual output state"}
+      ],
+      "rationale": "A plausible but incorrect retry can repeat an effect or destroy the last good output.",
+      "serves": ["G2", "G3", "G6"],
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-DOC-DIAG-WARNING",
+      "title": "Distinguish degraded results from failed requirements",
+      "level": "must",
+      "statement": "Use a warning only when the operation can continue under its contract. Identify what succeeded, what changed or was omitted, its consequence and the remedy. Bound repetitions and report suppressed counts when known. Preserve the warning through the declared result field or diagnostic channel. Never downgrade a failed requirement, missing evidence or uncertain delivery to a warning.",
+      "checked_by": [
+        {"kind": "review", "by": "Exercise a degraded result and the corresponding required failure; compare messages, retained results and status"}
+      ],
+      "rationale": "An optional omission and an unmet obligation require different decisions.",
+      "serves": ["G2", "G3", "G11"],
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-DOC-DIAG-EXIT",
+      "title": "Preserve exit and channel contracts",
+      "level": "must",
+      "statement": "Document and test stable exit meanings per command. Distinguish success, an unmet check, refusal and operational failure in the result and status as the protocol permits. Reserve stdout for the requested result or protocol frames, including declared refusals. Use stderr or the host diagnostic channel for other messages. Check required writes and flushes; never claim delivery on failure. Libraries return outcomes rather than exiting the process.",
+      "checked_by": [
+        {"kind": "review", "by": "Capture status, stdout and stderr separately, parse each structured response and exercise an unavailable output sink"}
+      ],
+      "rationale": "A valid negative finding can be a complete response. A partial write cannot.",
+      "serves": ["G1", "G2", "G3"],
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-DOC-DIAG-LOG",
+      "title": "Keep logs bounded and safe to share",
+      "level": "must",
+      "statement": "Keep routine operation quiet. When logging, record severity, operation, outcome and only the context needed for correlation. Make verbose traces opt-in. Bound event size and frequency, and limit retention for persistent logs. Escape untrusted controls and line breaks in human messages; use the format serializer for machine records. Exclude secrets, raw payloads, unrelated paths, full argument lists and environment dumps at every level. Keep logs separate from canonical results and evidence.",
+      "checked_by": [
+        {"kind": "review", "by": "Inspect normal and verbose output with a sentinel secret, control characters, repeated events and an oversized input"}
+      ],
+      "rationale": "A diagnostic must not disclose private inputs, forge another event or change the bytes a caller verifies.",
+      "serves": ["G2", "G8", "G12"],
+      "since": "1.2.0"
+    }
+  ]
+}

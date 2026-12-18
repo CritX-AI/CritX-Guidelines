@@ -1,0 +1,505 @@
+{
+  "entries": [
+    {
+      "byte_len": 19,
+      "key": ".gitattributes",
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "byte_len": 171,
+      "key": ".githooks/pre-commit",
+      "sha256": "bee3498be124ea583cd49b9822fb13ec8788b220d6e0be2ef287d9d8d66a040b"
+    },
+    {
+      "byte_len": 6875,
+      "key": ".github/workflows/ci.yml",
+      "sha256": "e542c0f595cfdfa4dae588cc3298c6be06c8d0b60e047d2ef5094b18ee015186"
+    },
+    {
+      "byte_len": 111,
+      "key": ".gitignore",
+      "sha256": "a253ce268d78a74ea1e41a2367dce34b0bb515c0436b89afbdbd3114b4326f3e"
+    },
+    {
+      "byte_len": 2939,
+      "key": "AGENTS.md",
+      "sha256": "05e5d56ef50870160e3a41e918a2fcb6f5b4e3fea82c77f5f1935eeb2fd03cf9"
+    },
+    {
+      "byte_len": 7509,
+      "key": "GAPS.md",
+      "sha256": "2cd3c859b089f6749d67fc9e47e06b374819ec53207e7ada1d41726336b2b190"
+    },
+    {
+      "byte_len": 1085,
+      "key": "LICENSE",
+      "sha256": "facb0b1b799fa4a5e71c3715e80f3637c242ff827dac29232a89ed58c06282f9"
+    },
+    {
+      "byte_len": 420,
+      "key": "NOTICE.md",
+      "sha256": "8f424e69fc5abe303d11e0f338ce6ca55546f038b1f7146f15d1adf19f944ce8"
+    },
+    {
+      "byte_len": 16092,
+      "key": "README.md",
+      "sha256": "09f9b0191f8d325b71db7ba024b67100067c1598cba3c2da21e4d60c9c3a0676"
+    },
+    {
+      "byte_len": 11822,
+      "key": "assurance-case.json",
+      "sha256": "f90855146c4d5817193468685c7723e5fda8855c7cba0ee6a55f8339164db2d8"
+    },
+    {
+      "byte_len": 4368,
+      "key": "cert/baseline-1.2.0-policy.json",
+      "sha256": "08ce245661a4d56a1a90653ed07b9a113cd95803ab684e296d55e77622404197"
+    },
+    {
+      "byte_len": 4364,
+      "key": "cert/policy.json",
+      "sha256": "edfa4b876e72d32587ad50a3fd8b84ed4dc4d9cfe3b6d411ce5c78e2349614a4"
+    },
+    {
+      "byte_len": 14821,
+      "key": "chapters/assurance.md",
+      "sha256": "2e30c380e37689de2b1ae991cdcbb72e82b92be91d102ac986cf9a0f54630556"
+    },
+    {
+      "byte_len": 4197,
+      "key": "chapters/configuration.md",
+      "sha256": "92a5c98d2c645e7495aa204c54a298a15500900e0ea8f125aac7c46f1798e681"
+    },
+    {
+      "byte_len": 6266,
+      "key": "chapters/diagnostics.md",
+      "sha256": "15af66fcc0372aa4daffcde6665bc4231b863e8b08954a463b68650a7209f439"
+    },
+    {
+      "byte_len": 7079,
+      "key": "chapters/documentation.md",
+      "sha256": "c9b2389fa96f53994b0d6c2569346fed753bb1df4018fee3297e2a2963566265"
+    },
+    {
+      "byte_len": 4830,
+      "key": "chapters/enforcement.md",
+      "sha256": "a652569aa2ea94cc69240b4deb7ddae27403c060052475ce5ac64c7ccabc7a0d"
+    },
+    {
+      "byte_len": 237,
+      "key": "chapters/glossary.md",
+      "sha256": "764f51375f6b69a141335a591ff5d3b0b9be5535df97c2f574693838420fbbbc"
+    },
+    {
+      "byte_len": 3707,
+      "key": "chapters/index.md",
+      "sha256": "2eea9f8186f10f37049586f1b25cf297f28ab64c3d1b92aecdd9005881a28a2e"
+    },
+    {
+      "byte_len": 6248,
+      "key": "chapters/maintenance.md",
+      "sha256": "8d085f68bc0d714334dbdc3344101cd07339d7ad9d0322fb66a354e9d3f89cb1"
+    },
+    {
+      "byte_len": 1992,
+      "key": "chapters/platforms.md",
+      "sha256": "e0d94664acdf1281b04efb19575944dc3bc53bd77d93c7257c4827efd15ce9b7"
+    },
+    {
+      "byte_len": 2351,
+      "key": "chapters/rollout.md",
+      "sha256": "fe6be8a9a05da4abd45b13aa86bb5c77cffce94fee421697d2ab78369c22a4fa"
+    },
+    {
+      "byte_len": 5665,
+      "key": "chapters/rust.md",
+      "sha256": "75294eacd9e246c8c4d546859a7ec930864bc3d167636e9b3ddff93bc30fd820"
+    },
+    {
+      "byte_len": 3458,
+      "key": "chapters/scripting.md",
+      "sha256": "6eea682dc2e0971eaa60aec54bb5951d60581cbfb94d72139defcec6ef193a4e"
+    },
+    {
+      "byte_len": 4241,
+      "key": "chapters/use-case.md",
+      "sha256": "d943d298fc6aaef2ac05693f38fb6d0c3d3e76354b2bbcdebe54c1ff82678f4d"
+    },
+    {
+      "byte_len": 2508,
+      "key": "chapters/verification.md",
+      "sha256": "64f32c0574c8ce1feea16f16739734db0711e319d26a6403b38bf18c91e8bea1"
+    },
+    {
+      "byte_len": 7713,
+      "key": "chapters/work-modes.md",
+      "sha256": "d1aa8503708dafb26ee398adee44940da89fb6185a23e5e0df0b8c7d4897d160"
+    },
+    {
+      "byte_len": 433,
+      "key": "ci/nextest.toml",
+      "sha256": "c10483edfed81b1ca2264414f5bfe76ce20ace1fbb9a61b7ce23d107810ac46c"
+    },
+    {
+      "byte_len": 9095,
+      "key": "ci/verify_sources.py",
+      "sha256": "3fc91ba06dbb101ee703bda85b4cddfd43843977d164112201e542e7bfdc5049"
+    },
+    {
+      "byte_len": 10394,
+      "key": "ci/workflow-template.yml",
+      "sha256": "2c0cc21f21f0ae7d95302498ec11616f11163385b56ccf1b63a60c01516437d7"
+    },
+    {
+      "byte_len": 32063,
+      "key": "decisions.json",
+      "sha256": "c1575f485b199268c6cbceb3592a35067e4faa6fce4abda7958adf2680075ae0"
+    },
+    {
+      "byte_len": 2282,
+      "key": "docs/configuration.svg",
+      "sha256": "26d0c6567297ab2fb674d3d186f728b9f2dfba2e38a6af445716ca29e4082b7a"
+    },
+    {
+      "byte_len": 1715,
+      "key": "docs/guide-build.svg",
+      "sha256": "5ddedfb60ca8cd0f9f391d1715d40b416caca5789365e5172f51c5d7924b66b5"
+    },
+    {
+      "byte_len": 5538,
+      "key": "docs/guide-pages.json",
+      "sha256": "2d41007c1e5a63650502ff9caf273653c7c3b9f2086d5f62de111d40c88f24d8"
+    },
+    {
+      "byte_len": 412,
+      "key": "docs/ranks/v1.svg",
+      "sha256": "dd00e66705e6d5b16060c5557d3ec4e97005b816f05497b9663294d164117d1f"
+    },
+    {
+      "byte_len": 412,
+      "key": "docs/ranks/v2.svg",
+      "sha256": "70c06d379e887f8f483e02221030112bce5505496409f4abb02f3b57d0be926d"
+    },
+    {
+      "byte_len": 412,
+      "key": "docs/ranks/v3.svg",
+      "sha256": "1ce1e0ee95f3b0ad320c900bdbaa9870d257863bdcc5b20af0acd1495bba7b5c"
+    },
+    {
+      "byte_len": 412,
+      "key": "docs/ranks/v4.svg",
+      "sha256": "9b3fe3105ac7704eb41b1e14ef6d6d4ef3f0c1a8569c1eca92be25600940c72e"
+    },
+    {
+      "byte_len": 365,
+      "key": "docs/ranks/v5.svg",
+      "sha256": "5d18674c039b824dd4c67c8dc3bce7f430a2386fd81ee2842795eea328d07059"
+    },
+    {
+      "byte_len": 194227,
+      "key": "docs/rust-rules.png",
+      "sha256": "3857e04ab8f6bac9ed33f220ec8c5ffb420889aef73efc75a547b7f7860d5585"
+    },
+    {
+      "byte_len": 242275,
+      "key": "docs/verification-levels.png",
+      "sha256": "106fd32129fe4dd132c183ca1a9b332b4f8e7df981c78d9858dc5185a523d070"
+    },
+    {
+      "byte_len": 149939,
+      "key": "evidence/assessment.json",
+      "sha256": "706f4e67a3d017c20674524df5191b0d65136862eba067b494674590dc8653b6"
+    },
+    {
+      "byte_len": 12857,
+      "key": "evidence/double-build.json",
+      "sha256": "a988464beadb0954282c758a783ee8eb0e5bc9e8c7c45bde9afd0c7ca05646b3"
+    },
+    {
+      "byte_len": 5057,
+      "key": "evidence/source-verification.json",
+      "sha256": "de988749c9983d821822b162a4204795202aeddb294c32af8de2283aca6847ec"
+    },
+    {
+      "byte_len": 18684,
+      "key": "glossary.json",
+      "sha256": "ed76413231c3480ae86919f30dc921b76b897b548cc304b07e6136f1a1da4061"
+    },
+    {
+      "byte_len": 7281,
+      "key": "goals.json",
+      "sha256": "e58d8bff10de136b66ffade70ea71779ce820a13297203011af092d3e0e863b3"
+    },
+    {
+      "byte_len": 2539,
+      "key": "guidelines.json",
+      "sha256": "15458755315fe16f42ef2640ca0dda06f85dd72babfed7fa34636837e3fa812d"
+    },
+    {
+      "byte_len": 2170,
+      "key": "justifications.json",
+      "sha256": "337696ec5170b827ded6b2af5911d0d745b62a2abf1d24cf6fa98908dc0a0b2c"
+    },
+    {
+      "byte_len": 1495,
+      "key": "lints/workspace-lints.toml",
+      "sha256": "54ea43ae05da11c45f1fb2416837a92ceef442fb06cef7b661026c7adc53b041"
+    },
+    {
+      "byte_len": 3173,
+      "key": "policies/release.md",
+      "sha256": "306a21ed23843ef3b80183f6086fa689bd36b7e80aa86bd6b9df1abe3a738b0a"
+    },
+    {
+      "byte_len": 328,
+      "key": "profiles/change.json",
+      "sha256": "5c873c64515700e6cffe136a18a722b0d4fd7bfd8d55c5ac8aa4dace20ce7c1e"
+    },
+    {
+      "byte_len": 332,
+      "key": "profiles/mission.json",
+      "sha256": "00a481f576ebdd0d7a31fd2f2522c482f3e3c4558b8e4dff8089bc011c97df1c"
+    },
+    {
+      "byte_len": 308,
+      "key": "profiles/quick.json",
+      "sha256": "beb52ca78ec352b4f9825b311505acc6b9462f154975a71129ef23ac39577b24"
+    },
+    {
+      "byte_len": 325,
+      "key": "profiles/release.json",
+      "sha256": "d9d3a0ce81ab4568df937877c7bf24d0245b359f24e760220906d545e749536f"
+    },
+    {
+      "byte_len": 978,
+      "key": "regen.project.json",
+      "sha256": "c1a211606e0493d5a407c16221a3da2261332ca602d4a967db8821d3ba280185"
+    },
+    {
+      "byte_len": 665,
+      "key": "regen/guide/activities.md.tera",
+      "sha256": "92687b1ed7704617a56622a0352bc8c75ca90b27bdbd2ed97f43db288c2ce9bb"
+    },
+    {
+      "byte_len": 89,
+      "key": "regen/guide/assumptions.md.tera",
+      "sha256": "ea525427b0bc942819c3a1eca4be35740117bf3bf08a300429787d226542d706"
+    },
+    {
+      "byte_len": 385,
+      "key": "regen/guide/decisions.md.tera",
+      "sha256": "00ca6a5e9d9dc700a0c05666ef703beb778d1b5f12e9a207feba4d949284b2f1"
+    },
+    {
+      "byte_len": 334,
+      "key": "regen/guide/diagnostics.md.tera",
+      "sha256": "098a4121baf08cd63144ab76b77a89ae05e06fd75e10177b09796ac5618fed7f"
+    },
+    {
+      "byte_len": 153,
+      "key": "regen/guide/goals.md.tera",
+      "sha256": "e70bb05247030f13d89504f39ca81abfdeaa5368c2fc0a28a1a18b5cb604a811"
+    },
+    {
+      "byte_len": 155,
+      "key": "regen/guide/justifications.md.tera",
+      "sha256": "b26b1a0ff094dacb5e2e8516e538735508a0397467f0809c4ac88f8e4f698193"
+    },
+    {
+      "byte_len": 417,
+      "key": "regen/guide/levels.md.tera",
+      "sha256": "ba4fb551aea04e20cdc2ab351e0a9741baf8b3ba7e2c04020094ba5472bd6c40"
+    },
+    {
+      "byte_len": 151,
+      "key": "regen/guide/platforms.md.tera",
+      "sha256": "a57ccf6cfdba848d6803316f55d13cabab27edb55a4d7a8a039c49d02bc0f2b0"
+    },
+    {
+      "byte_len": 522,
+      "key": "regen/guide/rules.md.tera",
+      "sha256": "4ec85cc0544d910d6968f60483f8fcaf9986a8b14022029f96e93d071b072382"
+    },
+    {
+      "byte_len": 384,
+      "key": "regen/guide/upstream.md.tera",
+      "sha256": "1570ae9c42f56adccbd736aa7d34792a24181ba690b75a7255882b2281849522"
+    },
+    {
+      "byte_len": 3087,
+      "key": "regen/shell-library/NOTICE.txt",
+      "sha256": "ed10332c92d481649e9b96f8ba81db6ead9483ca39ba77c33861048743b52ffb"
+    },
+    {
+      "byte_len": 15086,
+      "key": "regen/shell-library/assets/favicon.ico",
+      "sha256": "6deecac654b4c799d640606f877c500d45ea465c57244ed6dad4639592e3078f"
+    },
+    {
+      "byte_len": 2242,
+      "key": "regen/shell-library/assets/favicon.svg",
+      "sha256": "0c8e7c1fd34c30081d792bca7cbb6f92e52d6cfde067b2985926411ef4a7a14d"
+    },
+    {
+      "byte_len": 1782,
+      "key": "regen/shell-library/assets/r1-paper.svg",
+      "sha256": "7c5e866e8d030c2cf98c42a9d4ef9a2264335418bff5ebcc1fcb42d588261df5"
+    },
+    {
+      "byte_len": 2137,
+      "key": "regen/shell-library/assets/r1.svg",
+      "sha256": "bb3343f6ed1421e337c1817ff0c3b5a89f374e4847e39578a6bac590290ee207"
+    },
+    {
+      "byte_len": 1121,
+      "key": "regen/shell-library/library.json",
+      "sha256": "f53af3c6eafd149de7e6d08fb74c642bf8e03f27c862d8303e76a043043be011"
+    },
+    {
+      "byte_len": 13139,
+      "key": "regen/shell-library/scripts/guide.js",
+      "sha256": "06e34ba4ca48a0a6201d4e962b8d0acf482661864b6fb4c69fe153d1b43e7530"
+    },
+    {
+      "byte_len": 6024,
+      "key": "regen/shell-library/scss/_tokens.scss",
+      "sha256": "8885705de24d15928604398da12ac4c55bfcb41a370b3e846b75dfd12e053a90"
+    },
+    {
+      "byte_len": 32659,
+      "key": "regen/shell-library/scss/guide.scss",
+      "sha256": "f0cec12118a196a6466eff6edbbd8dc6392e0ad17ebb084d5383a5682a29013a"
+    },
+    {
+      "byte_len": 21787,
+      "key": "regen/shell-library/templates/page.html",
+      "sha256": "2a28f9307ef8f19b6bc04f4674b3c2f0b37b1d8516667ad27e18615bed5b55a7"
+    },
+    {
+      "byte_len": 3382,
+      "key": "regen/site/agents.txt",
+      "sha256": "d874d19eec0e1ae971a0700a077b118a4080ceeda429b67d17100c5375b7e1b5"
+    },
+    {
+      "byte_len": 7079,
+      "key": "rules/configuration.json",
+      "sha256": "11da8c1368cd11fb4d537bc16d81291e1f990598c339a7f69213feb754ffaf29"
+    },
+    {
+      "byte_len": 8051,
+      "key": "rules/doc.json",
+      "sha256": "2a30544dd53f7bbd413da378d3fd4b79a8c3f1ef851ea7371bd3785a4e1d0147"
+    },
+    {
+      "byte_len": 5065,
+      "key": "rules/platform.json",
+      "sha256": "2bcf0a09db7a4d72ecec13be77a160101cc62668521bc547dc23dbb5b76ff2bd"
+    },
+    {
+      "byte_len": 15536,
+      "key": "rules/rust.json",
+      "sha256": "24b693c6a3380057562396461939ae20ae329595d88a48e35a9b11d7eb09e266"
+    },
+    {
+      "byte_len": 4851,
+      "key": "rules/scripting.json",
+      "sha256": "30ead31b11d681100bb49c2dc2bea71865053d4e439bde76a37f050832b6f018"
+    },
+    {
+      "byte_len": 5199,
+      "key": "rules/test.json",
+      "sha256": "541154fd4a856a4468a45c32c8f6c5cd2a49ea43374a67a80e13200a2cec7bb0"
+    },
+    {
+      "byte_len": 2706,
+      "key": "rules/trace.json",
+      "sha256": "0e297e8ab4ea21021e36f0bd632bf5818e1470416a05b92be96138f45728879a"
+    },
+    {
+      "byte_len": 7793,
+      "key": "rules/verify.json",
+      "sha256": "71543bcabe837806468227ced7536f5ea97c876904deff40b78095aed21ca5ff"
+    },
+    {
+      "byte_len": 2199,
+      "key": "schema/decisions.schema.json",
+      "sha256": "d7e2757ea78f8ae46049016707419bdc70b63a3d08267c8a2fd7ba5895c9fe7f"
+    },
+    {
+      "byte_len": 1800,
+      "key": "schema/default-profile.schema.json",
+      "sha256": "5b3117d4114a7261825c33b64293f09ce7f6440892b4bec77521dcce960f6f7f"
+    },
+    {
+      "byte_len": 1252,
+      "key": "schema/goals.schema.json",
+      "sha256": "38fdb4615a39e8ae93655fe7b266e0a9f0db1c00d4b0a26da999bfee320a43a8"
+    },
+    {
+      "byte_len": 2670,
+      "key": "schema/guidelines.schema.json",
+      "sha256": "97e2cdb641894a34d447493286293a7feaca599a4272182ca1ea3de18004bdd6"
+    },
+    {
+      "byte_len": 823,
+      "key": "schema/justifications.schema.json",
+      "sha256": "04bf26ffceb803dbf6dbea31b77e5f0f7c812a7442c79a49d6a7a6d924d51803"
+    },
+    {
+      "byte_len": 2649,
+      "key": "schema/rules.schema.json",
+      "sha256": "30093d0cb7f1cd045b521a1fd53cf6c1947d291cae79c3f33cf865d103c81d22"
+    },
+    {
+      "byte_len": 1857,
+      "key": "schema/upstream-decisions.schema.json",
+      "sha256": "eb40a111db07fabc23000cc1175ce351d9ba421aefe65e4cbb1385c76005260c"
+    },
+    {
+      "byte_len": 3850,
+      "key": "schema/verification.schema.json",
+      "sha256": "e401c7ce3a14f40d9942a8ac33e4646f01197835dbd152a1632acc8b73c5595f"
+    },
+    {
+      "byte_len": 1269,
+      "key": "skills/critx-guidelines/NOTICE.md",
+      "sha256": "1c7afc3b26de0576153fcc5d0c35182b2bb3bfc1aa8e5bc8222a9e47b1bcb523"
+    },
+    {
+      "byte_len": 4016,
+      "key": "skills/critx-guidelines/SKILL.md",
+      "sha256": "bf14eef640e668054a5874d0362143c9b1fa329b92b218f2d312bbb8a8e48508"
+    },
+    {
+      "byte_len": 7335,
+      "key": "skills/critx-guidelines/references/checks.md",
+      "sha256": "f736ca42e58654960f4828cdf9e4c4ba4779c17862c3ba097fbbe006e122025d"
+    },
+    {
+      "byte_len": 4748,
+      "key": "skills/critx-guidelines/references/lookup.md",
+      "sha256": "2a8866beea15e6aa52ddcde2c33179d16482dd6cda46437392a800652224cda1"
+    },
+    {
+      "byte_len": 1074,
+      "key": "upstream/LICENSE-MIT-microsoft.txt",
+      "sha256": "7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322"
+    },
+    {
+      "byte_len": 5515,
+      "key": "upstream/decisions.json",
+      "sha256": "2daef62ab637bca58690e0ac94e6a64754cc1ea1986d5f0661046a6512bc1c17"
+    },
+    {
+      "byte_len": 136201,
+      "key": "upstream/microsoft-pragmatic-rust-guidelines.txt",
+      "sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
+    },
+    {
+      "byte_len": 9248,
+      "key": "verification.json",
+      "sha256": "66e6f00a65c42c004ea82000723d2c07177a9a4c17d734e345405c1b9ec83b36"
+    }
+  ],
+  "format": "critx.inventory/1"
+}

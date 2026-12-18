@@ -1,0 +1,59 @@
+CritX Development Guidelines HTML Guide Shell
+Copyright (c) 2026 Jan Toennemann <jt@critx.ai>
+
+The shell code uses the MIT License (see LICENSE at the repository root).
+
+Platform icons (MIT)
+The support matrix uses LinuxOutlined, WindowsOutlined and AppleOutlined
+from @ant-design/icons-svg 4.6.0 (inline-namespaced-svg/outlined/linux.svg,
+windows.svg and apple.svg). The shell embeds the original view boxes, fill
+rules and path data in templates/page.html and supplies the color and size.
+Trademarks belong to their respective owners. Use does not imply endorsement.
+
+Source: https://registry.npmjs.org/@ant-design/icons-svg/-/icons-svg-4.6.0.tgz
+License: https://github.com/ant-design/ant-design-icons/blob/7f2516ac91226d2b41f93b35cb5197c8d94f7189/LICENSE
+
+MIT LICENSE
+
+Copyright (c) 2018-present Ant UED, https://xtech.antfin.com/
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+LicenseRef-CritX-Artwork
+Jan Toennemann holds the rights to the CritX R1 artwork. Neither the MIT
+License nor ReGen's Apache-2.0 license covers this artwork or grants
+trademark rights. Modified distributions must remove or replace all forms
+of the CritX symbol and must not imply affiliation with or endorsement by
+the rights holder. Reusing or modifying the marks outside their authorized
+use requires the holder's written permission.
+
+The home link uses the transparent silver symbol (assets/r1.svg) and the
+paper profile (assets/r1-paper.svg). The browser icon uses the silver tile
+(r1-tile.svg, stored as assets/favicon.svg) with assets/favicon.ico as
+the fallback. The three SVGs are unmodified copies from
+examples/documentation/newbrand in the ReGen source revision pinned in
+README.md. The ICO is an unmodified copy from libraries/regen-docs/newbrand
+in ReGen.
+
+SHA-256 | source
+bb3343f6ed1421e337c1817ff0c3b5a89f374e4847e39578a6bac590290ee207 | assets/r1.svg
+7c5e866e8d030c2cf98c42a9d4ef9a2264335418bff5ebcc1fcb42d588261df5 | assets/r1-paper.svg
+0c8e7c1fd34c30081d792bca7cbb6f92e52d6cfde067b2985926411ef4a7a14d | assets/favicon.svg
+6deecac654b4c799d640606f877c500d45ea465c57244ed6dad4639592e3078f | assets/favicon.ico

@@ -1,0 +1,97 @@
+{
+  "format": "critx.guideline-goals/1",
+  "goals": [
+    {
+      "id": "G1",
+      "title": "Linux-first, cross-platform capable",
+      "statement": "Develop and run the controller on Linux first. Target CLI and MCP feature parity on Windows and macOS, recording every deviation with its reason and scope. Claim platform support only within the tested matrix (CX-PLAT-SUPPORT) for configurations with passing native cells."
+    },
+    {
+      "id": "G2",
+      "title": "Dependable",
+      "statement": "Use bounded, deterministic readers that refuse input beyond their limits. Size defaults for large local workloads and allow a runtime parameter to raise resource limits without changing tools or policy. Bind results to the exact bytes they describe and produce comparable canonical payloads across supported platforms."
+    },
+    {
+      "id": "G3",
+      "title": "Effective",
+      "statement": "Match process to the change using the smallest sufficient profile: `quick` for spec-free edits, `change` for requirement-backed work, `mission` for planned and independently reviewed work, or `release` for a checked argument. Give agents identical operation records over CLI and MCP and a concrete `next` action on every refusal."
+    },
+    {
+      "id": "G4",
+      "title": "Efficient",
+      "statement": "Keep routine work free of verification ceremony: `quick` edits require no authored lifecycle records. After planning, run affected checks and fix failures autonomously; reserve owner involvement for owner-basis acceptance and release-operation authorization. Work in parallel on disjoint scopes and reuse passing results whenever inputs and freshness rules permit."
+    },
+    {
+      "id": "G5",
+      "title": "Fits individual workflows",
+      "statement": "Support opt-in CLI, MCP, and skills for local work with no server or account. Keep responsibilities separate: ReGen transforms and renders; evidence examiners read supplied records without running tools; workflow tools produce lifecycle records. Keep shared record readers independent of products, third-party extensions separate from the tools they extend, and these guidelines versioned apart from any runtime dependency."
+    },
+    {
+      "id": "G6",
+      "title": "Durable execution where it pays",
+      "statement": "Run local tests and verification without a database by default. Opt into durable execution only for distributed campaigns or for consequential or severe work that needs restartable recovery. Expose both current and durable state."
+    },
+    {
+      "id": "G7",
+      "title": "Transformations serve the artifact",
+      "statement": "Use ReGen to produce the requested artifact, adding a provider or adapter when a format is missing. Request transformation evidence on what was carried, changed, or lost only when traceability or assurance requires it."
+    },
+    {
+      "id": "G8",
+      "title": "Safety and security by practice",
+      "statement": "Enforce bounded input, sound `unsafe` exceptions, locked and vetted dependencies, nextest, and native evidence for platform claims. Keep build and verification separate by default; examine supplied results without rerunning the tools that produced them."
+    },
+    {
+      "id": "G9",
+      "title": "One structured assurance argument",
+      "statement": "Keep shipped safety and security claims in one central GSN argument rendered by ReGen, paired with a navigable text view and direct links to current evidence."
+    },
+    {
+      "id": "G10",
+      "title": "Documentation without drift",
+      "statement": "Keep design models, decisions, concepts, use cases, assumptions, and verification strategy aligned with code. Trace applicable requirements through implementation to evidence, and store review annotations in a `critx.review/1` record separate from the subject."
+    },
+    {
+      "id": "G11",
+      "title": "Verification fitted to the work",
+      "statement": "Apply the highest risk floor from the profile, trusted path rules, tool effects and actual consequences. Local edits with no other trigger are `routine`. Changes to trust boundaries, secrets, privileges, input limits, refusal rules or check criteria are at least `consequential`, as are reversible external effects. Releases, irreversible shared effects and safety-critical effects are `severe`. Both higher classes require independent plan criticism and independent review of the delivery. Rigor sets what completeness you can claim; release type selects activities and freshness; verification strength sets the method per claim. Record scoped tailoring and deferrals at planning; a deferral never supports the deferred claim."
+    },
+    {
+      "id": "G12",
+      "title": "Any scale",
+      "statement": "Start from one command and a shipped default profile at any scale, from spec-free quick work to a combined release, extending the profile without weakening its risk floors. ReGen imports requirements and renders evidence; evidence examination verifies the bound work."
+    }
+  ],
+  "assumptions_of_use": [
+    {
+      "id": "AoU-1",
+      "title": "Trusted execution environment",
+      "statement": "The user provides a trusted execution environment and is responsible for it: the machine, account, operating system, file system, toolchains, and git installation behave as documented."
+    },
+    {
+      "id": "AoU-2",
+      "title": "Enrolled runners",
+      "statement": "The user owns remote runners and enrolls them explicitly. Enrollment permits in-scope catalog work without per-run approval; the controller verifies the enrolled identity."
+    },
+    {
+      "id": "AoU-3",
+      "title": "Pinned, offline builds",
+      "statement": "Toolchains and dependency locks are pinned, and builds run offline from those pinned inputs."
+    },
+    {
+      "id": "AoU-4",
+      "title": "One writer per working tree",
+      "statement": "Only one writer modifies a working tree and its local state at a time. Parallel work by the same user runs in separate git worktrees or on strictly disjoint files."
+    },
+    {
+      "id": "AoU-5",
+      "title": "Controlled publication",
+      "statement": "Development is private by default. A public push is publication, not a routine push. Check the outgoing content before every public write, including the push and pull request of a named contribution flow. Except for that push and pull request, the owner explicitly acknowledges each release operation, alone or in a named batch, in the conversation that drives the work or in a recorded release authorization. An unfinished batch can resume in a later session while its bytes and destinations still match and the owner has not withdrawn it. A passing check or an acceptance decision does not authorize publication."
+    },
+    {
+      "id": "AoU-6",
+      "title": "No local adversary",
+      "statement": "CritX excludes a local adversary who controls the user's account, enrolled runner, tools, or local state. Untrusted inputs remain in scope as bounded, fail-closed data: readers enforce explicit limits, refuse malformed or oversized input, and never let input content authorize an operation or select a reader, executable, or policy. Executing supplied code requires explicit selection by the user or a trusted plan."
+    }
+  ]
+}

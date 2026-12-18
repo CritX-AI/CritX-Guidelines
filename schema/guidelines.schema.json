@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:critx:guidelines:index:2",
+  "title": "Guidelines release index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "name", "title", "version", "status", "source", "upstream", "records", "release_policy", "profiles", "lints", "checks", "schemas", "chapters"],
+  "properties": {
+    "format": {"const": "critx.guidelines/2"},
+    "name": {"const": "critx-guidelines"},
+    "title": {"$ref": "#/$defs/text"},
+    "version": {"$ref": "#/$defs/text"},
+    "status": {"$ref": "#/$defs/text"},
+    "source": {"type": "object", "required": ["document", "revision"], "properties": {"document": {"$ref": "#/$defs/text"}, "revision": {"type": "integer", "minimum": 1}}},
+    "upstream": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "url", "repository", "commit", "file", "sha256", "licence", "licence_file", "decisions"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"}, "url": {"type": "string", "format": "uri"}, "repository": {"type": "string", "format": "uri"},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "file": {"$ref": "#/$defs/path"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "licence": {"$ref": "#/$defs/text"},
+        "licence_file": {"$ref": "#/$defs/path"}, "decisions": {"$ref": "#/$defs/path"}
+      }
+    },
+    "records": {
+      "type": "object", "additionalProperties": false,
+      "required": ["goals", "rules", "verification", "justifications", "decisions", "glossary"],
+      "properties": {
+        "goals": {"$ref": "#/$defs/path"}, "rules": {"$ref": "#/$defs/paths"}, "verification": {"$ref": "#/$defs/path"},
+        "justifications": {"$ref": "#/$defs/path"}, "decisions": {"$ref": "#/$defs/path"}, "glossary": {"$ref": "#/$defs/path"}
+      }
+    },
+    "release_policy": {"$ref": "#/$defs/path"}, "profiles": {"$ref": "#/$defs/paths"}, "lints": {"$ref": "#/$defs/path"},
+    "checks": {"type": "object", "required": ["policy", "assurance_case"], "additionalProperties": {"$ref": "#/$defs/path"}},
+    "schemas": {"type": "object", "required": ["index", "goals", "rules", "verification", "justifications", "decisions", "profiles", "upstream_decisions"], "additionalProperties": {"$ref": "#/$defs/path"}},
+    "chapters": {"$ref": "#/$defs/paths"}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "path": {"type": "string", "pattern": "^(?!\\.{1,2}(/|$))(?!.*?/\\.{1,2}(/|$))[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"},
+    "paths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/path"}}
+  }
+}

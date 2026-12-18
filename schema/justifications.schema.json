@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:critx:guidelines:justifications:1",
+  "title": "CritX justification classes",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "usage", "classes"],
+  "properties": {
+    "format": {"const": "critx.guideline-justifications/1"},
+    "usage": {"type": "string", "minLength": 1},
+    "classes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "applies_when", "example"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^J-[A-Z]+(-[A-Z]+)*$"},
+          "applies_when": {"type": "string", "minLength": 1},
+          "example": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

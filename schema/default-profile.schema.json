@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:critx:guidelines:default-profile:1",
+  "title": "Default profiles shipped by critx-guidelines: a restriction of critx.profile/1, whose schema critx-protocol owns",
+  "type": "object",
+  "required": ["format", "name", "version", "defaults", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "critx.profile/1"},
+    "name": {"enum": ["quick", "change", "mission", "release"]},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"},
+    "path_floors": {
+      "type": "object",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "#/properties/defaults/properties/risk_class"}
+    },
+    "checks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"}
+    },
+    "defaults": {
+      "type": "object", "additionalProperties": false,
+      "required": ["risk_class", "rigor", "release_type"],
+      "properties": {
+        "risk_class": {"enum": ["routine", "consequential", "severe"]},
+        "rigor": {"enum": ["exploratory", "scope_limited", "prototype", "engineered", "release_grade", "critical"]},
+        "release_type": {"enum": ["development", "candidate", "release"]}
+      }
+    },
+    "steps": {
+      "type": "object", "required": ["requirements", "plan", "critic", "run", "review", "decide", "authorize"],
+      "propertyNames": {"enum": ["requirements", "plan", "critic", "run", "review", "decide", "authorize"]},
+      "additionalProperties": {"type": "boolean"}
+    }
+  }
+}

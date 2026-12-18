@@ -1,0 +1,7 @@
+| Group (Microsoft) | Decision | Tailoring for CritX |
+| --- | --- | --- |
+{% for g in data.groups -%}
+{% set overrides = g.rules | map(attribute="id") -%}
+{% set ids = g.ids | concat(with=overrides) | unique -%}
+| {{ g.group }}{% if ids %} ({% for i in ids %}{% if not loop.first %}, {% endif %}`{{ i }}`{% endfor %}){% endif %} | {{ g.decision }} | {{ g.tailoring }} |
+{% endfor %}

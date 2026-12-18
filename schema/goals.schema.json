@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:critx:guidelines:goals:1",
+  "title": "CritX design goals and assumptions of use",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "goals", "assumptions_of_use"],
+  "properties": {
+    "format": {"const": "critx.guideline-goals/1"},
+    "goals": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/goal"}},
+    "assumptions_of_use": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/assumption"}}
+  },
+  "$defs": {
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "statement"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^G[1-9][0-9]*$"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 80},
+        "statement": {"type": "string", "minLength": 1}
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "statement"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^AoU-[1-9][0-9]*$"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 80},
+        "statement": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

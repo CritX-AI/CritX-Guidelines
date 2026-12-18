@@ -1,0 +1,232 @@
+{
+  "format": "critx.guideline-rules/1",
+  "family": "rust",
+  "prefix": "CX-RUST-",
+  "title": "Rust guidelines",
+  "rules": [
+    {
+      "id": "CX-RUST-SHIP",
+      "title": "Ship behavior in Rust",
+      "level": "must",
+      "statement": "Use Rust by default for every shipped implementation, including programs, services, extensions, computations, APIs and web applications. Implement compiled components in Rust from the outset. Keep development scripts out of the runtime. Limit shipped scripts to thin host bindings and browser presentation under CX-SCRIPT-SCOPE and CX-SCRIPT-WEB.",
+      "checked_by": [
+        {"kind": "review", "by": "Review the shipped entry points, implementation languages and runtime dependencies"}
+      ],
+      "rationale": "One compiled implementation keeps behavior consistent across clients without requiring a scripting runtime for core operations.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-RUST-TOOLCHAIN",
+      "title": "Pinned toolchain and edition",
+      "level": "must",
+      "statement": "Use edition 2024, resolver 3, and the toolchain pin in `rust-toolchain.toml` (1.100.x). Set `rust-version` for each published library to two stable Rust releases behind the pin (1.98 with a 1.100 pin), and build its published feature configurations at that MSRV in CI; other crates use the pinned toolchain.",
+      "checked_by": [
+        {"kind": "tool", "by": "Toolchain file check"},
+        {"kind": "tool", "by": "MSRV job that builds published libraries and their features at the MSRV"},
+        {"kind": "tool", "by": "Probe crate that confirms each feature this policy cites on the pinned toolchain"}
+      ],
+      "rationale": "Published libraries give consumers two stable releases of toolchain headroom without weakening the toolchain used to develop and verify the products.",
+      "upstream": ["M-LATEST-EDITION", "M-MSRV"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-LINTS",
+      "title": "Workspace lint baseline",
+      "level": "must",
+      "statement": "Copy the pinned `[workspace.lints.*]` baseline into every workspace. In `workspace.lints.rust`, set `dead_code_pub_in_binary` to `warn` and `rust_2018_idioms` to `warn` at priority -1 so individual lint settings take precedence. Each member either inherits the baseline with `[lints] workspace = true` or carries the full baseline as `[lints.*]` plus listed deviations. Library packages (including mixed lib/bin packages) run `clippy::pedantic` at `warn`; apply the binary-only adjustment in the lint file when copying the full baseline into binary-only members. At release, `critx-wire`, `critx-protocol`, and CERT kernels allow no ratchet entries and no crate-level relaxation of the baseline; suppress individual sites only with `#[expect]` and a justification class. Otherwise, compare diagnostics against a per-lint, per-crate baseline of existing sites: any new site fails, and every fixed site leaves the baseline in the same change.",
+      "checked_by": [
+        {"kind": "tool", "by": "Compare each effective lint table with the locked baseline and listed deviations"},
+        {"kind": "tool", "by": "Clippy diagnostics against the violation ratchet or the applicable zero-violation scope"}
+      ],
+      "rationale": "The effective table prevents crates from silently dropping checks; the separate violation ratchet improves existing code without requiring a workspace-wide cleanup.",
+      "upstream": ["M-STATIC-VERIFICATION"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-EXPECT",
+      "title": "Suppressions use expect",
+      "level": "must",
+      "statement": "Suppress lints with `#[expect(lint, reason = \"…\")]`; restrict `#[allow]` to generated code.",
+      "checked_by": [
+        {"kind": "tool", "by": "`clippy::allow_attributes`"},
+        {"kind": "tool", "by": "`clippy::allow_attributes_without_reason`"}
+      ],
+      "rationale": "Every deviation carries a reason that starts with a justification class, so the justification inventory can count it.",
+      "upstream": ["M-LINT-OVERRIDE-EXPECT"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-REFUSE",
+      "title": "Untrusted input is refused, never a panic",
+      "level": "must",
+      "statement": "Never panic on untrusted input. Return a typed refusal with a stable, documented code, its location, and a corrective next action for every failure a user can trigger. CLI and MCP report identical `{code, message, where, next}` fields for the same operation.",
+      "checked_by": [
+        {"kind": "tool", "by": "`unwrap_used`, `expect_used`, `panic`, `indexing_slicing` lints"},
+        {"kind": "tool", "by": "Refusal-code registry check"},
+        {"kind": "tool", "by": "Malformed-input tests through CLI and MCP that assert code, `where` and `next`"},
+        {"kind": "tool", "by": "Fuzzing as sampled evidence"}
+      ],
+      "rationale": "Input beyond a limit is refused, not guessed at, and every refusal says what to do next.",
+      "serves": ["G2", "G3"],
+      "upstream": ["M-ERRORS-CANONICAL-STRUCTS"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-BUG",
+      "title": "Broken invariants panic with a name",
+      "level": "must",
+      "statement": "Panic on a broken internal invariant with a message naming the invariant, annotated with `#[expect(clippy::expect_used, reason)]`.",
+      "checked_by": [
+        {"kind": "review", "by": "Review"},
+        {"kind": "tool", "by": "Lint reasons"}
+      ],
+      "rationale": "A detected programming bug is a panic, not an error a caller is expected to handle.",
+      "upstream": ["M-PANIC-ON-BUG"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-UNSAFE",
+      "title": "Unsafe forbidden by default",
+      "level": "must",
+      "statement": "Set `unsafe_code = \"forbid\"` by default. Named crates (platform supervision, SQLite) may use `deny` with per-site `#[expect]`, a `// SAFETY:` comment on every block, and Miri or Kani where the target supports it. Never use `static mut` or call `env::set_var` in threaded code.",
+      "checked_by": [
+        {"kind": "tool", "by": "rustc"},
+        {"kind": "tool", "by": "`undocumented_unsafe_blocks`"},
+        {"kind": "tool", "by": "Unsafe allowlist check"}
+      ],
+      "rationale": "Restrict `unsafe` to named crates backed by a written soundness argument, Miri, and Kani where feasible.",
+      "serves": ["G8"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-BOUNDS",
+      "title": "Documented, adjustable bounds",
+      "level": "must",
+      "statement": "Document inclusive size, count, and depth limits for untrusted input. Wire defaults to 65,536 files, 256 MiB/file, and 4 GiB total; JSON defaults to 64 MiB, depth 64, 4,194,304 nodes, 1,048,576 entries/container, and 8 MiB/string; other readers choose defaults sized for large local work. Charge aggregate decoded use before allocation, including nested and decompressed input. Runtime parameters override configuration, which overrides defaults, so raising a resource limit takes only a parameter; refusals name that parameter and results record effective limits, while fixed format bounds stay fixed. In plain runs, evidence-recording runs, the CLI and MCP, report `{budget, observed, ceiling}` and a concrete `next` remedy for every limit refusal. Guard input-derived arithmetic with `checked_*` and `try_from`; use `strict_*` only under a proven invariant and sign reinterpretation only where the format defines it.",
+      "checked_by": [
+        {"kind": "tool", "by": "`arithmetic_side_effects` and `as_conversions` lints in parser and bound crates"},
+        {"kind": "tool", "by": "Tests below, at and above each limit"},
+        {"kind": "tool", "by": "Kani for bound helpers"}
+      ],
+      "rationale": "A large legitimate workload can proceed without a build or policy change; explicit limits still protect against resource exhaustion.",
+      "serves": ["G2", "G8"],
+      "upstream": ["M-DOCUMENTED-MAGIC"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-DETERMINISM",
+      "title": "Canonical recorded outputs",
+      "level": "must",
+      "statement": "Emit canonical recorded result payloads: use sorted maps, avoid hash-order iteration, and never read clocks or randomness without an injected source. Keep target-specific provenance (target triple, durations, attempts) outside the compared payload, and build release binaries with `--remap-path-prefix`.",
+      "checked_by": [
+        {"kind": "tool", "by": "Byte comparison of result payloads on all three platforms"},
+        {"kind": "tool", "by": "For a release, two clean builds per target compared"}
+      ],
+      "rationale": "Results are bound to the exact bytes they describe and are reproducible on every supported platform.",
+      "serves": ["G2"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-ERRORS",
+      "title": "Typed errors in libraries",
+      "level": "should",
+      "statement": "Use typed errors (`thiserror` allowed) and `From` conversions in libraries; restrict `anyhow` to a binary's edge.",
+      "checked_by": [
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "Libraries return typed refusal records; `anyhow` belongs only at the binary edge.",
+      "upstream": ["M-APP-ERROR"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-TYPES",
+      "title": "Types guard invariants",
+      "level": "should",
+      "statement": "Use newtypes to guard invariants, `!` for uninhabited errors (1.100), and `use<..>` instead of capture tricks.",
+      "checked_by": [
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "Rust 1.100 and edition 2024 make several of the rules cheap.",
+      "upstream": ["M-STRONG-TYPES-GUARD"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-STD-FIRST",
+      "title": "Prefer std",
+      "level": "should",
+      "statement": "Prefer `std` over an external crate where `std` covers the need: `LazyLock`/`OnceLock`, `File::lock` (1.89), `cfg_select!` (1.95), and `mem::DropGuard` (1.100).",
+      "checked_by": [
+        {"kind": "tool", "by": "`clippy::non_std_lazy_statics`"},
+        {"kind": "review", "by": "Dependency review"}
+      ],
+      "rationale": "`cfg_select!`, `strict_*` arithmetic, `File::lock`, `LazyLock`, `[lints.cargo]` and dependency cooldowns are all in std or Cargo now.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-DEPS",
+      "title": "Locked, offline, vetted dependencies",
+      "level": "must",
+      "statement": "Lock dependencies and build offline from a pinned cache or verified vendor tree. Pin cross-repository Cargo dependencies to exact registry versions, including every consumer of `critx-review`; select local providers through an overlay above checkouts so no checkout ships a patch. Resolve the lock for the active providers before switching between source and registry builds. Run `cargo-deny` for advisories, licenses, bans, and sources; enforce a three-day cooldown (`min-publish-age`) on new versions and treat unused dependencies as errors (`[lints.cargo]`).",
+      "checked_by": [
+        {"kind": "tool", "by": "`cargo deny check`"},
+        {"kind": "tool", "by": "`[lints.cargo]`"},
+        {"kind": "tool", "by": "Resolved Cargo graph and lock check: exact versions, provider origin and one resolved `critx-review` ID"}
+      ],
+      "rationale": "Exact resolution makes independent checkouts and source builds reproducible. Review changes to dependencies, including build scripts and proc macros, against a recorded advisory-database revision.",
+      "serves": ["G8"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-DOCS",
+      "title": "Crate and module docs",
+      "level": "should",
+      "statement": "Document every crate and module with a first sentence under 15 words, runnable examples, and glossary terms in sentence case.",
+      "checked_by": [
+        {"kind": "tool", "by": "`missing_docs` in libraries"},
+        {"kind": "tool", "by": "Doctests"}
+      ],
+      "rationale": "The Microsoft documentation rules are adopted and extended with sentence-case terms linked to the glossary.",
+      "upstream": ["M-CANONICAL-DOCS", "M-FIRST-DOC-SENTENCE", "M-MODULE-DOCS"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-NEXTEST",
+      "title": "Tests run with cargo-nextest",
+      "level": "must",
+      "statement": "Run tests with cargo-nextest using the shared `default` and `ci` profiles, terminating per-test timeouts, retries disabled, and JUnit output; run doctests separately. Run combinatorial input and feature matrices in process through library or CLI entry points. Reserve `std::process::Command` for process boundaries, stdio framing and atomic filesystem custody. Keep default suites well within each stage timeout on native and virtualized targets. Report line and branch coverage via `cargo llvm-cov nextest --branch` on a pinned toolchain supporting branch instrumentation; coverage thresholds never gate a change or release on their own.",
+      "checked_by": [
+        {"kind": "tool", "by": "CI and native catalog nextest profiles; line and branch report from `cargo llvm-cov nextest`"}
+      ],
+      "rationale": "Specification-derived tests give evidence for the cases they cover. Coverage reports help find untested code but do not show that a property holds.",
+      "serves": ["G8"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-TESTS",
+      "title": "Specification-derived tests",
+      "level": "must",
+      "level_scope": "parsers",
+      "statement": "Assert behavior derived from the specification. Fail conformance and reference-engine comparisons on setup or infrastructure errors. Require a nonempty expected population and match each case ID to its exact expected outcome, including named exceptions. Aggregate histograms and wildcard exceptions cannot establish agreement. Report positive matches separately from empty inputs and joint refusals. Give every parser of untrusted input a fuzz target and boundary tests at each limit; add property-based tests when they express the invariant more clearly than examples. Budget about 60 seconds per changed fuzz target per change and about 3,600 seconds per parser target for a candidate. Record targets, effective budgets, and corpus digests, and retain crashes as regression inputs; an incomplete campaign never passes.",
+      "checked_by": [
+        {"kind": "review", "by": "Review"},
+        {"kind": "tool", "by": "Catalog fuzz targets, corpus and attempt results at the selected release-type scope"}
+      ],
+      "rationale": "Specification-derived cases prevent tautological tests; time-bounded fuzzing finds unexpected inputs without making routine changes wait for candidate-wide runs.",
+      "upstream": ["M-TAUTOLOGICAL-TESTS"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-RUST-PARITY",
+      "title": "CLI and MCP parity",
+      "level": "must",
+      "statement": "Return the same record over MCP for every CLI operation, and include a concrete `next` action in every refusal.",
+      "checked_by": [
+        {"kind": "tool", "by": "Parity tests per mapped operation, on success and refusal"},
+        {"kind": "tool", "by": "Inventory check that every CLI operation maps to an MCP tool or a listed exclusion"}
+      ],
+      "rationale": "Agents are first-class users: every CLI operation has the same record over MCP, and every refusal says what to do next.",
+      "serves": ["G3"],
+      "since": "1.0.0"
+    }
+  ]
+}

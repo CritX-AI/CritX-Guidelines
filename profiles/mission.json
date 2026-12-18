@@ -1,0 +1,8 @@
+{
+  "format": "critx.profile/1",
+  "name": "mission",
+  "version": "1.0.0",
+  "defaults": {"risk_class": "consequential", "rigor": "engineered", "release_type": "development"},
+  "checks": ["trace"],
+  "steps": {"requirements": false, "plan": true, "critic": true, "run": true, "review": true, "decide": true, "authorize": false}
+}

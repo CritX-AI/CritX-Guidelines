@@ -1,0 +1,89 @@
+{
+  "format": "critx.guideline-rules/1",
+  "family": "platform",
+  "prefix": "CX-PLAT-",
+  "title": "Cross-platform code",
+  "tested_environments": [
+    {"target": "x86_64-unknown-linux-gnu", "minimum": "Linux x86_64, kernel 7.3 or later, glibc 2.44"},
+    {"target": "x86_64-pc-windows-msvc", "minimum": "Windows 11 x64, build 10.0.26200, MSVC build tools"},
+    {"target": "aarch64-apple-darwin", "minimum": "macOS 27.0.1 (26A434), Apple silicon, command-line tools SDK"}
+  ],
+  "rules": [
+    {
+      "id": "CX-PLAT-SUPPORT",
+      "title": "Support follows the enrolled runners",
+      "level": "must",
+      "statement": "Support only the environments in the tested matrix. Raise a target's minimum in the same change whenever its enrolled runner upgrades; never backport to earlier versions or keep compatibility code or CI jobs for older Windows or macOS versions or targets without an enrolled runner.",
+      "checked_by": [
+        {"kind": "review", "by": "Compare the support matrix, compatibility code and CI targets with the enrolled native environments."}
+      ],
+      "rationale": "An untested environment has no native evidence to maintain a support claim.",
+      "serves": ["G1"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-PLAT-PATH",
+      "title": "Paths stay paths; untrusted names checked per component",
+      "level": "must",
+      "statement": "Keep filesystem paths as `Path` or `OsStr` until output and join components through path APIs. Represent logical keys as relative UTF-8 paths with `/` separators that preserve spelling; reject empty, `.`, and `..` components along with duplicate, folded, or file/directory collisions. Compare components using NFC, Unicode default case folding, then NFC. At filesystem destinations, also reject absolute paths, Windows device names (including with extensions), trailing dots or spaces, `:`, short-name aliases, and links escaping the root.",
+      "checked_by": [
+        {"kind": "tool", "by": "Native test cells on Linux, Windows and macOS"},
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "A path that names one artifact on the controller must not alias another artifact or escape the staging root on a native runner.",
+      "serves": ["G1"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-PLAT-BYTES",
+      "title": "Byte-identical recorded outputs",
+      "level": "must",
+      "statement": "Compare canonical result payloads for identical inputs and configurations across supported targets: UTF-8 JSON, `\\n` line endings where needed, and no platform paths or local timestamps. Keep target and attempt provenance outside the compared payload.",
+      "checked_by": [
+        {"kind": "tool", "by": "Native byte comparisons across the claimed configurations"}
+      ],
+      "rationale": "Byte-identical outputs are also what keeps committed artifacts mergeable in git.",
+      "serves": ["G1", "G2"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-PLAT-STACK",
+      "title": "No dependence on the main thread's stack",
+      "level": "must",
+      "statement": "Never rely on the main thread's stack when processing untrusted input: forbid unbounded recursion, enforce an explicit depth limit with a refusal, and run heavy work on a thread with a documented stack size. Run a maximum-depth test on each platform's smallest active stack.",
+      "checked_by": [
+        {"kind": "tool", "by": "Maximum-depth test in the native cells of each platform"},
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "Windows executables reserve 1 MiB for the main thread unless the linker sets otherwise (`/STACK`); recursive examination can exhaust that stack.",
+      "serves": ["G1"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-PLAT-SPLIT",
+      "title": "Small platform modules behind a trait",
+      "level": "must",
+      "statement": "Isolate platform code in small modules selected with `cfg_select!` (stable since 1.95) behind a trait that Linux unit tests can drive with a fake.",
+      "checked_by": [
+        {"kind": "tool", "by": "`clippy --target` stage of the native catalog"},
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "`M-MOCKABLE-SYSCALLS` and `M-AVOID-STATICS` make cross-platform behavior testable on Linux.",
+      "serves": ["G1"],
+      "upstream": ["M-MOCKABLE-SYSCALLS"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-PLAT-NOSHELL",
+      "title": "Only the dispatcher launches tools",
+      "level": "must",
+      "statement": "Never shell out from model or reader libraries. Product dispatchers resolve tools from trusted configuration, invoke executables by absolute path, and pass a constructed environment; CERT examines supplied bytes and executes nothing.",
+      "checked_by": [
+        {"kind": "review", "by": "Review"}
+      ],
+      "rationale": "Testing and execution belong in the caller; subject data cannot choose an executable or produce a side effect in a read-only examination.",
+      "serves": ["G1"],
+      "since": "1.0.0"
+    }
+  ]
+}

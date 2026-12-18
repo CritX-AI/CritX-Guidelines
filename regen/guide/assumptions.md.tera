@@ -1,0 +1,3 @@
+{% for a in data.assumptions_of_use -%}
+- **{{ a.id }}.** {{ a.statement }}
+{% endfor %}

@@ -1,0 +1,196 @@
+# CX-TEST-CI-ENV: copy to .github/workflows/ci.yml with ci/nextest.toml.
+# The example suite uses Cargo and cargo-nextest. Select your workspace's packages, features and stages.
+# Request targets via ci/<targets>/<name> or workflow_dispatch (all, linux, windows or macos).
+# Request every release-blocking target for each release candidate.
+# Keep the Python (uv) and Node setup only for suites that use them. The template needs no sibling checkout.
+# The template does not build the guide, check policy locks or examine evidence.
+# Tested systems: Linux x86_64 (kernel 7.3, glibc 2.44); Windows 11 x64 build 26200; macOS 27 on Apple silicon; Rust 1.100.1.
+# Linux: the pinned Arch container provides glibc 2.44 on ubuntu-26.04 (host glibc 2.43); it uses the hosted kernel.
+# Windows: windows-2025-vs2026 runs Server 2025 x64 build 26100, the closest hosted x64 image to Windows 11 build 26200.
+# Compiler patch parity is not established. The hosted job does not establish support for Windows Server.
+# macOS: xcode-27 runs macOS 27.0.1 arm64 with full Xcode instead of the command-line tools SDK.
+# Hosted jobs download tools and locked crates. The native tests described by CX-TEST-HERMETIC use local inputs and build offline.
+
+name: Native suite checks
+on:
+  push:
+    branches: ["ci/**"]
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "all, linux, windows or macos"
+        type: choice
+        options: [all, linux, windows, macos]
+        default: all
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}-${{ inputs.targets }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PRODUCT: ${{ github.event.repository.name }}
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+
+# Job conditions are evaluated before matrix expansion, so select jobs directly.
+jobs:
+  linux:
+    timeout-minutes: 90
+    name: x86_64-unknown-linux-gnu
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'linux')) ||
+      (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/linux/')))
+    runs-on: ubuntu-26.04
+    container: archlinux@sha256:97119fd9e21219b02b3c14ba256c9d3c0d031d07fc26c836c41ed793beeb5b74
+    env:
+      TARGET: x86_64-unknown-linux-gnu
+      RUSTUP_SHA: b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55
+      NEXTEST_ARCHIVE: x86_64-unknown-linux-gnu.tar.gz
+      NEXTEST_SHA: 66786b9abe23920d022a182d1416b1bbc8130dd4872a9553d76985a1708dcd1e
+      UV_SHA: 5acfd9177cfecf0bf87578f059728215ccc884388988f55f7a65041b57387d91
+      NODE_ASSET: node-v24.22.1-linux-x64.tar.gz
+      NODE_SHA: eb6728e77c576a35162c122c45ccadf224d89ff00abc8dae46cc2897c6002d7c
+    steps: &suite
+      - name: Prepare Arch checkout tools
+        if: runner.os == 'Linux'
+        run: |
+          echo "Server = https://archive.archlinux.org/repos/2026/11/08/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
+          pacman -Sy --noconfirm --needed git jq
+          libc=$(getconf GNU_LIBC_VERSION)
+          echo "::notice::$(uname -m) $libc"
+          [[ $(uname -m) == x86_64 && $libc == 'glibc 2.44' ]] || { echo '::error::Linux target unexamined. Use the pinned x86_64 image with glibc 2.44.'; exit 1; }
+      - name: Check macOS preview image
+        if: runner.os == 'macOS'
+        run: |
+          version=$(sw_vers -productVersion)
+          echo "::notice::$(uname -m) macOS $version ($(sw_vers -buildVersion))"
+          if [[ $(uname -m) != arm64 ]] || ! awk -F. '$1 == 27 && ($2 > 0 || $3 >= 1) {ok=1} END {exit !ok}' <<< "$version"; then
+            echo '::error::macOS target unexamined. Use an arm64 macOS 27 image at 27.0.1 or later.'
+            exit 1
+          fi
+      - name: Check Windows image
+        if: runner.os == 'Windows'
+        run: |
+          version=$(cmd //c ver | tr -d '\r')
+          echo "::notice::$ImageOS $ImageVersion $RUNNER_ARCH $version"
+          [[ $RUNNER_ARCH == X64 && $version =~ 10\.0\.26100\.[0-9]+ ]] || { echo '::error::Windows target unexamined. Use the pinned x64 Windows Server image, build 10.0.26100.'; exit 1; }
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        id: checkout
+        with:
+          path: ${{ env.PRODUCT }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867 # v7.1.6
+        id: uv
+        with:
+          version: '0.13.8'
+          checksum: ${{ env.UV_SHA }}
+          enable-cache: false
+      - name: Select native Python
+        id: python
+        run: |
+          uv venv --managed-python --python 3.14.0 "$RUNNER_TEMP/venv"
+          if [[ $RUNNER_OS == Windows ]]; then bin=Scripts; else bin=bin; fi
+          echo "$RUNNER_TEMP/venv/$bin" >> "$GITHUB_PATH"
+      - name: Install catalog Node
+        id: node
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        run: |
+          cd "$RUNNER_TEMP"
+          mkdir -p node-bin
+          curl -fsSLo node.asset "https://nodejs.org/dist/v24.22.1/$NODE_ASSET"
+          if [[ $RUNNER_OS == macOS ]]; then sum=(shasum -a 256); else sum=(sha256sum); fi
+          printf '%s  node.asset\n' "$NODE_SHA" | "${sum[@]}" -c -
+          if [[ $RUNNER_OS == Windows ]]; then
+            mv node.asset node-bin/node.exe
+          else
+            tar -xzf node.asset -C node-bin --strip-components=2 "${NODE_ASSET%.tar.gz}/bin/node"
+          fi
+          echo "$RUNNER_TEMP/node-bin" >> "$GITHUB_PATH"
+      - name: Install native Rust tools
+        id: rust
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          export CARGO_HOME="$RUNNER_TEMP/cargo" RUSTUP_HOME="$RUNNER_TEMP/rustup"
+          bin="$CARGO_HOME/bin"
+          exe=''
+          if [[ $RUNNER_OS == Windows ]]; then bin=$(cygpath -u "$bin"); exe=.exe; fi
+          export PATH="$bin:$PATH"
+          cd "$RUNNER_TEMP"
+          curl -fsSLo "rustup-init$exe" "https://static.rust-lang.org/rustup/archive/1.29.3/$TARGET/rustup-init$exe"
+          curl -fsSLo nextest.asset "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.143/cargo-nextest-0.9.143-$NEXTEST_ARCHIVE"
+          if [[ $RUNNER_OS == macOS ]]; then sum=(shasum -a 256); else sum=(sha256sum); fi
+          printf '%s  %s\n' "$RUSTUP_SHA" "rustup-init$exe" "$NEXTEST_SHA" nextest.asset | "${sum[@]}" -c -
+          chmod +x "rustup-init$exe"
+          "./rustup-init$exe" -y --default-toolchain none --no-modify-path
+          if [[ $RUNNER_OS == Windows ]]; then
+            /c/Windows/System32/tar.exe -xf nextest.asset -C "$(cygpath -w "$bin")" cargo-nextest.exe
+          else
+            tar -xzf nextest.asset -C "$bin" cargo-nextest
+          fi
+          cd "$GITHUB_WORKSPACE/$PRODUCT"
+          test -f rust-toolchain.toml || { echo '::error::Cannot select Rust. Restore rust-toolchain.toml in the product root.'; exit 1; }
+          echo 'c10483edfed81b1ca2264414f5bfe76ce20ace1fbb9a61b7ce23d107810ac46c  ci/nextest.toml' | "${sum[@]}" -c -
+          # rustup reads the checked-in pin and components in this directory.
+          active=$(rustup show active-toolchain | cut -d' ' -f1)
+          test "$active" = "1.100.1-$TARGET" || {
+            echo "::error::Rust checks did not run. Select the pinned 1.100.1-$TARGET toolchain."
+            exit 1
+          }
+          printf 'CARGO_HOME=%s\nRUSTUP_HOME=%s\n' "$CARGO_HOME" "$RUSTUP_HOME" >> "$GITHUB_ENV"
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+      # One step per independent suite. Gate on its own prerequisites (e.g.
+      # steps.node.outcome for Node), never on a prior suite or continue-on-error.
+      - name: Example workspace run (replace with your repository's stages and feature sets)
+        if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          # For each selected Rust suite use its exact -p / feature flags here.
+          common=(--locked --offline --target "$TARGET" --target-dir "$RUNNER_TEMP/target" --workspace)
+          selection=("${common[@]}" --all-targets --config-file ci/nextest.toml --profile ci)
+          cargo fetch --locked --target "$TARGET"
+          cargo test --no-run --all-targets "${common[@]}"
+          cargo nextest list "${selection[@]}" --message-format json > "$RUNNER_TEMP/nextest-list.json"
+          cargo nextest run "${selection[@]}" --test-threads 2 --no-tests=fail --retries 0 --no-fail-fast
+          # Keep doctest only for suites that declare it. Append the suite's other stages.
+          cargo test --doc "${common[@]}" -- --test-threads=2
+
+  macos:
+    timeout-minutes: 90
+    name: aarch64-apple-darwin
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'macos')) ||
+      (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/macos/')))
+    runs-on: xcode-27
+    env:
+      TARGET: aarch64-apple-darwin
+      RUSTUP_SHA: 63752a1919a3a4793173ec70f8f212621a7ce38ba6a246095984482f4de20f9f
+      NEXTEST_ARCHIVE: universal-apple-darwin.tar.gz
+      NEXTEST_SHA: 4830d430411148d17602a75cc880bfb4dc8dac153dea59a48a2ef4cc93577f07
+      UV_SHA: 6b71028a6b904f2ae3340ef52e595512de807d06c0a20eaef2f692581b246558
+      NODE_ASSET: node-v24.22.1-darwin-arm64.tar.gz
+      NODE_SHA: 89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7
+    steps: *suite
+
+  windows:
+    timeout-minutes: 90
+    name: x86_64-pc-windows-msvc
+    if: >-
+      (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'windows')) ||
+      (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/windows/')))
+    runs-on: windows-2025-vs2026
+    env:
+      TARGET: x86_64-pc-windows-msvc
+      RUSTUP_SHA: 38027d51d69a5d05493627a0634dbea52d6cd793c8f072d2373d3f4163eec7db
+      NEXTEST_ARCHIVE: x86_64-pc-windows-msvc.zip
+      NEXTEST_SHA: c670ba18e8731fd2eff33a47af33a0fa53d1afa6d0678344e82dc6f8fc7344ac
+      UV_SHA: 529e78a9cec6cd7e3e014f7ecd8bda0c113969d4ed0f2efeedb85c30943325b8
+      NODE_ASSET: win-x64/node.exe
+      NODE_SHA: d702daa815eabbff763c7d3808e235cf031cf2ca70211b56847bc72f51e240e5
+    steps: *suite
