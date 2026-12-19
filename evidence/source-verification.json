@@ -1,0 +1,121 @@
+{
+  "ids": {
+    "definitions": {
+      "decisions.json#/decisions": 14,
+      "glossary.json#/domains": 6,
+      "glossary.json#/entries": 39,
+      "goals.json#/assumptions_of_use": 6,
+      "goals.json#/goals": 12,
+      "justifications.json#/classes": 7,
+      "rules/configuration.json#/rules": 9,
+      "rules/doc.json#/rules": 10,
+      "rules/platform.json#/rules": 6,
+      "rules/rust.json#/rules": 17,
+      "rules/scripting.json#/rules": 6,
+      "rules/test.json#/rules": 6,
+      "rules/trace.json#/rules": 3,
+      "rules/verify.json#/rules": 10,
+      "verification.json#/activities_by_release_type": 15,
+      "verification.json#/levels": 5
+    },
+    "source_sha256": {
+      "decisions.json": "c1575f485b199268c6cbceb3592a35067e4faa6fce4abda7958adf2680075ae0",
+      "glossary.json": "ed76413231c3480ae86919f30dc921b76b897b548cc304b07e6136f1a1da4061",
+      "goals.json": "e58d8bff10de136b66ffade70ea71779ce820a13297203011af092d3e0e863b3",
+      "justifications.json": "337696ec5170b827ded6b2af5911d0d745b62a2abf1d24cf6fa98908dc0a0b2c",
+      "rules/configuration.json": "11da8c1368cd11fb4d537bc16d81291e1f990598c339a7f69213feb754ffaf29",
+      "rules/doc.json": "2a30544dd53f7bbd413da378d3fd4b79a8c3f1ef851ea7371bd3785a4e1d0147",
+      "rules/platform.json": "2bcf0a09db7a4d72ecec13be77a160101cc62668521bc547dc23dbb5b76ff2bd",
+      "rules/rust.json": "24b693c6a3380057562396461939ae20ae329595d88a48e35a9b11d7eb09e266",
+      "rules/scripting.json": "30ead31b11d681100bb49c2dc2bea71865053d4e439bde76a37f050832b6f018",
+      "rules/test.json": "541154fd4a856a4468a45c32c8f6c5cd2a49ea43374a67a80e13200a2cec7bb0",
+      "rules/trace.json": "0e297e8ab4ea21021e36f0bd632bf5818e1470416a05b92be96138f45728879a",
+      "rules/verify.json": "71543bcabe837806468227ced7536f5ea97c876904deff40b78095aed21ca5ff",
+      "verification.json": "66e6f00a65c42c004ea82000723d2c07177a9a4c17d734e345405c1b9ec83b36"
+    },
+    "unique": 171
+  },
+  "index_sha256": "15458755315fe16f42ef2640ca0dda06f85dd72babfed7fa34636837e3fa812d",
+  "policy": {
+    "baseline_sha256": "08ce245661a4d56a1a90653ed07b9a113cd95803ab684e296d55e77622404197",
+    "changed_expectations": {
+      "status": "release",
+      "version": "1.2.1"
+    },
+    "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
+    "criteria_preserved": 30,
+    "policy_sha256": "edfa4b876e72d32587ad50a3fd8b84ed4dc4d9cfe3b6d411ce5c78e2349614a4",
+    "schemas": {
+      "decisions": [
+        "schema/decisions.schema.json",
+        "d7e2757ea78f8ae46049016707419bdc70b63a3d08267c8a2fd7ba5895c9fe7f"
+      ],
+      "goals": [
+        "schema/goals.schema.json",
+        "38fdb4615a39e8ae93655fe7b266e0a9f0db1c00d4b0a26da999bfee320a43a8"
+      ],
+      "index": [
+        "schema/guidelines.schema.json",
+        "97e2cdb641894a34d447493286293a7feaca599a4272182ca1ea3de18004bdd6"
+      ],
+      "justifications": [
+        "schema/justifications.schema.json",
+        "04bf26ffceb803dbf6dbea31b77e5f0f7c812a7442c79a49d6a7a6d924d51803"
+      ],
+      "profiles": [
+        "schema/default-profile.schema.json",
+        "5b3117d4114a7261825c33b64293f09ce7f6440892b4bec77521dcce960f6f7f"
+      ],
+      "rules": [
+        "schema/rules.schema.json",
+        "30093d0cb7f1cd045b521a1fd53cf6c1947d291cae79c3f33cf865d103c81d22"
+      ],
+      "upstream_decisions": [
+        "schema/upstream-decisions.schema.json",
+        "eb40a111db07fabc23000cc1175ce351d9ba421aefe65e4cbb1385c76005260c"
+      ],
+      "verification": [
+        "schema/verification.schema.json",
+        "e401c7ce3a14f40d9942a8ac33e4646f01197835dbd152a1632acc8b73c5595f"
+      ]
+    },
+    "schemas_sha256": "2054024e554f85912f482d7a579b7728c1b1658ebc1dd9bedcdbf899d89f5146",
+    "text_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
+  },
+  "scope": "Offline comparison with policy 1.2.0 and local Microsoft sources",
+  "upstream": {
+    "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
+    "decisions_sha256": "2daef62ab637bca58690e0ac94e6a64754cc1ea1986d5f0661046a6512bc1c17",
+    "license": "MIT License, Microsoft Corporation",
+    "license_sha256": "7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322",
+    "resolved_anchors": [
+      "M-APP-ERROR",
+      "M-AVOID-STATICS",
+      "M-CANONICAL-DOCS",
+      "M-CARGO-WORKSPACE",
+      "M-DESIGN-FOR-AI",
+      "M-DOCUMENTED-MAGIC",
+      "M-ERRORS-CANONICAL-STRUCTS",
+      "M-FEATURES-ADDITIVE",
+      "M-FIRST-DOC-SENTENCE",
+      "M-HOTPATH",
+      "M-LATEST-EDITION",
+      "M-LINT-OVERRIDE-EXPECT",
+      "M-LOG-STRUCTURED",
+      "M-MIMALLOC-APPS",
+      "M-MOCKABLE-SYSCALLS",
+      "M-MODULE-DOCS",
+      "M-MSRV",
+      "M-NO-META-DESIGN-DOCUMENTATION",
+      "M-PANIC-ON-BUG",
+      "M-RUST-SHAPED",
+      "M-SINGLE-ITEM-PATH",
+      "M-STATIC-VERIFICATION",
+      "M-STRONG-TYPES-GUARD",
+      "M-TARGET-CPU",
+      "M-TAUTOLOGICAL-TESTS"
+    ],
+    "text_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
+  },
+  "verifier_sha256": "3fc91ba06dbb101ee703bda85b4cddfd43843977d164112201e542e7bfdc5049"
+}

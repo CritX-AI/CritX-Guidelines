@@ -1,0 +1,80 @@
+{
+  "format": "critx.guidelines/2",
+  "name": "critx-guidelines",
+  "title": "CritX tooling: design goals and development guidelines",
+  "version": "1.2.1",
+  "status": "release",
+  "source": {
+    "document": "CritX development guidelines",
+    "revision": 66
+  },
+  "upstream": {
+    "name": "Microsoft Pragmatic Rust Guidelines",
+    "url": "https://microsoft.github.io/rust-guidelines/agents/all.txt",
+    "repository": "https://github.com/microsoft/rust-guidelines",
+    "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
+    "file": "upstream/microsoft-pragmatic-rust-guidelines.txt",
+    "sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6",
+    "licence": "MIT",
+    "licence_file": "upstream/LICENSE-MIT-microsoft.txt",
+    "decisions": "upstream/decisions.json"
+  },
+  "records": {
+    "goals": "goals.json",
+    "rules": [
+      "rules/rust.json",
+      "rules/scripting.json",
+      "rules/configuration.json",
+      "rules/verify.json",
+      "rules/platform.json",
+      "rules/test.json",
+      "rules/trace.json",
+      "rules/doc.json"
+    ],
+    "justifications": "justifications.json",
+    "verification": "verification.json",
+    "decisions": "decisions.json",
+    "glossary": "glossary.json"
+  },
+  "release_policy": "policies/release.md",
+  "profiles": [
+    "profiles/quick.json",
+    "profiles/change.json",
+    "profiles/mission.json",
+    "profiles/release.json"
+  ],
+  "lints": "lints/workspace-lints.toml",
+  "checks": {
+    "policy": "cert/policy.json",
+    "ci_template": "ci/workflow-template.yml",
+    "nextest_config": "ci/nextest.toml",
+    "assurance_case": "assurance-case.json"
+  },
+  "schemas": {
+    "index": "schema/guidelines.schema.json",
+    "goals": "schema/goals.schema.json",
+    "rules": "schema/rules.schema.json",
+    "verification": "schema/verification.schema.json",
+    "justifications": "schema/justifications.schema.json",
+    "decisions": "schema/decisions.schema.json",
+    "profiles": "schema/default-profile.schema.json",
+    "upstream_decisions": "schema/upstream-decisions.schema.json"
+  },
+  "chapters": [
+    "chapters/index.md",
+    "chapters/use-case.md",
+    "chapters/work-modes.md",
+    "chapters/assurance.md",
+    "chapters/documentation.md",
+    "chapters/rust.md",
+    "chapters/scripting.md",
+    "chapters/configuration.md",
+    "chapters/diagnostics.md",
+    "chapters/verification.md",
+    "chapters/platforms.md",
+    "chapters/enforcement.md",
+    "chapters/maintenance.md",
+    "chapters/rollout.md",
+    "chapters/glossary.md"
+  ]
+}

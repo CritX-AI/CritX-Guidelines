@@ -1,0 +1,107 @@
+{
+  "format": "critx.guideline-rules/1",
+  "family": "configuration",
+  "prefix": "CX-CONFIG-",
+  "title": "Configuration best practices",
+  "rules": [
+    {
+      "id": "CX-CONFIG-FORMAT",
+      "title": "Define one data contract",
+      "level": "must",
+      "statement": "Reuse an existing declarative format where it fits. Specify the encoding, version, keys, types, units, ranges, defaults and required values. Select the reader from the trusted interface, never by trying parsers until one accepts the input. Do not execute configuration.",
+      "checked_by": [
+        {"kind": "review", "by": "Review the format contract against the reader and writer"}
+      ],
+      "rationale": "Ambiguous syntax and implicit conversions can give the same bytes different meanings.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-CONFIG-STORAGE",
+      "title": "Separate shared settings from local state",
+      "level": "must",
+      "statement": "Declare the search roots and filenames. Keep portable project settings in the project, user preferences in the platform's user configuration directory, and caches, run state and machine paths out of shared settings. Resolve relative paths against their declaring source's documented base. Enforce root containment and portable path rules for shared keys and destinations.",
+      "checked_by": [
+        {"kind": "review", "by": "Review discovery and path resolution from different working directories and platforms"}
+      ],
+      "rationale": "Moving a checkout or invoking a client from another directory must not silently redirect output.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-CONFIG-ACCESS",
+      "title": "Read once per operation",
+      "level": "must",
+      "statement": "Resolve permitted sources through one bounded reader and pass an immutable typed snapshot to all clients of the operation. Allow only declared environment variables and source-specific keys. Untrusted settings cannot grant authority or select a reader, executable or policy. Skip only absent optional sources; refuse missing explicit sources and read errors. Reads never create or rewrite files.",
+      "checked_by": [
+        {"kind": "review", "by": "Review source permissions, read errors and the snapshot used by CLI and MCP"}
+      ],
+      "rationale": "A second lookup can change the operation after validation or give two clients different defaults.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-CONFIG-LAYERS",
+      "title": "Resolve overrides in a fixed order",
+      "level": "must",
+      "statement": "Order allowed sources from defaults through user, project, selected profile and environment to explicit runtime parameters. Resolve named parents before children within a layer. Bound inheritance depth and total work; refuse cycles, missing parents and ambiguous conflicts. Override by key, replacing lists as units unless the contract specifies another merge. Define how to clear a value separately from omitting it.",
+      "checked_by": [
+        {"kind": "review", "by": "Review conflicting layers, parent graphs, empty lists and explicit resets"}
+      ],
+      "rationale": "A user needs to predict which setting wins without knowing the parser's traversal order.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-CONFIG-VALIDATE",
+      "title": "Refuse invalid settings before use",
+      "level": "must",
+      "statement": "Bound bytes, entries and nesting. Validate every supplied layer, including overridden values. Refuse duplicate or unknown keys, invalid types or ranges and unresolved references. Check required fields, cross-field constraints and fixed bounds on the effective configuration before acting. Default only absent optional values. Report a stable code, source, key or location and corrective action.",
+      "checked_by": [
+        {"kind": "review", "by": "Review invalid layers and combined constraints for silent fallback or partial execution"}
+      ],
+      "rationale": "Ignoring a misspelled limit can run a job with a larger budget than intended.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-CONFIG-PROVENANCE",
+      "title": "Explain the effective values",
+      "level": "must",
+      "statement": "Expose each effective setting's source, including defaults and runtime overrides, without disclosing secrets. For reproducible results, bind the version, nonsecret input digests and effective settings to the run. Keep machine-specific provenance outside canonical payloads.",
+      "checked_by": [
+        {"kind": "review", "by": "Review whether a changed result can be traced to its winning setting"}
+      ],
+      "rationale": "A project file alone cannot explain a run that used an override.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-CONFIG-SECRETS",
+      "title": "Refer to credentials without copying them",
+      "level": "must",
+      "statement": "Keep secrets in a trusted local credential store. Permit only references allowed by the trusted context and resolve them only for the authorized operation. Refuse an unavailable required secret. Exclude secret values from arguments, configuration files, diagnostics, logs, digests and exports, including on failure.",
+      "checked_by": [
+        {"kind": "review", "by": "Review credential access and redaction on success and refusal"}
+      ],
+      "rationale": "Error excerpts and reproducibility records can leak credentials long after a run ends.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-CONFIG-MIGRATE",
+      "title": "Migrate explicitly between known versions",
+      "level": "must",
+      "statement": "Version persisted formats and refuse unsupported versions with the supported range and next action. Migrate only on an explicit write operation with a defined source and destination version. Validate both versions, preserve behavior including earlier defaults, and refuse lossy or ambiguous conversions without replacing the original.",
+      "checked_by": [
+        {"kind": "review", "by": "Review old defaults, unsupported versions and recovery after a failed migration"}
+      ],
+      "rationale": "Opening a project with a newer tool must not change its behavior or prevent another client from reading it.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-CONFIG-WRITE",
+      "title": "Replace only the selected layer",
+      "level": "must",
+      "statement": "Write only the requested changes to the chosen writable source. Preserve unrelated settings and access restrictions. Validate the proposed configuration, stage complete bytes beside the destination, flush and close successfully, then replace atomically. If safe replacement is unavailable or fails, refuse, retain the original and clean up temporary files.",
+      "checked_by": [
+        {"kind": "review", "by": "Review the destination, permissions and failure paths before and during replacement"}
+      ],
+      "rationale": "Saving a merged snapshot can commit a local override, and truncating in place can leave an unreadable project.",
+      "since": "1.2.0"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "format": "critx.guideline-rules/1",
+  "family": "scripting",
+  "prefix": "CX-SCRIPT-",
+  "title": "Scripting guidelines",
+  "rules": [
+    {
+      "id": "CX-SCRIPT-SCOPE",
+      "title": "Keep the adaptable part small",
+      "level": "must",
+      "statement": "Use Python or TypeScript for development or for a thin interface that must adapt independently of the compiled tool. Identify the changing host contract and why configuration cannot express the variation. Browser bindings may use JavaScript or TypeScript for host APIs and presentation under CX-SCRIPT-WEB. Keep product readers, policy decisions and execution in Rust.",
+      "checked_by": [
+        {"kind": "review", "by": "Review the host dependency and the boundary with the Rust operation"}
+      ],
+      "rationale": "An evolving host API can require a binding without requiring a second implementation of the operation.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-SCRIPT-WEB",
+      "title": "Share the Rust implementation with the browser",
+      "level": "should",
+      "statement": "Prefer WebAssembly compiled from the same Rust source as the native tool over a separate TypeScript or JavaScript implementation. Compare native and WebAssembly results and refusals on the same inputs. Keep browser events and accessibility in a thin binding. If a browser constraint prevents reuse, record the constraint and the presentation behavior implemented separately.",
+      "checked_by": [
+        {"kind": "review", "by": "Review the shared Rust source, native and browser fixture comparisons, and the reason for any separate presentation code"}
+      ],
+      "rationale": "A second implementation of a reader, transformation or policy check can silently diverge from the native tool.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-SCRIPT-PYTHON",
+      "title": "Make Python inputs explicit",
+      "level": "must",
+      "statement": "Annotate function boundaries and validate external values at runtime before constructing typed objects. Use path APIs and explicit text encodings. Keep imports free of work on user data; put reads, writes and exit status in the entry point.",
+      "checked_by": [
+        {"kind": "review", "by": "Review import behavior, input checks and the mapping of errors to exit status"}
+      ],
+      "rationale": "Type hints do not validate a decoded record, and importing a helper must not start a job.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-SCRIPT-TYPESCRIPT",
+      "title": "Narrow TypeScript values at the boundary",
+      "level": "must",
+      "statement": "Enable strict type checking. Treat external values as `unknown` and narrow them with runtime checks rather than assertions or `any`. Preserve exact identifiers and numeric ranges across serialization. Await asynchronous work and propagate rejection or cancellation to the caller.",
+      "checked_by": [
+        {"kind": "review", "by": "Review compiler settings, message decoding and asynchronous error paths"}
+      ],
+      "rationale": "Interfaces disappear at runtime, and a rounded identifier can select a different item.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-SCRIPT-BOUNDARY",
+      "title": "Reproduce script behavior offline",
+      "level": "must",
+      "statement": "Pin runtimes and lock dependencies for offline use. Bound input size, count and depth before processing. Never evaluate data as code or let it select a command, reader or policy. Keep diagnostics separate from deterministic results and report failures with a location and corrective action.",
+      "checked_by": [
+        {"kind": "review", "by": "Review pins, input limits and outcomes for malformed and oversized messages"}
+      ],
+      "rationale": "A script runs in the same trusted account and handles the same untrusted data as compiled tooling.",
+      "since": "1.2.0"
+    },
+    {
+      "id": "CX-SCRIPT-TRANSITION",
+      "title": "Move stable behavior to Rust",
+      "level": "must",
+      "statement": "Move a recurring operation to Rust before its next delivery once its inputs, outputs and failures stabilize. Replace existing scripts where reuse, safety or reliable service warrants it. Port prototype behavior to Rust before shipping it. Check both implementations against the same expected results, refusals and side effects, switch all callers and remove the superseded script and unused dependencies. Retain only the host bindings and presentation permitted by CX-SCRIPT-SCOPE and CX-SCRIPT-WEB at runtime.",
+      "checked_by": [
+        {"kind": "review", "by": "Review the stability trigger, shared cases, callers and delivered dependencies"}
+      ],
+      "rationale": "Keeping a prototype as a fallback lets the same request produce different results depending on the installed runtime.",
+      "since": "1.2.0"
+    }
+  ]
+}

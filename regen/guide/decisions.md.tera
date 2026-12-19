@@ -1,0 +1,5 @@
+| ID | Decision | State | Options | Recommendation or resolution |
+| --- | --- | --- | --- | --- |
+{% for d in data.decisions -%}
+| {{ d.id }} | {{ d.decision }} | {{ d.state }} | {% if d.options is defined %}{{ d.options | join(sep=", or ") }}{% else %}Not listed{% endif %} | {% if d.state == "proposed" %}{{ d.recommendation }}{% else %}{{ d.resolution }}{% endif %} |
+{% endfor %}

@@ -1,0 +1,7 @@
+| Strength | Evidence | Establishes | Typical use |
+| --- | --- | --- | --- |
+{% for v in data.levels -%}
+| ![](../docs/ranks/{{ v.id | lower }}.svg) `{{ v.id }}` | {{ v.evidence }} | {{ v.establishes }} | {{ v.typical_use }} |
+{% endfor %}
+
+**Verification strengths:** {% for v in data.levels %}{% if not loop.first %}; {% endif %}![](../docs/ranks/{{ v.id | lower }}.svg) `{{ v.id }}` — {{ v.name }}{% endfor %}.

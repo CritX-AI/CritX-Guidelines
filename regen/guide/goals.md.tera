@@ -1,0 +1,5 @@
+| ID | Goal | What it means in practice |
+| --- | --- | --- |
+{% for g in data.goals -%}
+| {{ g.id }} | {{ g.title }} | {{ g.statement }} |
+{% endfor %}

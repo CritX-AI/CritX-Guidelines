@@ -1,0 +1,5 @@
+| Class | Applies when | Example |
+| --- | --- | --- |
+{% for j in data.classes -%}
+| `{{ j.id }}` | {{ j.applies_when }} | {{ j.example }} |
+{% endfor %}

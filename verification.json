@@ -1,0 +1,168 @@
+{
+  "format": "critx.guideline-verification/2",
+  "levels": [
+    {
+      "id": "V1",
+      "name": "Reviewed",
+      "evidence": "Independent review against the design documentation and rule IDs",
+      "establishes": "Plausibility and design conformance, as judged",
+      "typical_use": "Decisions, documentation, interfaces"
+    },
+    {
+      "id": "V2",
+      "name": "Example-tested",
+      "evidence": "Specification-derived tests under nextest; golden outputs",
+      "establishes": "Correct behavior on the tested cases",
+      "typical_use": "All code"
+    },
+    {
+      "id": "V3",
+      "name": "Systematically tested",
+      "evidence": "Tests at every limit, property-based tests, fuzzing, native cells on all three platforms, ReGen measurements for transformations",
+      "establishes": "Behavior across input classes and platforms, with stated residual risk",
+      "typical_use": "Parsers, platform code, transformations"
+    },
+    {
+      "id": "V4",
+      "name": "Bounded proof",
+      "evidence": "Kani harness",
+      "establishes": "No panic, overflow, or failed assertion for any input within the stated bound",
+      "typical_use": "Kernels and bound helpers"
+    },
+    {
+      "id": "V5",
+      "name": "Tied model proof",
+      "evidence": "Lean theorems plus a mechanical agreement check against the shipped Rust code",
+      "establishes": "The property over the model domain; Rust credit applies only to the domain covered by the agreement check (CX-VERIFY-TIE)",
+      "typical_use": "Protocol semantics, acceptance rules"
+    }
+  ],
+  "release_types": [
+    {"id": "development", "title": "Development and prerelease"},
+    {"id": "candidate", "title": "Release candidate"},
+    {"id": "release", "title": "Release"}
+  ],
+  "activities_by_release_type": [
+    {
+      "id": "trace",
+      "activity": "Trace check",
+      "catalog_checks": ["trace"],
+      "development": {"obligation": "required", "scope": "affected_requirements", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_requirements", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_requirements", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "documentation",
+      "activity": "Documentation build, glossary, and drift checks",
+      "catalog_checks": ["regen-docs"],
+      "development": {"obligation": "required", "scope": "affected_documents", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_documents", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_documents", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "miri",
+      "activity": "Miri on allowlisted code where the target supports it",
+      "catalog_checks": ["miri"],
+      "development": {"obligation": "required", "scope": "changed_allowlisted_code_on_supported_targets", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_allowlisted_code_on_supported_targets", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_allowlisted_code_on_supported_targets", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "rust-deps",
+      "activity": "Dependency advisories, licenses, bans, and sources",
+      "catalog_checks": ["cargo-deny"],
+      "development": {"obligation": "required", "scope": "affected_dependency_graphs", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_dependency_graphs", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_dependency_graphs", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "rust-format",
+      "activity": "Rust formatting",
+      "catalog_checks": ["rustfmt"],
+      "development": {"obligation": "required", "scope": "changed_workspaces", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_workspaces", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_workspaces", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "rust-lint",
+      "activity": "Rust lints",
+      "catalog_checks": ["clippy"],
+      "development": {"obligation": "required", "scope": "affected_rust_configurations", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_rust_configurations", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_rust_configurations", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "linux-nextest",
+      "activity": "Linux nextest",
+      "catalog_checks": ["discover", "test"],
+      "development": {"obligation": "required", "scope": "affected_linux_rust_suites", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_linux_rust_suites", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_linux_rust_suites", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "native-portable",
+      "activity": "Native portable suites",
+      "catalog_checks": ["portable"],
+      "development": {"obligation": "required", "scope": "changed_products", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_configurations", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_configurations", "freshness": "fresh_on_release_commit"}
+    },
+    {
+      "id": "native-extended",
+      "activity": "Native extended suites",
+      "catalog_checks": ["extended"],
+      "development": {"obligation": "optional", "scope": "changed_products", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_configurations", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_configurations", "freshness": "fresh_on_release_commit"}
+    },
+    {
+      "id": "kani",
+      "activity": "Kani harnesses",
+      "catalog_checks": ["kani"],
+      "development": {"obligation": "required", "scope": "affected_harnesses", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "all_shipped_harnesses", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "all_shipped_harnesses", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "lean-build",
+      "activity": "Lean model build",
+      "catalog_checks": ["lean-build"],
+      "development": {"obligation": "required", "scope": "affected_model_kernel_agreement_sets", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_models", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_models", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "lean-rust-agreement",
+      "activity": "Lean–Rust agreement",
+      "catalog_checks": ["lean-rust-agreement"],
+      "development": {"obligation": "required", "scope": "affected_model_kernel_agreement_sets", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "shipped_models", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "shipped_models", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "fuzz",
+      "activity": "Fuzzing",
+      "catalog_checks": ["fuzz"],
+      "development": {"obligation": "required", "scope": "changed_fuzz_targets_60s_each", "freshness": "matching_inputs"},
+      "candidate": {"obligation": "required", "scope": "all_parser_targets_3600s_each", "freshness": "matching_inputs"},
+      "release": {"obligation": "required", "scope": "all_parser_targets_3600s_each", "freshness": "matching_inputs"}
+    },
+    {
+      "id": "independent-review",
+      "activity": "Independent delivered review",
+      "catalog_checks": ["delivered-review"],
+      "development": {"obligation": "required", "scope": "consequential_or_severe_changes", "freshness": "current_delivery"},
+      "candidate": {"obligation": "required", "scope": "release_scope", "freshness": "current_delivery"},
+      "release": {"obligation": "required", "scope": "release_scope", "freshness": "current_delivery"}
+    },
+    {
+      "id": "gsn-completeness",
+      "activity": "GSN completeness",
+      "catalog_checks": ["gsn-completeness"],
+      "development": {"obligation": "report_only", "scope": "affected_goals", "freshness": "current_delivery"},
+      "candidate": {"obligation": "required", "scope": "candidate_goals_or_deferrals", "freshness": "current_delivery"},
+      "release": {"obligation": "required", "scope": "shipped_claims", "freshness": "current_delivery"}
+    }
+  ],
+  "deferral": "At planning, record the activity, affected scope, reason, owner authorization, target release, and reopening trigger. A deferral moves an activity without passing its claim. At release, weaken any unsupported claim or remove its capability, and document the change in the release notes. Retain the original target and any renewed authorization; report overdue deferrals."
+}

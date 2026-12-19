@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="360" viewBox="0 0 360 300" role="img" aria-labelledby="title desc">
+  <title id="title">How the report resolves workers and formats</title>
+  <desc id="desc">Defaults, user preferences and project settings precede the selected profile. Preview inherits two workers from base and replaces HTML and JSON with HTML. A request for six workers overrides four from the environment, but an invalid zero in the environment stops the run.</desc>
+  <style>
+    svg { color: #181c23; font: 15px "IBM Plex Sans", system-ui, sans-serif; }
+    text { text-anchor: middle; fill: currentColor; }
+    path { stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .label { font-weight: 600; }
+    .flow { color: #355da8; }
+    .stop { color: #a44933; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f5f7fa; }
+      .flow { color: #7ca5f4; }
+      .stop { color: #e78f78; }
+    }
+  </style>
+  <text y="18"><tspan x="63">Defaults</tspan><tspan x="180">User</tspan><tspan x="297">Project</tspan></text>
+  <path class="flow" d="M109 13h35m-5-5 5 5-5 5m77-5h35m-5-5 5 5-5 5 M297 28v9H27v46h33m-5-5 5 5-5 5"/>
+  <text class="label" y="64"><tspan x="92">Profile</tspan><tspan x="180">Workers</tspan><tspan x="286">Formats</tspan></text>
+  <text y="88"><tspan x="92">base</tspan><tspan x="180">2</tspan><tspan x="286">HTML, JSON</tspan></text>
+  <path class="flow" d="M92 97v13m-4-4 4 4 4-4 M180 97v13m-4-4 4 4 4-4 M286 97v13m-4-4 4 4 4-4"/>
+  <text class="flow label" y="133"><tspan x="92">preview</tspan><tspan x="180">2</tspan><tspan x="286">HTML</tspan></text>
+  <path class="flow" d="M180 142v11H89v16m-5-5 5 5 5-5"/>
+  <path class="stop" d="M180 153h91v16m-5-5 5 5 5-5"/>
+  <text y="190"><tspan x="89">Environment: 4</tspan><tspan x="271" class="stop label">Environment: 0</tspan></text>
+  <path class="flow" d="M89 199v14m-5-5 5 5 5-5 M89 243v14m-5-5 5 5 5-5"/>
+  <path class="stop" d="M271 199v14m-5-5 5 5 5-5 M271 243v14m-6 0h12"/>
+  <text y="234"><tspan x="89">Request: 6</tspan><tspan x="271">Request: 6</tspan></text>
+  <text class="label" y="281"><tspan class="flow" x="89">6 workers, HTML</tspan><tspan class="stop" x="271">Refuse: 0 is invalid</tspan></text>
+</svg>

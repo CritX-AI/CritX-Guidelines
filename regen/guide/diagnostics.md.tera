@@ -1,0 +1,7 @@
+| Rule | Contract | How to check it |
+| --- | --- | --- |
+{% for r in data.rules -%}
+{% if r.id is starting_with("CX-DOC-DIAG-") -%}
+| `{{ r.id }}` | **{{ r.title }}** ({{ r.level }}). {{ r.statement }} | {% for c in r.checked_by %}{% if not loop.first %}; {% endif %}{{ c.by }} ({{ c.kind }}){% endfor %} |
+{% endif -%}
+{% endfor %}

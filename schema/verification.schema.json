@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:critx:guidelines:verification:2",
+  "title": "CritX verification strength levels and activities by release type",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "levels", "release_types", "activities_by_release_type", "deferral"],
+  "properties": {
+    "format": {"const": "critx.guideline-verification/2"},
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "evidence", "establishes", "typical_use"],
+        "properties": {
+          "id": {"enum": ["V1", "V2", "V3", "V4", "V5"]},
+          "name": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1},
+          "establishes": {"type": "string", "minLength": 1},
+          "typical_use": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "release_types": {
+      "type": "array",
+      "minItems": 3,
+      "prefixItems": [
+        {"$ref": "#/$defs/release_type", "properties": {"id": {"const": "development"}}},
+        {"$ref": "#/$defs/release_type", "properties": {"id": {"const": "candidate"}}},
+        {"$ref": "#/$defs/release_type", "properties": {"id": {"const": "release"}}}
+      ],
+      "items": false
+    },
+    "activities_by_release_type": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "activity", "catalog_checks", "development", "candidate", "release"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"},
+          "activity": {"type": "string", "minLength": 1},
+          "catalog_checks": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "development": {"$ref": "#/$defs/activity_rule"},
+          "candidate": {"$ref": "#/$defs/activity_rule"},
+          "release": {"$ref": "#/$defs/activity_rule"}
+        }
+      }
+    },
+    "deferral": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "release_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title"],
+      "properties": {
+        "id": {"enum": ["development", "candidate", "release"]},
+        "title": {"type": "string", "minLength": 1}
+      }
+    },
+    "activity_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["obligation", "scope", "freshness"],
+      "properties": {
+        "obligation": {"enum": ["required", "optional", "report_only"]},
+        "scope": {
+          "enum": [
+            "affected_requirements", "shipped_requirements",
+            "affected_documents", "shipped_documents",
+            "changed_allowlisted_code_on_supported_targets",
+            "shipped_allowlisted_code_on_supported_targets",
+            "affected_dependency_graphs", "shipped_dependency_graphs",
+            "changed_workspaces", "shipped_workspaces",
+            "affected_rust_configurations", "shipped_rust_configurations",
+            "affected_linux_rust_suites", "shipped_linux_rust_suites",
+            "changed_products", "shipped_configurations",
+            "affected_harnesses", "all_shipped_harnesses",
+            "affected_model_kernel_agreement_sets", "shipped_models",
+            "changed_fuzz_targets_60s_each", "all_parser_targets_3600s_each",
+            "consequential_or_severe_changes", "release_scope",
+            "affected_goals", "candidate_goals_or_deferrals", "shipped_claims"
+          ]
+        },
+        "freshness": {"enum": ["matching_inputs", "fresh_on_release_commit", "current_delivery"]}
+      }
+    }
+  }
+}

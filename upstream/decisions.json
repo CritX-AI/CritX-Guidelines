@@ -1,0 +1,100 @@
+{
+  "format": "critx.guideline-upstream-decisions/1",
+  "upstream": "Microsoft Pragmatic Rust Guidelines",
+  "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
+  "file": "upstream/microsoft-pragmatic-rust-guidelines.txt",
+  "summary": "Adopt most rules by ID, tailor about a dozen, drop two. Rules of a group not named below take the group's decision.",
+  "groups": [
+    {
+      "group": "AI",
+      "upstream_headings": ["AI Guidelines"],
+      "decision": "adopt",
+      "ids": ["M-DESIGN-FOR-AI", "M-RUST-SHAPED", "M-SINGLE-ITEM-PATH", "M-TAUTOLOGICAL-TESTS"],
+      "tailoring": "Review agent-written tests against `M-TAUTOLOGICAL-TESTS`. Tailor `M-NO-META-DESIGN-DOCUMENTATION`: retain requirements, plans, decisions, and GSN arguments when the selected profile or claim requires them (G9, G10).",
+      "rules": [
+        {"id": "M-TAUTOLOGICAL-TESTS", "decision": "adopt", "note": "Review agent-written tests against CX-RUST-TESTS."},
+        {"id": "M-NO-META-DESIGN-DOCUMENTATION", "decision": "tailor", "note": "Retain lifecycle records and GSN arguments that the profile or claim needs."}
+      ]
+    },
+    {
+      "group": "Application",
+      "upstream_headings": ["Application Guidelines"],
+      "decision": "tailor",
+      "ids": ["M-APP-ERROR", "M-MIMALLOC-APPS", "M-TARGET-CPU"],
+      "tailoring": "Use `anyhow` only at the binary edge; libraries return typed refusal records. Drop `M-MIMALLOC-APPS` and `M-TARGET-CPU`: release binaries must stay portable and reproducible across all three platforms (G1, G2).",
+      "rules": [
+        {"id": "M-APP-ERROR", "decision": "tailor", "note": "`anyhow` only at the binary edge (CX-RUST-ERRORS)."},
+        {"id": "M-MIMALLOC-APPS", "decision": "drop", "note": "Release binaries must be portable and reproducible across the three platforms."},
+        {"id": "M-TARGET-CPU", "decision": "drop", "note": "Release binaries must be portable and reproducible across the three platforms."}
+      ]
+    },
+    {
+      "group": "Correctness",
+      "upstream_headings": ["Correctness Guidelines"],
+      "decision": "tailor",
+      "ids": [],
+      "tailoring": "`#![forbid(unsafe_code)]` is the crate default. Exceptions are named crates with a written soundness argument, Miri, and Kani where feasible. Untrusted input never panics; it yields a typed refusal.",
+      "rules": []
+    },
+    {
+      "group": "Documentation",
+      "upstream_headings": ["Documentation"],
+      "decision": "adopt",
+      "ids": ["M-CANONICAL-DOCS", "M-FIRST-DOC-SENTENCE", "M-MODULE-DOCS"],
+      "tailoring": "Add the CritX documentation rules: sentence-case terms linked to the glossary and zero claims beyond what a check establishes.",
+      "rules": []
+    },
+    {
+      "group": "FFI",
+      "upstream_headings": ["FFI Guidelines"],
+      "decision": "adopt",
+      "ids": [],
+      "tailoring": "Applies where `critx-runners` uses native process supervision, including Windows Job Objects and macOS process tracking. Prefer `windows-sys` and `rustix` over hand-written bindings.",
+      "rules": []
+    },
+    {
+      "group": "Macros",
+      "upstream_headings": ["Macros Guidelines"],
+      "decision": "adopt",
+      "ids": [],
+      "tailoring": "No change.",
+      "rules": []
+    },
+    {
+      "group": "Performance",
+      "upstream_headings": ["Performance Guidelines"],
+      "decision": "tailor",
+      "ids": ["M-HOTPATH"],
+      "tailoring": "`M-HOTPATH` applies to ReGen conversion and measurement; the rest are review advice. Correctness and determinism rank above throughput (G2 before G4).",
+      "rules": [
+        {"id": "M-HOTPATH", "decision": "adopt", "note": "Applies to ReGen conversion and measurement."}
+      ]
+    },
+    {
+      "group": "Project",
+      "upstream_headings": ["Project Guidelines"],
+      "decision": "tailor",
+      "ids": ["M-CARGO-WORKSPACE", "M-LATEST-EDITION", "M-MSRV"],
+      "tailoring": "Build with the pinned toolchain. Check each published library and its published features at an MSRV two stable releases behind the pin.",
+      "rules": [
+        {"id": "M-MSRV", "decision": "tailor", "note": "Two stable releases behind the pin for published libraries (CX-RUST-TOOLCHAIN)."}
+      ]
+    },
+    {
+      "group": "Universal",
+      "upstream_headings": ["Universal Guidelines"],
+      "decision": "tailor",
+      "ids": ["M-STATIC-VERIFICATION", "M-LINT-OVERRIDE-EXPECT", "M-LOG-STRUCTURED", "M-DOCUMENTED-MAGIC"],
+      "tailoring": "Use the pinned workspace baseline. Enable `clippy::pedantic` for libraries initially and exempt binary-only members from that group. Check `unwrap`, `expect`, and `panic` outside tests, plus `arithmetic_side_effects` and `as_conversions` in parser and bound crates. Document resource limits and how to raise them (CX-RUST-LINTS, CX-RUST-BOUNDS).",
+      "rules": []
+    },
+    {
+      "group": "Libraries: building, interoperability, resilience, UX",
+      "upstream_headings": ["Libraries / Building Guidelines", "Libraries / Interoperability Guidelines", "Libraries / Resilience Guidelines", "Libraries / UX Guidelines"],
+      "decision": "adopt",
+      "ids": ["M-MOCKABLE-SYSCALLS", "M-AVOID-STATICS", "M-ERRORS-CANONICAL-STRUCTS", "M-FEATURES-ADDITIVE"],
+      "tailoring": "`M-MOCKABLE-SYSCALLS` and `M-AVOID-STATICS` matter most because they make cross-platform behavior testable on Linux. `M-ERRORS-CANONICAL-STRUCTS` matches the refusal records `{code, message, where, next}`. Check `M-FEATURES-ADDITIVE` with `cargo-hack`.",
+      "rules": []
+    }
+  ]
+}

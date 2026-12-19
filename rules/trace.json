@@ -1,0 +1,44 @@
+{
+  "format": "critx.guideline-rules/1",
+  "family": "trace",
+  "prefix": "CX-TRACE-",
+  "title": "Traceability",
+  "rules": [
+    {
+      "id": "CX-TRACE-TAG",
+      "title": "Implementations and verifications are tagged",
+      "level": "must",
+      "statement": "Write `Implements: ID` in doc comments on modules implementing a requirement or design element, and `Verifies: ID` on tests, harnesses, and theorems checking a requirement, design element, or claim. Use stable IDs (for example, `REQ-WIRE-1`); ReGen collects these tags for the trace graph with no duplicate external trace file.",
+      "checked_by": [
+        {"kind": "tool", "by": "Trace check (CX-TRACE-CHECK)"}
+      ],
+      "rationale": "Tags travel with the implementation and verification they describe, so the graph can show how each applicable requirement is exercised.",
+      "serves": ["G10"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-TRACE-CHECK",
+      "title": "The trace graph is checked in CI",
+      "level": "must",
+      "statement": "ReGen builds and renders the trace graph from doc-comment tags, discovered tests, bound results, and any required GSN argument; CERT examines the supplied graph and evidence under the active policy. Within the selected scope, unknown or duplicate IDs, broken or missing required links, or stale evidence fail the check and leave the affected criterion unmet; undeclared optional scope is reported rather than refused. Spec-free quick work needs no trace check; spec-led changes check the affected scope; candidates and releases resolve every required link and leaf claim in the shipped scope. A deferral or unrun check never proves a claim.",
+      "checked_by": [
+        {"kind": "tool", "by": "ReGen trace construction and CERT examination of links and evidence for the selected scope"}
+      ],
+      "rationale": "Drift is cheapest to stop at the change that causes it.",
+      "serves": ["G10"],
+      "since": "1.0.0"
+    },
+    {
+      "id": "CX-TRACE-IMPACT",
+      "title": "The trace graph drives incremental verification",
+      "level": "must",
+      "statement": "Combine the trace graph with bound discovery and changed-input selection to identify affected requirements, modules, tests, proof targets, runner cells, and claims. Rerun the affected scope plus any subject whose impact cannot be resolved; reuse current evidence only under CX-VERIFY-INCREMENTAL and the release-type freshness rule.",
+      "checked_by": [
+        {"kind": "tool", "by": "ReGen trace graph"}
+      ],
+      "rationale": "Changing a guide without changing a proof's verifier inputs need not trigger that proof again.",
+      "serves": ["G4"],
+      "since": "1.0.0"
+    }
+  ]
+}

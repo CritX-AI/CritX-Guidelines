@@ -1,0 +1,52 @@
+{
+  "format": "regen.guide-selection/1",
+  "title": "CritX development guidelines",
+  "public_url": "https://critx.ai/guidelines/",
+  "pages": [
+    {"source": "chapters/index.md", "title": "CritX development guidelines", "slug": "", "id": "p00-index"},
+    {"source": "chapters/use-case.md", "title": "Use case and design goals", "slug": "use-case", "id": "p01-use-case"},
+    {"source": "chapters/work-modes.md", "title": "Work modes and default tailoring", "slug": "work-modes", "id": "p01a-work-modes"},
+    {"source": "chapters/assurance.md", "title": "Assurance and verification strategy", "slug": "assurance", "id": "p02-assurance"},
+    {"source": "chapters/documentation.md", "title": "Design documentation and traceability", "slug": "documentation", "id": "p03-documentation"},
+    {"source": "chapters/rust.md", "title": "Rust guidelines", "slug": "rust", "id": "p04-rust"},
+    {"source": "chapters/scripting.md", "title": "Scripting guidelines", "slug": "scripting", "id": "p04a-scripting"},
+    {"source": "chapters/configuration.md", "title": "Configuration best practices", "slug": "configuration", "id": "p04b-configuration"},
+    {"source": "chapters/diagnostics.md", "title": "Diagnostics and exit codes", "slug": "diagnostics", "id": "p04c-diagnostics"},
+    {"source": "chapters/verification.md", "title": "Formal verification", "slug": "verification", "id": "p05-verification"},
+    {"source": "chapters/platforms.md", "title": "Cross-platform code and testing", "slug": "platforms", "id": "p06-platforms"},
+    {"source": "chapters/enforcement.md", "title": "Enforcement", "slug": "enforcement", "id": "p07-enforcement"},
+    {"source": "chapters/maintenance.md", "title": "Maintenance", "slug": "maintenance", "id": "p08-maintenance"},
+    {"source": "chapters/rollout.md", "title": "Rollout and guideline decisions", "slug": "rollout", "id": "p09-rollout"},
+    {"source": "policies/release.md", "title": "Release policy", "slug": "release-policy", "id": "p10-release-policy"},
+    {"source": "GAPS.md", "title": "Check gaps", "slug": "gaps", "id": "p11-gaps"},
+    {"source": "chapters/glossary.md", "title": "Glossary", "slug": "glossary", "id": "p99-glossary"}
+  ],
+  "groups": [
+    {"id": "overview", "label": "Overview", "icon": "book", "pages": ["p00-index", "p01-use-case", "p01a-work-modes", "p99-glossary"]},
+    {"id": "implementation", "label": "Implementation", "icon": "terminal", "pages": ["p03-documentation", "p04-rust", "p04a-scripting", "p04b-configuration", "p04c-diagnostics"]},
+    {"id": "verification", "label": "Verification", "icon": "list-checked", "pages": ["p02-assurance", "p05-verification", "p06-platforms", "p11-gaps"]},
+    {"id": "lifecycle", "label": "Lifecycle", "icon": "flow-data", "pages": ["p07-enforcement", "p08-maintenance", "p09-rollout", "p10-release-policy"]}
+  ],
+  "supplementary_roots": [],
+  "excluded_components": [],
+  "includes": {
+    "rules-rust": {"template": "regen/guide/rules.md.tera", "data": "rules/rust.json", "defines": {"page": "p04-rust", "kind": "first-cell"}},
+    "rules-scripting": {"template": "regen/guide/rules.md.tera", "data": "rules/scripting.json", "defines": {"page": "p04a-scripting", "kind": "first-cell"}},
+    "rules-configuration": {"template": "regen/guide/rules.md.tera", "data": "rules/configuration.json", "defines": {"page": "p04b-configuration", "kind": "first-cell"}},
+    "rules-verify": {"template": "regen/guide/rules.md.tera", "data": "rules/verify.json", "defines": {"page": "p05-verification", "kind": "first-cell"}},
+    "tested-environments": {"template": "regen/guide/platforms.md.tera", "data": "rules/platform.json"},
+    "rules-platform": {"template": "regen/guide/rules.md.tera", "data": "rules/platform.json", "defines": {"page": "p06-platforms", "kind": "first-cell"}},
+    "rules-test": {"template": "regen/guide/rules.md.tera", "data": "rules/test.json", "defines": {"page": "p06-platforms", "kind": "first-cell"}},
+    "rules-trace": {"template": "regen/guide/rules.md.tera", "data": "rules/trace.json", "defines": {"page": "p03-documentation", "kind": "first-cell"}},
+    "rules-doc": {"template": "regen/guide/rules.md.tera", "data": "rules/doc.json", "defines": {"page": "p03-documentation", "kind": "first-cell"}},
+    "rules-diagnostics": {"template": "regen/guide/diagnostics.md.tera", "data": "rules/doc.json", "defines": {"page": "p04c-diagnostics", "kind": "first-cell"}},
+    "goals": {"template": "regen/guide/goals.md.tera", "data": "goals.json", "defines": {"page": "p01-use-case", "kind": "first-cell"}},
+    "assumptions-of-use": {"template": "regen/guide/assumptions.md.tera", "data": "goals.json", "defines": {"page": "p01-use-case", "kind": "list-item"}},
+    "verification-levels": {"template": "regen/guide/levels.md.tera", "data": "verification.json", "defines": {"page": "p02-assurance", "kind": "cell-codes"}},
+    "verification-activities": {"template": "regen/guide/activities.md.tera", "data": "verification.json"},
+    "justification-classes": {"template": "regen/guide/justifications.md.tera", "data": "justifications.json", "defines": {"page": "p07-enforcement", "kind": "first-cell"}},
+    "guideline-decisions": {"template": "regen/guide/decisions.md.tera", "data": "decisions.json", "defines": {"page": "p09-rollout", "kind": "first-cell"}},
+    "upstream-groups": {"template": "regen/guide/upstream.md.tera", "data": "upstream/decisions.json", "defines": {"page": "p04-rust", "kind": "cell-codes"}}
+  },
+  "glossary": {"source": "glossary.json", "page": "p99-glossary"}
+}

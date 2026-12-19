@@ -1,0 +1,33 @@
+{
+  "format": "regen.project/2",
+  "kind": "guide",
+  "config": "docs/guide-pages.json",
+  "input": null,
+  "template": "regen/site/agents.txt",
+  "libraries": {
+    "guidelines-shell": "regen/shell-library"
+  },
+  "shell": "guidelines-shell",
+  "evidence": "none",
+  "resources": {
+    "goals": "goals.json",
+    "decisions": "decisions.json",
+    "verification": "verification.json",
+    "justifications": "justifications.json",
+    "rust": "rules/rust.json",
+    "scripting": "rules/scripting.json",
+    "configuration": "rules/configuration.json",
+    "verify": "rules/verify.json",
+    "platform": "rules/platform.json",
+    "doc": "rules/doc.json",
+    "test": "rules/test.json",
+    "trace": "rules/trace.json",
+    "quick": "profiles/quick.json",
+    "change": "profiles/change.json",
+    "release": "profiles/release.json",
+    "mission": "profiles/mission.json",
+    "manifest": "guidelines.json",
+    "upstream": "upstream/decisions.json"
+  },
+  "output": "public"
+}

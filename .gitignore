@@ -1,0 +1,4 @@
+# ReGen installs generated outputs and caches here. None of these trees is a source.
+/build/
+/public/
+/.regen/
