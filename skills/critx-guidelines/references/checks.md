@@ -1,6 +1,6 @@
 # Automated checks and review boundaries
 
-The CritX guidelines define 67 `CX-*` rules: 38 have at least one `tool` check in `checked_by`, and 29 are `review`-only. Run only the checks affected by your change and release type (`verification.json`).
+Of the 73 `CX-*` rules, 44 name at least one `tool` in `checked_by` and 29 require review alone. Run the checks affected by your change and release type (`verification.json`).
 
 ## 1. Consumer lock and lint baseline
 
@@ -50,13 +50,21 @@ Covers: `CX-RUST-NEXTEST`, `CX-RUST-DOCS`, `CX-RUST-TESTS`, `CX-RUST-PARITY`, `C
 - Run `critx-cert assess`, `analyze`, and `audit` against bound originals without re-executing producers.
 - Inspect outgoing content before every public write, including contribution-flow pushes and pull requests (`AoU-5`).
 
-## 6. Formal proofs
+## 6. Assurance-driven design
+
+For consequential or severe changes, challenge the GSN goal and plan before dispatch. Record the falsifying observation and obtain an independent verdict on that revision (`CX-ADD-CLAIM-FIRST`, `CX-ADD-CHALLENGE`).
+
+- Select checks with `critx-workflow repo-graph impact`. Run `critx-workflow repo-graph check` against current sources. Stop handoff on stale notes and review affected invariants before rebinding (`CX-ADD-GRAPH-IMPACT`).
+- Check ReGen provenance and losses, then verify staged runner bindings with `critx-workflow infra verify` (`CX-ADD-TRANSFORM`, `CX-ADD-SEPARATION`).
+- Resolve `add-check` for the `add-bundle` activity. Use `critx-workflow add check` and `critx-workflow add bundle`, then examine the frozen entry and inventory offline with `critx-cert verify --reader critx.add-bundle/1` (`CX-ADD-BUNDLE-GATE`). Report affected goals in development. Require current results for candidate goals or deferrals and for all shipped claims at release. Missing tools leave checks unexamined (`GAPS.md` rows 24 and 25).
+
+## 7. Formal proofs
 
 - **Lean (`CX-VERIFY-CLEAN`, `CX-VERIFY-TIE`, `CX-VERIFY-PIN`):** Verify `proof-tools.toml` pins (review-checked per `CX-VERIFY-PIN`), run `lake build`, and verify `#print axioms` output uses only Lean's standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`) plus the native-computation axiom for listed `native_decide` uses on finite enumerations; `sorryAx` and any custom or unlisted axiom are prohibited. `V5` credit on Rust code requires exhaustive mechanical agreement over the claimed domain, including encodings and rejections; sampled agreement supports at most `V2` or `V3` (for systematic coverage of declared input classes), and untied models are documentation only.
 - **Kani (`CX-VERIFY-CLAIM`, `CX-VERIFY-RUN`):** Run guarded harnesses with `kani::cover!` reachability assertions, sufficient unwinding bounds, and classified outcomes (`pass`, `property failure`, `insufficient unwinding`, `timeout`, or `resource exhaustion`); only a completed required check with passing unwinding assertions earns proof credit.
 - **Freshness and incremental scope (`CX-VERIFY-FRESH`, `CX-VERIFY-INCREMENTAL`):** Bind proof artifacts to the exact input digests they cover and re-verify affected harnesses when covered code, harnesses, dependencies, flags, bounds, or tool pins change (`GAPS.md` row 15).
 
-## 7. Review-only rules (29) and proportionality
+## 8. Review-only rules (29) and proportionality
 
 Inspect these rules directly during code or design review, including existing implementations. Check shipped behavior, runtime dependencies and configuration handling. Review both consequential and severe deliveries independently against the exact delivered bytes.
 

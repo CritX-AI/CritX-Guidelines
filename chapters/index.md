@@ -18,6 +18,8 @@ The [release policy](../policies/release.md) governs these guidelines as well; a
 
 - [Overview](index.md)\
   Find the policy sources and see how ReGen and CritX CERT use them.
+- [Engineering culture](culture.md)\
+  Apply CritX's [core values](https://critx.ai/foundation/values/) to interface restraint, multimodal clarity, AI boundaries, and collaborative review.
 - [Use case and design goals](use-case.md)\
   Check the single-user scope, [roles](use-case.md#roles) and assumptions of use.
 - [Work modes and default tailoring](work-modes.md)\
@@ -41,9 +43,11 @@ The [release policy](../policies/release.md) governs these guidelines as well; a
 ### Verification
 
 - [Assurance and verification strategy](assurance.md)\
-  Build the GSN argument, choose methods and verification strengths, report coverage, and select activities by release type.
+  Structure the GSN release argument, assign verification strengths (`V1`–`V5`), measure four coverages, and select activities and reuse rules by release type.
+- [Assurance-driven design](assurance-driven-design.md)\
+  Execute the operational `G13` loop from falsifiable claim and challenge through repository-graph impact to offline `critx.add-bundle/1` examination.
 - [Formal verification](verification.md)\
-  Record intent first and choose methods by property.
+  Record proof intent up front and match Kani, Lean agreement, Miri, and parser property harnesses to bounded kernel claims.
 - [Cross-platform code and testing](platforms.md)\
   Check the support matrix and plan native suites.
 - [Check gaps](../GAPS.md)\

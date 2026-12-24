@@ -433,6 +433,50 @@
         {"id": "assurance-case.json", "by": ["resolve challenges against the frozen baseline and local upstream evidence", "renew the assessment and guide comparison"]},
         {"id": "cert-input.json", "by": ["bind the reviewed sources, rank images and renewed evidence"]}
       ]
+    },
+    {
+      "revision": 67,
+      "summary": "Policy 1.3.0 adds assurance-driven design. Challenge claims before implementation, select checks from graph impact and examine candidate and release handoffs offline.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["index the new family and chapter for policy 1.3.0"]},
+        {"id": "G13", "by": ["connect falsifiable design claims to current delivery evidence"]},
+        {"id": "goals.json", "by": ["add the assurance-driven design goal"]},
+        {"id": "CX-ADD-CLAIM-FIRST", "by": ["specify the falsifying observation before dispatch"]},
+        {"id": "CX-ADD-CHALLENGE", "by": ["challenge the plan and assurance delta independently"]},
+        {"id": "CX-ADD-GRAPH-IMPACT", "by": ["select affected checks and reject stale invariant bindings"]},
+        {"id": "CX-ADD-TRANSFORM", "by": ["trace derived views to source spans and record losses"]},
+        {"id": "CX-ADD-SEPARATION", "by": ["separate ReGen production, Workflow orchestration and CERT examination"]},
+        {"id": "CX-ADD-BUNDLE-GATE", "by": ["require offline examination and preserve human authority"]},
+        {"id": "rules/add.json", "by": ["define the six rules and their intended checks"]},
+        {"id": "schema/rules.schema.json", "by": ["admit the add family and CX-ADD rule IDs"]},
+        {"id": "add-bundle", "by": ["report affected goals in development and require current candidate and release handoffs"]},
+        {"id": "verification.json", "by": ["map the handoff activity to add-check by release type"]},
+        {"id": "assurance-driven-design", "by": ["define how observations feed back into the design"]},
+        {"id": "repository-graph", "by": ["distinguish the structural index from the trace graph"]},
+        {"id": "glossary.json", "by": ["link the new terms to assurance, lifecycle and traceability records"]},
+        {"id": "prefix-add", "by": ["check the rule prefix at the new family path"]},
+        {"id": "cert/policy.json", "by": ["expect policy 1.3.0 and append prefix-add"]},
+        {"id": "ci/verify_sources.py", "by": ["preserve the 30 baseline criteria and pin the added criterion and revised schema map"]},
+        {"id": "evidence/source-verification.json", "by": ["renew the offline source receipt for revision 67"]},
+        {"id": "decisions.json", "by": ["record the policy and guide changes for revision 67"]},
+        {"id": "chapters/assurance-driven-design.md", "by": ["work through a split read from counterexample to owner decision"]},
+        {"id": "chapters/index.md", "by": ["list the new verification chapter"]},
+        {"id": "chapters/use-case.md", "by": ["connect G13 to the reader example"]},
+        {"id": "chapters/assurance.md", "by": ["link a changed claim to its handoff"]},
+        {"id": "chapters/work-modes.md", "by": ["extend REQ-READER-1 to two reads"]},
+        {"id": "docs/guide-pages.json", "by": ["register the chapter, navigation and generated rule table"]},
+        {"id": "regen.project.json", "by": ["bind the new rule resource"]},
+        {"id": "regen/site/agents.txt", "by": ["render the new family in the agent edition"]},
+        {"id": "README.md", "by": ["introduce policy 1.3.0 and explain the baseline comparison"]},
+        {"id": "GAPS.md", "by": ["separate consumer graph and bundle checks from policy examination"]},
+        {"id": "skills/critx-guidelines/SKILL.md", "by": ["surface the pre-dispatch claim and update rule counts"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["index G13 and the new family for selective lookup"]},
+        {"id": "skills/critx-guidelines/references/checks.md", "by": ["identify the graph and handoff checks and update tool coverage counts"]},
+        {"id": "evidence/assessment.json", "by": ["renew the policy 1.3.0 assessment"]},
+        {"id": "evidence/double-build.json", "by": ["record the byte comparison of two clean policy 1.3.0 guide builds"]},
+        {"id": "assurance-case.json", "by": ["record policy 1.3.0 baseline comparison, index bindings and renewed examination"]},
+        {"id": "cert-input.json", "by": ["bind the reviewed policy 1.3.0 sources and renewed evidence"]}
+      ]
     }
   ]
 }

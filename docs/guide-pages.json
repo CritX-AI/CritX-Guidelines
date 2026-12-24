@@ -4,9 +4,11 @@
   "public_url": "https://critx.ai/guidelines/",
   "pages": [
     {"source": "chapters/index.md", "title": "CritX development guidelines", "slug": "", "id": "p00-index"},
+    {"source": "chapters/culture.md", "title": "Engineering culture", "slug": "culture", "id": "p00a-culture"},
     {"source": "chapters/use-case.md", "title": "Use case and design goals", "slug": "use-case", "id": "p01-use-case"},
     {"source": "chapters/work-modes.md", "title": "Work modes and default tailoring", "slug": "work-modes", "id": "p01a-work-modes"},
     {"source": "chapters/assurance.md", "title": "Assurance and verification strategy", "slug": "assurance", "id": "p02-assurance"},
+    {"source": "chapters/assurance-driven-design.md", "title": "Assurance-driven design", "slug": "assurance-driven-design", "id": "p02a-add"},
     {"source": "chapters/documentation.md", "title": "Design documentation and traceability", "slug": "documentation", "id": "p03-documentation"},
     {"source": "chapters/rust.md", "title": "Rust guidelines", "slug": "rust", "id": "p04-rust"},
     {"source": "chapters/scripting.md", "title": "Scripting guidelines", "slug": "scripting", "id": "p04a-scripting"},
@@ -22,9 +24,9 @@
     {"source": "chapters/glossary.md", "title": "Glossary", "slug": "glossary", "id": "p99-glossary"}
   ],
   "groups": [
-    {"id": "overview", "label": "Overview", "icon": "book", "pages": ["p00-index", "p01-use-case", "p01a-work-modes", "p99-glossary"]},
+    {"id": "overview", "label": "Overview", "icon": "book", "pages": ["p00-index", "p00a-culture", "p01-use-case", "p01a-work-modes", "p99-glossary"]},
     {"id": "implementation", "label": "Implementation", "icon": "terminal", "pages": ["p03-documentation", "p04-rust", "p04a-scripting", "p04b-configuration", "p04c-diagnostics"]},
-    {"id": "verification", "label": "Verification", "icon": "list-checked", "pages": ["p02-assurance", "p05-verification", "p06-platforms", "p11-gaps"]},
+    {"id": "verification", "label": "Verification", "icon": "list-checked", "pages": ["p02-assurance", "p02a-add", "p05-verification", "p06-platforms", "p11-gaps"]},
     {"id": "lifecycle", "label": "Lifecycle", "icon": "flow-data", "pages": ["p07-enforcement", "p08-maintenance", "p09-rollout", "p10-release-policy"]}
   ],
   "supplementary_roots": [],
@@ -39,6 +41,7 @@
     "rules-test": {"template": "regen/guide/rules.md.tera", "data": "rules/test.json", "defines": {"page": "p06-platforms", "kind": "first-cell"}},
     "rules-trace": {"template": "regen/guide/rules.md.tera", "data": "rules/trace.json", "defines": {"page": "p03-documentation", "kind": "first-cell"}},
     "rules-doc": {"template": "regen/guide/rules.md.tera", "data": "rules/doc.json", "defines": {"page": "p03-documentation", "kind": "first-cell"}},
+    "rules-add": {"template": "regen/guide/rules.md.tera", "data": "rules/add.json", "defines": {"page": "p02a-add", "kind": "first-cell"}},
     "rules-diagnostics": {"template": "regen/guide/diagnostics.md.tera", "data": "rules/doc.json", "defines": {"page": "p04c-diagnostics", "kind": "first-cell"}},
     "goals": {"template": "regen/guide/goals.md.tera", "data": "goals.json", "defines": {"page": "p01-use-case", "kind": "first-cell"}},
     "assumptions-of-use": {"template": "regen/guide/assumptions.md.tera", "data": "goals.json", "defines": {"page": "p01-use-case", "kind": "list-item"}},

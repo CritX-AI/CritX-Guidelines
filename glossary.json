@@ -13,6 +13,15 @@
   ],
   "entries": [
     {
+      "id": "assurance-driven-design",
+      "term": "assurance-driven design",
+      "match": "auto",
+      "definition": "An engineering discipline that starts with falsifiable GSN claims and revises the design when observations contradict them. ReGen transforms design records deterministically. CritX Workflow uses the repository graph to select affected checks and isolates worker and critic attempts. CritX CERT examines the frozen handoff bundle offline without running its producers.",
+      "domains": ["assurance", "lifecycle"],
+      "level": "intermediate",
+      "related": ["gsn-argument", "repository-graph", "evidence"]
+    },
+    {
       "id": "gsn-argument",
       "term": "GSN argument",
       "forms": {"plural": ["GSN arguments"], "aliases": ["assurance argument"]},
@@ -188,6 +197,16 @@
       "domains": ["traceability"],
       "level": "intermediate",
       "related": ["trace-tag"]
+    },
+    {
+      "id": "repository-graph",
+      "term": "repository graph",
+      "forms": {"plural": ["repository graphs"]},
+      "match": "auto",
+      "definition": "A SHA-256-bound index of modules, symbols, requirements, GSN claims and architectural invariants co-forged by humans and agents. `critx-workflow repo-graph` maintains the index and checks its bindings against source bytes. ReGen renders the relationships.",
+      "domains": ["traceability"],
+      "level": "intermediate",
+      "related": ["trace-graph", "gsn-argument", "design-decision"]
     },
     {
       "id": "design-decision",

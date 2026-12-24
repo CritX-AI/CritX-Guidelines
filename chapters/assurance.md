@@ -80,40 +80,29 @@ Suppose you package the [Microsoft Rust guidelines](#doc-diagram-1-view-sources-
 
 Use [[gsn-argument|Goal Structuring Notation (GSN)]] to organize shipped safety and security claims in [one central argument](use-case.md). Routine changes run the affected checks without requiring a new argument.
 
+For a change to an existing claim, follow the [assurance-driven design example](assurance-driven-design.md) from a proposed counter-goal to the candidate handoff.
+
 Give each product a module with one top goal per release: the product is acceptably safe and secure for its intended use under the stated [[assumption-of-use|assumptions of use]]. Keep cross-product claims at release level. Break each goal down by fault or threat, naming the asset, trust boundary, consequence, and control. For example, a runner controller that credits stale results could report untested code as verified. Check both the matching case and the controller's response to a changed input.
 
 Link each activity to the claim it checks. Each [[solution|solution]] cites typed evidence for the exact inputs, including source and dependency digests, tools, flags, features, and targets that affect the result. Show the method's [[verification-strength|verification strength]], freshness, and covered source digest. Record objections as counter-goals and leave goals without support undeveloped.
 
 Render the argument with ReGen. Pair the diagram with a [keyboard-navigable text view](documentation.md#documentation-guidelines) that exposes the same claims, relationships, status, and evidence on a phone or desktop. Use one plain sentence per claim and link domain terms to the shared glossary. ReGen rejects unknown explicit references; review unmarked terms separately.
 
-At release, bind the argument to the delivery and map shipped artifact digests to their build inputs and evidence. Examination checks case structure and the supplied bindings without running the checks or judging the claims. The owner judges reserved residual-risk criteria separately from [release authorization](../policies/release.md).
-
-## Methods by what they demonstrate
-
-| Demonstrates | Method | Runs in |
-| --- | --- | --- |
-| Behavior matches the specification | Specification-derived tests with nextest; ReGen round-trip measurements for transformations | When the relevant behavior changes |
-| No panic, overflow, or out-of-bounds access in a stated kernel domain | Kani assertions paired with lints flagging risky code | As selected by the activity table |
-| Undefined behavior detected on exercised paths | Miri on allowlisted crates (`unsafe` is forbidden by default; account for `unsafe` dependencies and foreign code as residual risk) | Changed allowlisted code in development; shipped allowlisted crates for a candidate or release |
-| Robustness against untrusted input | Tests at every configured limit, property-based tests, and fuzzing | Affected input checks; fuzz scope and budget follow the release column |
-| Protocol and refinement properties | Lean model paired with a separate mechanical agreement check against the Rust kernel | When the model, kernel, or agreement program changes; all shipped models for a candidate or release |
-| Platform behavior | [[platform-cell|Native cells]] on Linux, Windows, and macOS | Affected products in development; shipped configurations for a candidate or release |
-| Design conformance | Independent review of the exact delivered bytes, binding the reviewed digest, route, findings, and dispositions (a planning verdict does not count) | As required by profile, risk class, and release column |
+At release, bind the argument to the delivery and map shipped artifact digests to their build inputs and evidence. Offline examination verifies case structure and supplied bindings without rerunning producers or judging claims; the owner judges reserved residual-risk criteria separately from [release authorization](../policies/release.md).
 
 ## Verification strength
 
-Name the property, input domain, targets, and required method for each claim. Verification strengths distinguish methods rather than scores. A thorough example suite cannot satisfy a bounded proof requirement, and unknown coverage never closes a claim.
+Name the property, input domain, targets, and required method for each claim. Verification strengths (`V1` through `V5`) distinguish evidence classes rather than scores: a thorough example suite cannot satisfy a bounded proof requirement, and unknown coverage never closes a claim.
 
 ```regen-include
 verification-levels
 ```
 
-## How methods work together
+### Complementary methods across tiers
 
-- Pair each [bounded or tied model proof](#verification-strength) with a complementary method. Native cells exercise platforms the proof abstracts away. Fuzzing can probe beyond a Kani [[bound|bound]].
-- Match assumptions to production scope. Derive a Kani harness's unwinding bound from its input domain and check that every production entry path respects that domain. A Lean proof earns Rust credit only where [mechanical agreement is exhaustive](verification.md#rules). A review covers only the scope and bytes it names.
-- Report [stale results](verification.md#rules) as stale. A stale proof earns no credit at a lower strength, and 100% line coverage does not turn example tests into systematic tests.
-- Reach for property-based tests whenever an invariant states the specification more directly than examples do, such as round trips, canonical forms, and ordering guarantees.
+- Pair every `V4` or `V5` proof ([Formal verification](verification.md)) with native platform cells ([Cross-platform code and testing](platforms.md)) and parser fuzzing or property tests that probe beyond a bounded unwinding or model domain.
+- Match assumptions to production entry paths: a Kani harness covers only inputs within its stated bound, a Lean model earns `V5` Rust credit only where [mechanical agreement is exhaustive](verification.md#rules), and a human review covers only the exact bytes and scope it names.
+- Report [stale results](verification.md#rules) as stale rather than downgrading them to a weaker tier, and reach for property-based tests whenever round trips, canonical forms, or ordering invariants state the specification more directly than individual examples.
 
 ## Coverage as a metric
 
@@ -128,13 +117,11 @@ Fix each denominator before running when claiming completeness. Report skipped, 
 
 ## Activities by release type
 
-[[risk-class|Risk class]] governs plan criticism and independent delivered review. [[rigor|Rigor]] sets what completeness you can claim: `exploratory`, `scope_limited`, and `prototype` report observed cases; `engineered` requires a declared population and pass condition; `release_grade` and `critical` also reconcile every declared target and required output. [[release-type|Release type]] selects the obligations, scope, and freshness rules below. None of these settings substitutes for a claim's verification strength or authorizes a release.
+Using the four orthogonal tailoring settings defined in [Work modes](work-modes.md) (`risk_class`, `rigor`, `release_type`, and `verification_strength`), the table below selects which catalog activities apply to `development`, `candidate`, and `release` scopes and how fresh their results must be. Check IDs name entries in the trusted catalog rather than runnable commands or receipts; inspect [check gaps](../GAPS.md) for current availability.
 
-Check IDs below name entries in the trusted catalog rather than runnable commands or receipts; inspect [check gaps](../GAPS.md) for current availability. For `required` activities, missing, failed, or stale evidence stays unmet unless an authorized planning deferral moves the activity; `optional` activities run when available and report absence as unexamined without refusing work; `report_only` activities display results without gating.
+For `required` activities, missing, failed, or stale evidence stays unmet unless an authorized planning deferral (`J-DEFERRED`, naming activity, scope, reason, owner authorization reference, target release, and reopening trigger) moves the activity at `candidate`; a deferral supplies no claim support, and every shipped `release` claim requires current evidence at its stated strength. `optional` activities run when available and report absence as unexamined without refusing work; `report_only` activities display results without gating.
 
-Report every missing required check by ID. An empty affected scope needs no run and earns no test claim. Editing a chapter or documentation page selects the affected documentation checks even under `quick`; by contrast, a spec-free `quick` edit requires no trace check because its `affected_requirements` scope is empty even if the trace graph links changed code to existing requirements. `change`, `mission`, and `release` select the trace check for their declared requirement scope. At candidate, record a planning deferral for any undeveloped goal; at release, every shipped claim requires current evidence at its stated strength.
-
-Apply the [fuzzing budgets](rollout.md#guideline-decisions): about 60 seconds per changed fuzz target in development and 3,600 seconds per parser target for a candidate or release. Record corpus digests, retain crash inputs, and treat any incomplete campaign as failing.
+Report every missing required check by ID. An empty affected scope needs no run and earns no test claim: editing a chapter selects the affected documentation checks even under `quick`, whereas a spec-free `quick` edit requires no trace check because `affected_requirements` is empty. `change`, `mission`, and `release` select trace verification for their declared requirement scope, and parser fuzzing follows the [recorded budgets](rollout.md#guideline-decisions) (roughly 60 seconds per changed target in development and 3,600 seconds per parser target for a candidate or release, retaining corpus digests and crash inputs).
 
 ```regen-include
 verification-activities

@@ -162,6 +162,14 @@
       "development": {"obligation": "report_only", "scope": "affected_goals", "freshness": "current_delivery"},
       "candidate": {"obligation": "required", "scope": "candidate_goals_or_deferrals", "freshness": "current_delivery"},
       "release": {"obligation": "required", "scope": "shipped_claims", "freshness": "current_delivery"}
+    },
+    {
+      "id": "add-bundle",
+      "activity": "Assurance-driven design loop and handoff bundle",
+      "catalog_checks": ["add-check"],
+      "development": {"obligation": "report_only", "scope": "affected_goals", "freshness": "current_delivery"},
+      "candidate": {"obligation": "required", "scope": "candidate_goals_or_deferrals", "freshness": "current_delivery"},
+      "release": {"obligation": "required", "scope": "shipped_claims", "freshness": "current_delivery"}
     }
   ],
   "deferral": "At planning, record the activity, affected scope, reason, owner authorization, target release, and reopening trigger. A deferral moves an activity without passing its claim. At release, weaken any unsupported claim or remove its capability, and document the change in the release notes. Retain the original target and any renewed authorization; report overdue deferrals."

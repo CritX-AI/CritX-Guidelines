@@ -1,0 +1,82 @@
+{
+  "format": "critx.guideline-rules/1",
+  "family": "add",
+  "prefix": "CX-ADD-",
+  "title": "Assurance-driven design",
+  "rules": [
+    {
+      "id": "CX-ADD-CLAIM-FIRST",
+      "title": "Define the claim and its falsifier before dispatch",
+      "level": "must",
+      "statement": "Before dispatching `consequential` or `severe` implementation, use `critx-workflow gsn` to write or update the governing goal, system context and assumption bounds. Specify discriminating acceptance checks in the `critx.plan/1` criteria and name the observation that would falsify the claim or force a design revision.",
+      "checked_by": [
+        {"kind": "tool", "by": "critx-workflow add check and critx-cert examination of critx.add-bundle/1 and critx.plan/1"},
+        {"kind": "review", "by": "Independent plan criticism of claim falsifiability and boundary completeness"}
+      ],
+      "rationale": "A test chosen after implementation can reproduce the same mistaken assumption as the code.",
+      "serves": ["G9", "G11", "G13"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "CX-ADD-CHALLENGE",
+      "title": "Challenge the plan and the assurance delta",
+      "level": "must",
+      "statement": "Challenge every `consequential` or `severe` plan and assurance delta before crediting design support. Record concrete defeater scenarios as GSN counter-goals or counter-solutions. Use `critx-workflow gsn challenge` for counter-goals, `critx-workflow work --critic` for lifecycle-admitted plan criticism (`critx.critic-verdict/1`), or `critx-workflow delegate run` for isolated, cross-family, read-only challenge briefs outside lifecycle admission. Keep unverified hypotheses marked `undeveloped: true`.",
+      "checked_by": [
+        {"kind": "tool", "by": "critx-workflow assurance-case-inspect, critx-cert assurance-case-check, and critx.critic-verdict/1 validation"}
+      ],
+      "rationale": "An independent critic can identify a failure that every proposed check would miss.",
+      "serves": ["G9", "G11", "G13"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "CX-ADD-GRAPH-IMPACT",
+      "title": "Select checks from a fresh repository graph",
+      "level": "must",
+      "statement": "Maintain a SHA-256-bound repository and trace graph with `critx-workflow repo-graph`. Pair it with architectural invariants that humans and agents co-forge in `.critx/repo-graph.forge.json`. Use graph impact queries to select checks across the change's blast radius. Fail the delivery handoff if any forged note is stale against changed source bytes.",
+      "checked_by": [
+        {"kind": "tool", "by": "critx-workflow repo-graph check, critx-workflow add check, and critx-cert critx.add-bundle/1 graph-freshness check"}
+      ],
+      "rationale": "A stale invariant can exclude a dependent caller or claim from the checks selected for a change.",
+      "serves": ["G4", "G10", "G13"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "CX-ADD-TRANSFORM",
+      "title": "Generate projections with provenance and loss records",
+      "level": "must",
+      "statement": "Use deterministic ReGen transformations for multi-format specifications, requirement sets, documentation tables, GSN and architecture projections, and runner deployment topologies. Carry explicit byte-span provenance and loss records through the applicable operations (`regen convert`, `regen trace`, `regen measure`, `regen roundtrip`, `regen diagram`, `regen gsn`). Regenerate derived views instead of synchronizing copies by hand.",
+      "checked_by": [
+        {"kind": "tool", "by": "ReGen deterministic double-build, round-trip and loss measurement, and critx-cert transformation-receipt examination"}
+      ],
+      "rationale": "A repeatable conversion can still omit a constraint. Source spans and measured losses let reviewers locate the omission.",
+      "serves": ["G2", "G7", "G10", "G13"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "CX-ADD-SEPARATION",
+      "title": "Separate production, orchestration and examination",
+      "level": "must",
+      "statement": "Keep ReGen transformations and rendering pure and deterministic. Use CritX Workflow for stateful lifecycle records, context folding, delegation and inventory-bound runner cells (`critx-workflow infra`). Use CritX CERT to examine frozen `critx.inventory/1` deliverables offline without invoking producers.",
+      "checked_by": [
+        {"kind": "tool", "by": "critx-workflow infra verify and critx-cert offline inventory audit"},
+        {"kind": "review", "by": "Review of component entry points, dependencies, and authority boundaries"}
+      ],
+      "rationale": "Rerunning a producer during examination can replace the observation under review and conceal a missing result.",
+      "serves": ["G5", "G8", "G13"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "CX-ADD-BUNDLE-GATE",
+      "title": "Gate candidates and releases on the examined handoff",
+      "level": "must",
+      "statement": "For each candidate and release, bind the `critx.add-bundle/1` handoff in a flat `critx.inventory/1` with `critx-guidelines.lock`, the GSN argument, the fresh repository graph, requirement trace counts, transformation and infrastructure bindings, and review records. Require offline CritX CERT validation before the decision. Keep `domain_acceptance` and `release_authorized` false pending human Domain Acceptance and separate owner authorization under AoU-5, respectively.",
+      "checked_by": [
+        {"kind": "tool", "by": "critx-workflow add bundle and critx-cert verify --reader critx.add-bundle/1"}
+      ],
+      "rationale": "A shared inventory ties every finding to the same delivery while preserving the owner's control over residual risk and publication.",
+      "serves": ["G8", "G9", "G11", "G13"],
+      "since": "1.3.0"
+    }
+  ]
+}

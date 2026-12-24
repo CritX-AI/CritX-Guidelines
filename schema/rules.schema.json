@@ -7,7 +7,7 @@
   "required": ["format", "family", "prefix", "title", "rules"],
   "properties": {
     "format": {"const": "critx.guideline-rules/1"},
-    "family": {"enum": ["rust", "scripting", "configuration", "verify", "platform", "test", "trace", "doc"]},
+    "family": {"enum": ["rust", "scripting", "configuration", "verify", "platform", "test", "trace", "doc", "add"]},
     "prefix": {"type": "string", "pattern": "^CX-[A-Z]+-$"},
     "title": {"type": "string", "minLength": 1, "maxLength": 80},
     "tested_environments": {
@@ -28,7 +28,7 @@
       "additionalProperties": false,
       "required": ["id", "title", "level", "statement", "checked_by", "rationale", "since"],
       "properties": {
-        "id": {"type": "string", "pattern": "^CX-(RUST|SCRIPT|CONFIG|VERIFY|PLAT|TEST|TRACE|DOC)-[A-Z0-9]+(-[A-Z0-9]+)*$"},
+        "id": {"type": "string", "pattern": "^CX-(RUST|SCRIPT|CONFIG|VERIFY|PLAT|TEST|TRACE|DOC|ADD)-[A-Z0-9]+(-[A-Z0-9]+)*$"},
         "title": {"type": "string", "minLength": 1, "maxLength": 80},
         "level": {"enum": ["must", "should"]},
         "level_scope": {"type": "string", "minLength": 1, "maxLength": 80, "description": "Where the level applies when the draft restricts it, e.g. parsers."},

@@ -42,6 +42,8 @@ Declare `Domain` and `Targets` whenever the claim depends on them, and leave uns
 
 Keep the [[requirement-set|requirement set]] source and trace tags in git. Test below, at and above the limit, and report unexamined links as gaps (see [`GAPS.md`](../GAPS.md) for current trace-check coverage). Have the [[critic|critic]] examine the plan and the [[reviewer|reviewer]] check the delivered parser and tests against `REQ-READER-1`. If routine work expands to either higher class, reuse the existing requirement IDs in the plan.
 
+The [assurance-driven design example](assurance-driven-design.md) splits the same document across two reads to catch a counter that resets between chunks.
+
 ## What the records answer
 
 | Record | Question it answers |

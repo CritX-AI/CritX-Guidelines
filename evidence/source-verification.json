@@ -3,10 +3,11 @@
     "definitions": {
       "decisions.json#/decisions": 14,
       "glossary.json#/domains": 6,
-      "glossary.json#/entries": 39,
+      "glossary.json#/entries": 41,
       "goals.json#/assumptions_of_use": 6,
-      "goals.json#/goals": 12,
+      "goals.json#/goals": 13,
       "justifications.json#/classes": 7,
+      "rules/add.json#/rules": 6,
       "rules/configuration.json#/rules": 9,
       "rules/doc.json#/rules": 10,
       "rules/platform.json#/rules": 6,
@@ -15,14 +16,15 @@
       "rules/test.json#/rules": 6,
       "rules/trace.json#/rules": 3,
       "rules/verify.json#/rules": 10,
-      "verification.json#/activities_by_release_type": 15,
+      "verification.json#/activities_by_release_type": 16,
       "verification.json#/levels": 5
     },
     "source_sha256": {
-      "decisions.json": "c1575f485b199268c6cbceb3592a35067e4faa6fce4abda7958adf2680075ae0",
-      "glossary.json": "ed76413231c3480ae86919f30dc921b76b897b548cc304b07e6136f1a1da4061",
-      "goals.json": "e58d8bff10de136b66ffade70ea71779ce820a13297203011af092d3e0e863b3",
+      "decisions.json": "fa123562f8fdcfdaab7379007b0a712202a9ca45d6f69dd0582cef7e7105f768",
+      "glossary.json": "e375a7c1b81531a4f99c51e57f9563050b237eb01afd69de09ee01bc125904f8",
+      "goals.json": "4ded0128eb2d690c16d23d1932385ec057e2684c3579e20dd5e52ff8fe16445a",
       "justifications.json": "337696ec5170b827ded6b2af5911d0d745b62a2abf1d24cf6fa98908dc0a0b2c",
+      "rules/add.json": "8f0b94e0fd04138ecfc1a00699d0169ec741a58f3cf16230049ea312250fcca2",
       "rules/configuration.json": "11da8c1368cd11fb4d537bc16d81291e1f990598c339a7f69213feb754ffaf29",
       "rules/doc.json": "2a30544dd53f7bbd413da378d3fd4b79a8c3f1ef851ea7371bd3785a4e1d0147",
       "rules/platform.json": "2bcf0a09db7a4d72ecec13be77a160101cc62668521bc547dc23dbb5b76ff2bd",
@@ -31,20 +33,24 @@
       "rules/test.json": "541154fd4a856a4468a45c32c8f6c5cd2a49ea43374a67a80e13200a2cec7bb0",
       "rules/trace.json": "0e297e8ab4ea21021e36f0bd632bf5818e1470416a05b92be96138f45728879a",
       "rules/verify.json": "71543bcabe837806468227ced7536f5ea97c876904deff40b78095aed21ca5ff",
-      "verification.json": "66e6f00a65c42c004ea82000723d2c07177a9a4c17d734e345405c1b9ec83b36"
+      "verification.json": "bc819b53dce41b692b2c5477bb6fa8837fa46458d33099d0522632aecd371e90"
     },
-    "unique": 171
+    "unique": 181
   },
-  "index_sha256": "15458755315fe16f42ef2640ca0dda06f85dd72babfed7fa34636837e3fa812d",
+  "index_sha256": "3ba189a3140e4ba125d4739926b1efd8a2bb464d62f75e6dc2e61318018afcf5",
   "policy": {
+    "added_criteria": [
+      "prefix-add"
+    ],
+    "baseline_schemas_sha256": "2054024e554f85912f482d7a579b7728c1b1658ebc1dd9bedcdbf899d89f5146",
     "baseline_sha256": "08ce245661a4d56a1a90653ed07b9a113cd95803ab684e296d55e77622404197",
     "changed_expectations": {
       "status": "release",
-      "version": "1.2.1"
+      "version": "1.3.0"
     },
     "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
     "criteria_preserved": 30,
-    "policy_sha256": "edfa4b876e72d32587ad50a3fd8b84ed4dc4d9cfe3b6d411ce5c78e2349614a4",
+    "policy_sha256": "7a5786360427b37bf81ad2d2b1dfb0e4731a2b81bd29ab5c0acff2b174188e96",
     "schemas": {
       "decisions": [
         "schema/decisions.schema.json",
@@ -68,7 +74,7 @@
       ],
       "rules": [
         "schema/rules.schema.json",
-        "30093d0cb7f1cd045b521a1fd53cf6c1947d291cae79c3f33cf865d103c81d22"
+        "3c9629c8c730a3c167efeb252368cc00a53d01ff01f96218a5a4440195784221"
       ],
       "upstream_decisions": [
         "schema/upstream-decisions.schema.json",
@@ -79,7 +85,7 @@
         "e401c7ce3a14f40d9942a8ac33e4646f01197835dbd152a1632acc8b73c5595f"
       ]
     },
-    "schemas_sha256": "2054024e554f85912f482d7a579b7728c1b1658ebc1dd9bedcdbf899d89f5146",
+    "schemas_sha256": "4b4842a4b152ecbc47737b17280447180baf625c75ddfeaf3dcbd8636b4a859a",
     "text_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
   },
   "scope": "Offline comparison with policy 1.2.0 and local Microsoft sources",
@@ -117,5 +123,5 @@
     ],
     "text_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
   },
-  "verifier_sha256": "3fc91ba06dbb101ee703bda85b4cddfd43843977d164112201e542e7bfdc5049"
+  "verifier_sha256": "f093e1012c6d6ee89a7582f814897a5ad67d62198ac7ea00c178612000aa2fe2"
 }

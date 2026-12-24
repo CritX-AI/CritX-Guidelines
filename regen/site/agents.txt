@@ -1,5 +1,5 @@
 {%- set m = shared.manifest -%}
-{%- set families = [shared.rust, shared.scripting, shared.configuration, shared.verify, shared.platform, shared.test, shared.trace, shared.doc] -%}
+{%- set families = [shared.rust, shared.scripting, shared.configuration, shared.verify, shared.platform, shared.test, shared.trace, shared.doc, shared.add] -%}
 {%- macro checks(rule) %}{% for c in rule.checked_by %}{% if not loop.first %}; {% endif %}{{ c.by }}{% if c.kind == "review" and c.by is not starting_with("Review") %} (review){% endif %}{% endfor %}{% endmacro checks -%}
 # {{ m.source.document }} (policy version {{ m.version }}, source revision {{ m.source.revision }})
 

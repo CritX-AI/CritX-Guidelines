@@ -34,6 +34,7 @@ Start with the [rendered guide](https://critx.ai/guidelines/) or the [source ind
 ### Overview
 
 - [Overview](chapters/index.md). Find the policy sources and see how ReGen and CritX CERT use them.
+- [Engineering culture](chapters/culture.md). Ground design, automation, and verification decisions in explicit assumptions, accountable judgment, and proportionate rigor.
 - [Use case and design goals](chapters/use-case.md). Check whether the guidelines fit your software. They assume a trusted local account and toolchain and exclude shared multi-user services, concurrent writers to one working tree, live cross-device sync, and local adversaries.
 - [Work modes and default tailoring](chapters/work-modes.md). Pick the right profile, checks, and planning rigor for anything from a typo to a combined release.
 - [Glossary](chapters/glossary.md). Look up definitions from the [glossary records](glossary.json).
@@ -49,6 +50,7 @@ Start with the [rendered guide](https://critx.ai/guidelines/) or the [source ind
 ### Verification
 
 - [Assurance and verification strategy](chapters/assurance.md). Connect each release claim to bound evidence and state what remains untested.
+- [Assurance-driven design](chapters/assurance-driven-design.md). Follow a reader limit from a counterexample through graph-based check selection to offline examination.
 - [Formal verification](chapters/verification.md). Select a proof method for a specific fault and bound what its result establishes.
 - [Cross-platform code and testing](chapters/platforms.md). Check the supported target matrix and the native suites each target requires.
 - [Check gaps](GAPS.md). Find checks that still need implementation or review.
@@ -72,7 +74,9 @@ For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest
 
 ## Policy revision
 
-Policy `1.2.1` (revision 66) applies to existing and new implementations, including how they read, resolve, validate and write configuration.
+Policy `1.3.0` (revision 67) adds [assurance-driven design](chapters/assurance-driven-design.md) as G13. Before consequential or severe implementation, identify an observation that would overturn the design. Use ReGen to keep projections tied to their sources, CritX Workflow to select and coordinate checks, and CritX CERT to examine candidate and release bundles offline.
+
+The policy applies to existing and new implementations, including how they read, resolve, validate and write configuration.
 
 Use Rust by default for every shipped implementation, from a local computation to a service or web application. Keep Python and TypeScript for development or thin bindings to independently changing hosts. For the web, prefer WebAssembly from shared Rust and limit JavaScript or TypeScript to browser bindings and presentation. Replace existing scripts when stable behavior, repeated use, safety or service reliability warrants it.
 
@@ -102,7 +106,9 @@ ReGen reads the current records and renders the guide offline with the [componen
 
 ## Verify sources and guide output
 
-Run `python3 ci/verify_sources.py` from the repository root with Python 3.10 or later. It checks the [offline receipt](evidence/source-verification.json) against the local Microsoft text, cited heading anchors, MIT notice, definition IDs and [frozen 1.2.0 criteria](cert/baseline-1.2.0-policy.json). The only changed expectations are version and status. The schema digest covers the sorted, compact JSON map from role to path and file SHA-256. The Microsoft commit identifier comes from the governing policy. This check makes no network request.
+Run `python3 ci/verify_sources.py` from the repository root with Python 3.10 or later. It checks the [offline receipt](evidence/source-verification.json) against the local Microsoft text, cited heading anchors, MIT notice, definition IDs and [frozen 1.2.0 criteria](cert/baseline-1.2.0-policy.json). The verifier uses the governing policy's Microsoft commit identifier and runs offline.
+
+Policy `1.3.0` preserves all 30 criteria with updated version and status expectations, then adds `prefix-add` for [the new rule family](rules/add.json). The schema digest covers the sorted, compact JSON map from role to path and file SHA-256. Only the [rules schema](schema/rules.schema.json) changed.
 
 Use `python3 ci/verify_sources.py --guide public` to compare every file with two fresh builds from separate `git archive HEAD` exports. CI preserves any committed tree for comparison. For a release, run the comparison at the tagged commit with the staged guide directory as the argument. Rebuilding in that directory first would overwrite the bytes under test.
 
@@ -131,7 +137,7 @@ The two commands above evaluate a proposed policy on its own terms rather than p
 
 After reviewing changes to the offline checks or their inputs, regenerate the source receipt with `python3 ci/verify_sources.py --write-receipt`. Bind the verifier, frozen policy and receipt in both inventories and update the receipt digest in Sn7 and Sn8 before assessing the selection.
 
-To renew directly with the pinned examiner, use the same order as the maintainer command below. Keep Sn7 and Sn8 attached to CG1 and CG2 while detaching Sn3 through Sn5 and the G4-to-Sn7 link (L-19), then reattach L-19 alongside Sn3 through Sn5 in the final case. Recompute each selected file's byte length and SHA-256, excluding the assessment and double-build comparison under renewal. Save the passing `assess` JSON as `evidence/assessment.json`, then compare the guide with the two exports. Record the compared paths, sizes, digests, tool identity and assessment digest in `evidence/double-build.json`. Attach the solutions, advance the case revision, restore both evidence entries, rebind the final inventory and repeat both examinations.
+To renew directly with the pinned examiner, use the same order as the maintainer command below. Keep Sn6, Sn7 and Sn8 attached to G2, G6, CG1 and CG2 while detaching Sn3 through Sn5, then reattach Sn3 through Sn5 in the final case. Recompute each selected file's byte length and SHA-256, excluding the assessment and double-build comparison under renewal. Save the passing `assess` JSON as `evidence/assessment.json`, then compare the guide with the two exports. Record the compared paths, sizes, digests, tool identity and assessment digest in `evidence/double-build.json`. Attach the solutions, advance the case revision, restore both evidence entries, rebind the final inventory and repeat both examinations.
 
 Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) checkout with its locked dependencies.
 
