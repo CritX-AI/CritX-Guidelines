@@ -82,6 +82,18 @@ jobs:
           ref: v2.1.1
           path: regen
           persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: CritX-AI/critx-foundation
+          ref: v0.3.0
+          path: critx-foundation
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: CritX-AI/critx-cert
+          ref: v0.3.0
+          path: critx-cert
+          persist-credentials: false
       - uses: astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867 # v7.1.6
         id: uv
         with:
@@ -94,17 +106,25 @@ jobs:
           uv venv --managed-python --python 3.14.0 "$RUNNER_TEMP/venv"
           if [[ $RUNNER_OS == Windows ]]; then bin=Scripts; else bin=bin; fi
           echo "$RUNNER_TEMP/venv/$bin" >> "$GITHUB_PATH"
-      - name: Install pinned ReGen
+      - name: Install pinned ReGen and CERT
         working-directory: critx-guidelines
         run: |
           rustup toolchain install 1.100.1 --profile minimal
           cargo +1.100.1 install --locked --path ../regen/crates/regen-cli --root "$RUNNER_TEMP/tools"
+          cargo +1.100.1 --config ../critx-cert/ci/cargo-siblings.toml install --locked --path ../critx-cert \
+            --features cli,mcp,archive,review-graph,db-snapshots,transformation-receipts --root "$RUNNER_TEMP/tools"
           echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
       - name: Verify offline sources and compare the complete guide with two HEAD builds
         working-directory: critx-guidelines
         run: |
           if [[ ! -e public ]]; then regen run --root .; fi
           python ci/verify_sources.py --guide public
+      - name: Examine bound policy sources and assurance case offline with CERT
+        working-directory: critx-guidelines
+        run: |
+          critx-cert assess guidelines.json --input cert-input.json --reader critx.guidelines/2 \
+            --policy cert/policy.json --view baseline:guidelines.json=cert-input.json --format text
+          critx-cert assurance-case-check assurance-case.json --input cert-input.json --format text
       - name: Check indexed policy sources
         working-directory: critx-guidelines
         run: |

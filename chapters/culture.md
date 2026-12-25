@@ -1,6 +1,6 @@
 # Engineering culture
 
-CritX's [core values](https://critx.ai/foundation/values/) — integrity, respect, discernment, and balance — establish the philosophical and byte-custody foundation of the suite. This chapter translates those principles into daily engineering defaults for interface design, multimodal inspection, AI delegation boundaries, and collaborative review across every CritX repository.
+[CritX Foundation](https://critx.ai/foundation/) establishes the suite's [design philosophy](https://critx.ai/foundation/), [core values](https://critx.ai/foundation/values/) — integrity, respect, discernment, and balance — and [assurance-driven design](https://critx.ai/foundation/assurance-driven-design/) model. This chapter translates those principles into daily engineering defaults for interface design, multimodal inspection, AI delegation boundaries, and collaborative review across every CritX repository.
 
 ## Attention and interface restraint
 

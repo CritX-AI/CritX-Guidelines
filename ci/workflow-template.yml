@@ -3,7 +3,8 @@
 # Request targets via ci/<targets>/<name> or workflow_dispatch (all, linux, windows or macos).
 # Request every release-blocking target for each release candidate.
 # Keep the Python (uv) and Node setup only for suites that use them. The template needs no sibling checkout.
-# The template does not build the guide, check policy locks or examine evidence.
+# The template pairs nextest discovery with offline CritX CERT examination of JUnit outcomes,
+# assurance-case.json completeness, and optional critx.add-bundle/1 handoffs; it does not build guides.
 # Tested systems: Linux x86_64 (kernel 7.3, glibc 2.44); Windows 11 x64 build 26200; macOS 27 on Apple silicon; Rust 1.100.1.
 # Linux: the pinned Arch container provides glibc 2.44 on ubuntu-26.04 (host glibc 2.43); it uses the hosted kernel.
 # Windows: windows-2025-vs2026 runs Server 2025 x64 build 26100, the closest hosted x64 image to Windows 11 build 26200.
@@ -158,8 +159,29 @@ jobs:
           cargo test --no-run --all-targets "${common[@]}"
           cargo nextest list "${selection[@]}" --message-format json > "$RUNNER_TEMP/nextest-list.json"
           cargo nextest run "${selection[@]}" --test-threads 2 --no-tests=fail --retries 0 --no-fail-fast
+          cp .test-chain-nextest/ci/junit.xml "$RUNNER_TEMP/junit.xml"
           # Keep doctest only for suites that declare it. Append the suite's other stages.
           cargo test --doc "${common[@]}" -- --test-threads=2
+      - name: Examine test populations, assurance case, and optional ADD handoff with CERT
+        if: ${{ !cancelled() && steps.rust.outcome == 'success' }}
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          exe=''
+          if [[ $RUNNER_OS == Windows ]]; then exe=.exe; fi
+          cargo install --locked critx-cert --version 0.3.0 \
+            --features cli,mcp,archive,review-graph,db-snapshots,transformation-receipts \
+            --root "$RUNNER_TEMP/cert-tools"
+          cert_bin="$RUNNER_TEMP/cert-tools/bin/critx-cert$exe"
+          mkdir -p "$RUNNER_TEMP/cert-junit"
+          cp "$RUNNER_TEMP/nextest-list.json" "$RUNNER_TEMP/cert-junit/discovery.json"
+          cp "$RUNNER_TEMP/junit.xml" "$RUNNER_TEMP/cert-junit/junit.xml"
+          (cd "$RUNNER_TEMP/cert-junit" && "$cert_bin" test junit.xml --reader junit --discovery discovery.json --format text)
+          if [[ -f ci/cert_gate.py && -f assurance-case.json ]]; then
+            python ci/cert_gate.py case --cert "$cert_bin" --repo .
+          fi
+          if [[ -f .critx/handoff/add-bundle.json && -f .critx/handoff/inventory.json ]]; then
+            (cd .critx/handoff && "$cert_bin" verify add-bundle.json --reader critx.add-bundle/1 --input inventory.json --format text)
+          fi
 
   macos:
     timeout-minutes: 90

@@ -80,7 +80,7 @@ Suppose you package the [Microsoft Rust guidelines](#doc-diagram-1-view-sources-
 
 Use [[gsn-argument|Goal Structuring Notation (GSN)]] to organize shipped safety and security claims in [one central argument](use-case.md). Routine changes run the affected checks without requiring a new argument.
 
-For a change to an existing claim, follow the [assurance-driven design example](assurance-driven-design.md) from a proposed counter-goal to the candidate handoff.
+For a change to an existing claim, see Foundation's [assurance-driven design](https://critx.ai/foundation/assurance-driven-design/) model for the worked split-read delta and apply the normative [`CX-ADD-*` handoff rules](assurance-driven-design.md) across the repository.
 
 Give each product a module with one top goal per release: the product is acceptably safe and secure for its intended use under the stated [[assumption-of-use|assumptions of use]]. Keep cross-product claims at release level. Break each goal down by fault or threat, naming the asset, trust boundary, consequence, and control. For example, a runner controller that credits stale results could report untested code as verified. Check both the matching case and the controller's response to a changed input.
 

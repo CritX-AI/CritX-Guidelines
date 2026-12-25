@@ -6,14 +6,14 @@
       "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
     },
     {
-      "byte_len": 171,
+      "byte_len": 457,
       "key": ".githooks/pre-commit",
-      "sha256": "bee3498be124ea583cd49b9822fb13ec8788b220d6e0be2ef287d9d8d66a040b"
+      "sha256": "fae2d3a2e4722287df70ec9811edffc0f676265cdd7c0b124cdc2353b7260cec"
     },
     {
-      "byte_len": 6875,
+      "byte_len": 8007,
       "key": ".github/workflows/ci.yml",
-      "sha256": "e542c0f595cfdfa4dae588cc3298c6be06c8d0b60e047d2ef5094b18ee015186"
+      "sha256": "2f95534764bc80002a7243c460c87f5ab3049610e0aca8605d3a0d1051e406be"
     },
     {
       "byte_len": 111,
@@ -41,14 +41,14 @@
       "sha256": "8f424e69fc5abe303d11e0f338ce6ca55546f038b1f7146f15d1adf19f944ce8"
     },
     {
-      "byte_len": 19445,
+      "byte_len": 19748,
       "key": "README.md",
-      "sha256": "01e8d97c3b5cf886e37dfaa3d5294782b09334e610bd0d27b43877567871e15f"
+      "sha256": "0b8f14c74a5220c72c5af4644f4b52e5b96cec0cafdb82c034396801c556ccf4"
     },
     {
-      "byte_len": 13623,
+      "byte_len": 13624,
       "key": "assurance-case.json",
-      "sha256": "4a3c495b6bf72661882209aa1a7a8492c01765190d5334a2ab1e42fffe88b6fc"
+      "sha256": "3bb7bf5d50cdb35ae5d530e45733d613f64dcc9a04600ec7a237315bc9993b27"
     },
     {
       "byte_len": 4368,
@@ -61,14 +61,14 @@
       "sha256": "7a5786360427b37bf81ad2d2b1dfb0e4731a2b81bd29ab5c0acff2b174188e96"
     },
     {
-      "byte_len": 13486,
+      "byte_len": 4741,
       "key": "chapters/assurance-driven-design.md",
-      "sha256": "514a08bed217722c3d2ace7b69a10cb9ddd8e1d4cb93b686bd9347554fcca2c5"
+      "sha256": "da6473f22eabaa41c3b2ca5b02c3e7ba9153435489af4a1a0455d81e01c2a38e"
     },
     {
-      "byte_len": 13134,
+      "byte_len": 13243,
       "key": "chapters/assurance.md",
-      "sha256": "04e5db05d0c7b88e4a04924c96ca72c70acd9cffa80691d1d98b71a5c9f40143"
+      "sha256": "926c6f647f6e42abb2bb7fc673b04ed693b93bbb2bda9487e8e3f916b9765137"
     },
     {
       "byte_len": 4197,
@@ -76,9 +76,9 @@
       "sha256": "92a5c98d2c645e7495aa204c54a298a15500900e0ea8f125aac7c46f1798e681"
     },
     {
-      "byte_len": 4288,
+      "byte_len": 4425,
       "key": "chapters/culture.md",
-      "sha256": "76027c717a324c14c12638e5bd80aa45f91438b06d53d46962e29bc9998bcf4b"
+      "sha256": "5a5e3b4e5c87170aa8f9bf79d92e573e2dfbf8c9da47e2f19477911441a0c0f4"
     },
     {
       "byte_len": 6266,
@@ -91,9 +91,9 @@
       "sha256": "c9b2389fa96f53994b0d6c2569346fed753bb1df4018fee3297e2a2963566265"
     },
     {
-      "byte_len": 4830,
+      "byte_len": 5130,
       "key": "chapters/enforcement.md",
-      "sha256": "a652569aa2ea94cc69240b4deb7ddae27403c060052475ce5ac64c7ccabc7a0d"
+      "sha256": "6e2b2618f3a9fec1b587d0913118e399c9927e84ae3b8b8e4de3e7e6ddaff3eb"
     },
     {
       "byte_len": 237,
@@ -101,9 +101,9 @@
       "sha256": "764f51375f6b69a141335a591ff5d3b0b9be5535df97c2f574693838420fbbbc"
     },
     {
-      "byte_len": 4212,
+      "byte_len": 4352,
       "key": "chapters/index.md",
-      "sha256": "8bfcd71b328e62788597e5e247d357de60000294ccff74b44bf43f16618f7e49"
+      "sha256": "2e3914778c7ede47c849ba6724ee899e17038894b69c3029d11b55413ea86836"
     },
     {
       "byte_len": 6248,
@@ -131,9 +131,9 @@
       "sha256": "6eea682dc2e0971eaa60aec54bb5951d60581cbfb94d72139defcec6ef193a4e"
     },
     {
-      "byte_len": 4369,
+      "byte_len": 4493,
       "key": "chapters/use-case.md",
-      "sha256": "4817bb7dcc56b84287a3d63fbc81e5377b01e7fdb812a3a2c2f71487bd928ac7"
+      "sha256": "c89961c5d004d7a1e149f0104853266db858167ff54f1341f1d8b4b84cd0da2c"
     },
     {
       "byte_len": 1967,
@@ -156,9 +156,9 @@
       "sha256": "f093e1012c6d6ee89a7582f814897a5ad67d62198ac7ea00c178612000aa2fe2"
     },
     {
-      "byte_len": 10394,
+      "byte_len": 11867,
       "key": "ci/workflow-template.yml",
-      "sha256": "2c0cc21f21f0ae7d95302498ec11616f11163385b56ccf1b63a60c01516437d7"
+      "sha256": "e1116ce4ff568f0d98505a4a8be9a38015ef18e23de88d91829a7b61f51b0af3"
     },
     {
       "byte_len": 36264,
@@ -206,14 +206,14 @@
       "sha256": "5d18674c039b824dd4c67c8dc3bce7f430a2386fd81ee2842795eea328d07059"
     },
     {
-      "byte_len": 159973,
+      "byte_len": 159965,
       "key": "evidence/assessment.json",
-      "sha256": "f00cc2254722d3e4a5dfdbf72417ed035431caa3ba8f8882d4f209b543da79a9"
+      "sha256": "b9c2577224908ac3effb447037c7ee044635812bda3fd919f7e5247b7f7cd4af"
     },
     {
-      "byte_len": 13308,
+      "byte_len": 13306,
       "key": "evidence/double-build.json",
-      "sha256": "84b5fc82bb8159267ade9fc65e17205be6355a72051840ef2c3718d7deb4382d"
+      "sha256": "3cf858a6b24ecbc25200047084272771b12c57890629cd311df96ae348875d44"
     },
     {
       "byte_len": 5332,

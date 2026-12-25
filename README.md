@@ -34,7 +34,7 @@ Start with the [rendered guide](https://critx.ai/guidelines/) or the [source ind
 ### Overview
 
 - [Overview](chapters/index.md). Find the policy sources and see how ReGen and CritX CERT use them.
-- [Engineering culture](chapters/culture.md). Ground design, automation, and verification decisions in explicit assumptions, accountable judgment, and proportionate rigor.
+- [Engineering culture](chapters/culture.md). Translate Foundation's [design philosophy](https://critx.ai/foundation/) and [core values](https://critx.ai/foundation/values/) into explicit assumptions, accountable judgment, and proportionate rigor.
 - [Use case and design goals](chapters/use-case.md). Check whether the guidelines fit your software. They assume a trusted local account and toolchain and exclude shared multi-user services, concurrent writers to one working tree, live cross-device sync, and local adversaries.
 - [Work modes and default tailoring](chapters/work-modes.md). Pick the right profile, checks, and planning rigor for anything from a typo to a combined release.
 - [Glossary](chapters/glossary.md). Look up definitions from the [glossary records](glossary.json).
@@ -50,7 +50,7 @@ Start with the [rendered guide](https://critx.ai/guidelines/) or the [source ind
 ### Verification
 
 - [Assurance and verification strategy](chapters/assurance.md). Connect each release claim to bound evidence and state what remains untested.
-- [Assurance-driven design](chapters/assurance-driven-design.md). Follow a reader limit from a counterexample through graph-based check selection to offline examination.
+- [Assurance-driven design](chapters/assurance-driven-design.md). Tailor and enforce the `CX-ADD-*` gates from falsifiable claim to offline `critx.add-bundle/1` examination alongside Foundation's [Core and values](https://critx.ai/foundation/assurance-driven-design/).
 - [Formal verification](chapters/verification.md). Select a proof method for a specific fault and bound what its result establishes.
 - [Cross-platform code and testing](chapters/platforms.md). Check the supported target matrix and the native suites each target requires.
 - [Check gaps](GAPS.md). Find checks that still need implementation or review.
@@ -70,7 +70,7 @@ A `critx-guidelines.lock` file binds the full commit and policy version to separ
 
 To give coding agents selective progressive-disclosure access to the threat model, work profiles, rule records, and check boundaries without loading `public/agents/all.txt` upfront, install [`skills/critx-guidelines`](skills/critx-guidelines/SKILL.md) with `critx-workflow host install --host claude-code|agy --root <project> --tools <bin-dir> --source-root workflow=<path> --source-root guidelines=<path>`, or copy `skills/critx-guidelines/` into your agent skills directory and set `CRITX_GUIDELINES=<path>`.
 
-For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest configuration](ci/nextest.toml). Trigger targets via a CI branch or manual dispatch, requesting every release-blocking target for each release candidate. The template tests consumer workspaces with the toolchain in `rust-toolchain.toml` (Rust 1.100.1) and documents hosted image differences from the tested native systems in its header (CX-TEST-CI-ENV); it neither verifies the policy lock nor runs evidence examination.
+For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest configuration](ci/nextest.toml). Trigger targets via a CI branch or manual dispatch, requesting every release-blocking target for each release candidate. The template tests consumer workspaces with the toolchain in `rust-toolchain.toml` (Rust 1.100.1), documents hosted image differences from the tested native systems in its header (CX-TEST-CI-ENV), and runs offline `critx-cert` (`0.3.0`) examination over `nextest` discovery vs. JUnit reports, `assurance-case.json` completeness (`ci/cert_gate.py`), and any staged `.critx/handoff/add-bundle.json`.
 
 ## Policy revision
 
@@ -116,7 +116,7 @@ Use `python3 ci/verify_sources.py --guide public` to compare every file with two
 
 Reading the [assessment](evidence/assessment.json) or building the guide requires no examiner. To run the examination commands below, install `critx-cert` from [CritX CERT](https://critx.ai/cert) and point `EVIDENCE_EXAMINER` to it. Without the pinned CLI, report the bound sources as unexamined.
 
-Examiner: CritX CERT 0.2.0, source commit `08bee1bbfa25b0f032c43db029beda728138f5a7`, built with `cli,mcp,review-graph,archive,db-snapshots,transformation-receipts`.
+Examiner: CritX CERT 0.3.0 (compatible with `0.2.x` and `0.3.x` contract readers), built with `cli,mcp,review-graph,archive,db-snapshots,transformation-receipts`.
 
 ```sh
 "$EVIDENCE_EXAMINER" assess guidelines.json --input cert-input.json --reader critx.guidelines/2 --policy cert/policy.json --view baseline:guidelines.json=cert-input.json --format json

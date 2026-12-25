@@ -2,7 +2,7 @@
 
 You run CritX with your [[agent|agents]] inside your own account on machines you control, with no shared server or user directory to administer. Collaborators on the same team or across organizations share specifications, records, pins, and evidence through git so every participant's tools read identical bytes and reproduce the same checks.
 
-Every rule in this guide follows from the design goals and assumptions of use below. See how [assurance-driven design](assurance-driven-design.md) applies G13 when a reader starts processing a document in chunks.
+Every rule in this guide follows from the design goals and assumptions of use below. See Foundation's [Core and values](https://critx.ai/foundation/assurance-driven-design/) for the conceptual assurance-driven design model and [Assurance-driven design](assurance-driven-design.md) for the normative `CX-ADD-*` enforcement rules (`G13`).
 
 ```regen-include
 goals
