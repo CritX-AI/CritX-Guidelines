@@ -11,30 +11,30 @@
     {
       "id": "V2",
       "name": "Example-tested",
-      "evidence": "Specification-derived tests under nextest; golden outputs",
+      "evidence": "Specification-derived cases and golden outputs from nextest (Rust), CTest, Unity (C) or GoogleTest (C++), with results reconciled against critx.test-discovery/1 or native nextest discovery",
       "establishes": "Correct behavior on the tested cases",
-      "typical_use": "All code"
+      "typical_use": "API behavior, error responses and regression cases in C, C++ and Rust"
     },
     {
       "id": "V3",
       "name": "Systematically tested",
-      "evidence": "Tests at every limit, property-based tests, fuzzing, native cells on all three platforms, ReGen measurements for transformations",
+      "evidence": "Boundary tests at every limit, property tests and fuzzing, supported by sanitizers or Miri, static analysis (clang-tidy, cppcheck or Clippy), native cells on all three platforms and ReGen measurements for transformations",
       "establishes": "Behavior across input classes and platforms, with stated residual risk",
-      "typical_use": "Parsers, platform code, transformations"
+      "typical_use": "Parsers, cross-language interfaces, platform code and transformations"
     },
     {
       "id": "V4",
       "name": "Bounded proof",
-      "evidence": "Kani harness",
-      "establishes": "No panic, overflow, or failed assertion for any input within the stated bound",
-      "typical_use": "Kernels and bound helpers"
+      "evidence": "Kani (Rust) or CBMC (C and supported C++) harnesses with confirmed reachability and passing unwinding assertions",
+      "establishes": "Every input within the stated bounds and assumptions satisfies the checked assertions, including any checks for panics, overflow and out-of-bounds access",
+      "typical_use": "Kernel functions, bound helpers and finite state machines"
     },
     {
       "id": "V5",
-      "name": "Tied model proof",
-      "evidence": "Lean theorems plus a mechanical agreement check against the shipped Rust code",
-      "establishes": "The property over the model domain; Rust credit applies only to the domain covered by the agreement check (CX-VERIFY-TIE)",
-      "typical_use": "Protocol semantics, acceptance rules"
+      "name": "Tied model or deductive proof",
+      "evidence": "Lean 4 theorems with exhaustive mechanical agreement against shipped C, C++ or Rust (CX-VERIFY-TIE), Frama-C WP proofs of ACSL contracts on C, or proofs of source-derived obligations with a pinned SMT solver",
+      "establishes": "The property under the proved contract's preconditions or over the domain where the implementation exhaustively agrees with the proved model",
+      "typical_use": "Protocol semantics, acceptance rules and safety invariants across state transitions"
     }
   ],
   "release_types": [

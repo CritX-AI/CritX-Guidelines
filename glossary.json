@@ -66,10 +66,20 @@
       "term": "verification strength",
       "forms": {"aliases": ["strength level", "strength levels"]},
       "match": "auto",
-      "definition": "The method required for a claim: V1 independent review, V2 examples, V3 systematic tests, V4 bounded proof, or V5 model proof with code agreement. V4 and V5 also require a complementary method; levels represent distinct methods, not interchangeable scores.",
+      "definition": "The evidence method a claim requires. V1 uses independent review, V2 examples, V3 systematic tests, V4 bounded proof and V5 a deductive proof over the code or a model proof with exhaustive code agreement. V4 and V5 also require a complementary method.",
       "domains": ["assurance"],
       "level": "intermediate",
       "related": ["claim", "evidence"]
+    },
+    {
+      "id": "verification-recipe",
+      "term": "verification recipe",
+      "forms": {"plural": ["verification recipes"]},
+      "match": "auto",
+      "definition": "A description of the inputs, tool pins, steps and expected results for independent replay (`critx.verification-recipe/1`). A trusted plan selects the checks to run. The recipe alone supplies no execution result.",
+      "domains": ["assurance", "checks"],
+      "level": "intermediate",
+      "related": ["inventory", "evidence", "verification-strength"]
     },
     {
       "id": "assumption-of-use",
@@ -133,7 +143,7 @@
       "id": "ratchet",
       "term": "ratchet",
       "match": "auto",
-      "definition": "A recorded list of existing violation sites per lint and crate that may only shrink: CI fails on any unlisted site, and new crates start empty.",
+      "definition": "A baseline of existing violation sites by lint and component that may only shrink. CI fails on any unlisted site. New components, including Rust crates, start empty.",
       "domains": ["checks"],
       "level": "basic",
       "related": ["justification-inventory"]
@@ -296,6 +306,16 @@
       "domains": ["lifecycle"],
       "level": "basic",
       "related": ["work-profile", "requirement-set", "critic-verdict"]
+    },
+    {
+      "id": "external-overlay",
+      "term": "external overlay",
+      "forms": {"plural": ["external overlays"]},
+      "match": "auto",
+      "definition": "A separate directory for policy, catalog, verification inputs and work records tied to a target by revision and file digests. Checks run on staged inputs and leave the target checkout and its environment unchanged.",
+      "domains": ["lifecycle"],
+      "level": "intermediate",
+      "related": ["inventory", "policy-digest", "verification-recipe"]
     },
     {
       "id": "work-profile",
