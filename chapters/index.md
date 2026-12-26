@@ -45,9 +45,9 @@ The [release policy](../policies/release.md) governs these guidelines as well; a
 - [Assurance and verification strategy](assurance.md)\
   Structure the GSN release argument, assign verification strengths (`V1`–`V5`), measure four coverages, and select activities and reuse rules by release type.
 - [Assurance-driven design](assurance-driven-design.md)\
-  Tailor and enforce the normative `CX-ADD-*` rules (`G13`) from falsifiable claim to offline `critx.add-bundle/1` examination, building on Foundation's [Core and values](https://critx.ai/foundation/assurance-driven-design/).
+  Apply Foundation's [assurance-driven design model](https://critx.ai/foundation/assurance-driven-design/) to challenge a claim and examine the resulting handoff offline under the `CX-ADD-*` rules.
 - [Formal verification](verification.md)\
-  Compare C, C++ and Rust methods and distinguish offline proof examination from independent replay.
+  Compare C, C++ and Rust proof methods, check target measurements and assess whether instrumentation changes behavior.
 - [Cross-platform code and testing](platforms.md)\
   Check the support matrix and plan native suites.
 - [Check gaps](../GAPS.md)\
