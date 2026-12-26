@@ -502,7 +502,16 @@
         {"id": "ratchet", "by": ["cover components outside Cargo workspaces"]},
         {"id": "external-overlay", "by": ["define the boundary around an unchanged checkout"]},
         {"id": "glossary.json", "by": ["link verification and project engagement terms"]},
-        {"id": "decisions.json", "by": ["record the scope and causes of revision 68"]}
+        {"id": "decisions.json", "by": ["record the scope and causes of revision 68"]},
+        {"id": "chapters/index.md", "by": ["link project modes and verification routes without changing CX-RUST-SHIP"]},
+        {"id": "chapters/verification.md", "by": ["compare methods by language, correct sampled agreement credit and separate replay from examination"]},
+        {"id": "chapters/work-modes.md", "by": ["locate policy and work records for each engagement mode under AoU-1 through AoU-6"]},
+        {"id": "chapters/assurance.md", "by": ["map existing reports and connect component evidence to system claims"]},
+        {"id": "chapters/maintenance.md", "by": ["keep lock and lint changes outside overlay targets"]},
+        {"id": "chapters/rollout.md", "by": ["adapt the pilot and lint baseline to existing C and C++ projects"]},
+        {"id": "GAPS.md", "by": ["identify consumer mapping and independent replay checks outside the pinned tools"]},
+        {"id": "skills/critx-guidelines/references/checks.md", "by": ["cover bounded and deductive proof checks in all three languages"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["route agent lookups to engagement modes and proof methods"]}
       ]
     }
   ]

@@ -18,13 +18,13 @@ Read only the smallest record file matching your task domain. Do not load `publi
 | Microsoft Rust rule dispositions | `upstream/decisions.json` | Group default decisions plus per-rule overrides under `.groups[].rules[]` (an adopted group can still tailor or drop individual `M-*` rules such as `M-NO-META-DESIGN-DOCUMENTATION`; a rule without an override takes its group decision; open `upstream/microsoft-pragmatic-rust-guidelines.txt` only for one specific `M-*` rule) |
 | Cross-platform paths, bytes, stack depth, target splits | `rules/platform.json` | `CX-PLAT-*` rules and the tested native environment matrix |
 | Test suites, hermeticity, closure, skips, flakiness | `rules/test.json`, `ci/workflow-template.yml`, `ci/nextest.toml` | `CX-TEST-*` rules, shared CI template, and nextest profiles |
-| Formal proofs (Kani, Lean, Miri, agreement, freshness) | `rules/verify.json` | `CX-VERIFY-*` rules for intent, ties, axioms, containment, and scope |
+| Formal proofs (Kani, CBMC, Lean, Frama-C WP, SMT) | `rules/verify.json`, `chapters/verification.md` | `CX-VERIFY-*` rules, C, C++ and Rust routes, proof receipts and replay limits |
 | Requirement tracing (`Implements:` / `Verifies:`) | `rules/trace.json` | `CX-TRACE-*` rules for tagging, CI trace checks, and impact scope |
 | Assurance-driven design | `rules/add.json`, `chapters/assurance-driven-design.md` | `CX-ADD-*` rules for claims, challenges, repository graph impact, ReGen transformations, tool roles and offline handoff |
 | Documentation, glossary, visualizations, skills | `rules/doc.json`, `glossary.json` | `CX-DOC-*` rules (including `CX-DOC-AGENTS` skill budgets) and canonical terms |
 | Error messages, warnings, process status and logging | `rules/doc.json`, `chapters/diagnostics.md` | `CX-DOC-DIAG-*`: recovery, severity, exit codes, channels, bounds and redaction |
 | Threat model and design goals | `goals.json` | `G1` to `G13` and `AoU-1` to `AoU-6` |
-| Work profiles and default tailoring | `profiles/quick.json`, `profiles/change.json`, `profiles/mission.json`, `profiles/release.json`, `chapters/work-modes.md` | Profile defaults, risk floors, independent criticism and review |
+| Project engagement, work profiles and default tailoring | `profiles/quick.json`, `profiles/change.json`, `profiles/mission.json`, `profiles/release.json`, `chapters/work-modes.md` | Greenfield setup, migration, external overlays, profile defaults, risk floors and review |
 | Release operations, public writes, batch authorization | `policies/release.md` | Routine push limits, contribution flows, outgoing checks, and owner batch rules |
 | Verification strengths, release activities, and freshness | `verification.json` | `V1` to `V5`, activity obligations by release type, and deferral rules |
 | Deviations and justification classes | `justifications.json` | `J-FALSE-POSITIVE` through `J-DEFERRED` applicability and required fields |

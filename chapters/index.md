@@ -1,10 +1,10 @@
 # CritX development guidelines
 
-Coding and V&V guidelines for Linux-first, Rust-based tooling. Match verification effort to required rigor and back every release claim with easily auditable evidence.
+Use these guidelines to develop dependable tools and verify C, C++ and Rust components in safety-critical systems. Choose the [project engagement mode](work-modes.md#choose-a-project-engagement-mode) that fits the repository and the [verification method](verification.md#verification-routes-by-language) each claim requires.
 
 ![Policy sources feed two processes. ReGen builds the HTML guide and agent text. CritX CERT examines the bound records and assurance case.](../docs/guide-build.svg)
 
-This documentation outlines our approach to Linux-first, cross-platform tooling. Dependability and auditability in agent-assisted workflows shall be enhanced through explicit assumptions of use, clear terminology, verifiable scope increments and a focus on enabling users to understand software and system architectures, enabling reasonable design and release decisions. Collaborators within or across organizations store and exchange files through git; [use case and design goals](use-case.md) explains the scope and assumptions behind our single-user tooling model.
+CritX tooling remains Linux-first and uses Rust by default for shipped behavior (CX-RUST-SHIP). Collaborators share specifications, sources and evidence through git. The [use case and design goals](use-case.md) explain the assumptions behind this single-user tooling model.
 
 ## Policy sources
 
@@ -47,7 +47,7 @@ The [release policy](../policies/release.md) governs these guidelines as well; a
 - [Assurance-driven design](assurance-driven-design.md)\
   Tailor and enforce the normative `CX-ADD-*` rules (`G13`) from falsifiable claim to offline `critx.add-bundle/1` examination, building on Foundation's [Core and values](https://critx.ai/foundation/assurance-driven-design/).
 - [Formal verification](verification.md)\
-  Record proof intent up front and match Kani, Lean agreement, Miri, and parser property harnesses to bounded kernel claims.
+  Compare C, C++ and Rust methods and distinguish offline proof examination from independent replay.
 - [Cross-platform code and testing](platforms.md)\
   Check the support matrix and plan native suites.
 - [Check gaps](../GAPS.md)\
