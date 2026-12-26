@@ -511,7 +511,14 @@
         {"id": "chapters/rollout.md", "by": ["adapt the pilot and lint baseline to existing C and C++ projects"]},
         {"id": "GAPS.md", "by": ["identify consumer mapping and independent replay checks outside the pinned tools"]},
         {"id": "skills/critx-guidelines/references/checks.md", "by": ["cover bounded and deductive proof checks in all three languages"]},
-        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["route agent lookups to engagement modes and proof methods"]}
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["route agent lookups to engagement modes and proof methods"]},
+        {"id": "README.md", "by": ["link the verification routes and record the ReGen 2.2.0 build pin"]},
+        {"id": ".github/workflows/ci.yml", "by": ["align the clean build checkout with the selected ReGen 2.2.0 executable"]},
+        {"id": "evidence/source-verification.json", "by": ["refresh the offline source and glossary bindings for revision 68"]},
+        {"id": "evidence/assessment.json", "by": ["examine the selection without the solutions under renewal"]},
+        {"id": "evidence/double-build.json", "by": ["compare fresh guide builds for source revision 68"]},
+        {"id": "assurance-case.json", "by": ["bind the revised index, definition counts and renewed evidence"]},
+        {"id": "cert-input.json", "by": ["bind the final reviewed sources, case and evidence"]}
       ]
     }
   ]

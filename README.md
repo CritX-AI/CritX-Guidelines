@@ -6,7 +6,7 @@ A typo needs only the affected checks. Changing a parser's refusal limit is `con
 
 CritX is single-user tooling: you run it with your agents in your own account on machines you control. Teams within and across organizations collaborate through git so every participant checks the same specifications, records, pins, and evidence and reproduces identical results from the same bytes.
 
-These guidelines cover design documentation, Rust tooling, scripting, configuration, cross-platform testing, formal verification, and release assurance evidence. The Rust rules extend Microsoft's Pragmatic Rust Guidelines with requirements for untrusted input and reproducible outputs.
+These guidelines cover dependable tool development and verification of C, C++ and Rust components in safety-critical systems. Choose a [new project, migration or external overlay](chapters/work-modes.md#choose-a-project-engagement-mode) to fit the repository. The Rust rules extend Microsoft's Pragmatic Rust Guidelines with requirements for untrusted input and reproducible outputs.
 
 ## Read the guide
 
@@ -23,13 +23,15 @@ Start with the [rendered guide](https://critx.ai/guidelines/) or the [source ind
 
 ### Verification strengths
 
-| Strength | Name | Evidence | What it establishes | Typical use |
-| --- | --- | --- | --- | --- |
-| <img src="docs/ranks/v1.svg" alt="" width="28" height="14"> `V1` | Reviewed | Independent review against the design documentation and rule IDs | Plausibility and design conformance, as judged | Decisions, documentation, interfaces |
-| <img src="docs/ranks/v2.svg" alt="" width="28" height="14"> `V2` | Example-tested | Specification-derived tests under nextest and golden outputs | Correct behavior on the tested cases | All code |
-| <img src="docs/ranks/v3.svg" alt="" width="28" height="14"> `V3` | Systematically tested | Tests at every limit, property-based tests, fuzzing, native cells on all three platforms, ReGen measurements for transformations | Behavior across input classes and platforms, with stated residual risk | Parsers, platform code, transformations |
-| <img src="docs/ranks/v4.svg" alt="" width="28" height="14"> `V4` | Bounded proof | Kani harness | No panic, overflow, or failed assertion for any input within the stated bound | Kernels and bound helpers |
-| <img src="docs/ranks/v5.svg" alt="" width="28" height="14"> `V5` | Tied model proof | Lean theorems plus a mechanical agreement check against the shipped Rust code | The property over the model domain. Rust credit applies only to the domain covered by the agreement check (CX-VERIFY-TIE) | Protocol semantics, acceptance rules |
+Use the [strength records](verification.json) to select evidence for each claim. The [route matrix](chapters/verification.md#verification-routes-by-language) compares methods by language.
+
+| Strength | Question | Where to check |
+| --- | --- | --- |
+| <img src="docs/ranks/v1.svg" alt="" width="28" height="14"> `V1` | Does the design conform to the applicable rules? | [Independent review](chapters/enforcement.md#review-and-acceptance) |
+| <img src="docs/ranks/v2.svg" alt="" width="28" height="14"> `V2` | Did each specified example run and return the expected result? | [Discovery and reports from CTest, Unity, GoogleTest or nextest](chapters/assurance.md#map-existing-reports) |
+| <img src="docs/ranks/v3.svg" alt="" width="28" height="14"> `V3` | Which input classes, limits and targets did the tests exercise? | [Systematic tests, analysis and native cells](chapters/assurance.md#complementary-methods-across-tiers) |
+| <img src="docs/ranks/v4.svg" alt="" width="28" height="14"> `V4` | Can a checked assertion fail within the modeled bounds? | [CBMC and Kani harnesses](chapters/verification.md#check-the-limits-of-a-proof) |
+| <img src="docs/ranks/v5.svg" alt="" width="28" height="14"> `V5` | Under which assumptions does the proof apply to the shipped code? | [Frama-C WP, SMT obligations and Lean agreement](chapters/verification.md#check-the-limits-of-a-proof) (CX-VERIFY-TIE) |
 
 ### Overview
 
@@ -51,7 +53,7 @@ Start with the [rendered guide](https://critx.ai/guidelines/) or the [source ind
 
 - [Assurance and verification strategy](chapters/assurance.md). Connect each release claim to bound evidence and state what remains untested.
 - [Assurance-driven design](chapters/assurance-driven-design.md). Tailor and enforce the `CX-ADD-*` gates from falsifiable claim to offline `critx.add-bundle/1` examination alongside Foundation's [Core and values](https://critx.ai/foundation/assurance-driven-design/).
-- [Formal verification](chapters/verification.md). Select a proof method for a specific fault and bound what its result establishes.
+- [Formal verification](chapters/verification.md). Select a proof method for a specific fault and distinguish offline receipt examination from independent verification replay.
 - [Cross-platform code and testing](chapters/platforms.md). Check the supported target matrix and the native suites each target requires.
 - [Check gaps](GAPS.md). Find checks that still need implementation or review.
 
@@ -64,7 +66,9 @@ Start with the [rendered guide](https://critx.ai/guidelines/) or the [source ind
 
 ## Pin the guidelines in a repository
 
-Record the full guidelines commit and the policy `version` from `guidelines.json` in your repository. For a Cargo workspace, copy [workspace lints](lints/workspace-lints.toml) into the root `Cargo.toml` and have members inherit them or carry a complete copy with [declared exceptions](chapters/rust.md#lint-baseline) so CI can check out the pinned commit and verify your effective tables. Repositories without a root `Cargo.toml` skip the lint setup.
+Record the full guidelines commit and the policy `version` from `guidelines.json` in the project or its [external overlay](chapters/work-modes.md#choose-a-project-engagement-mode). For an overlay, keep all settings outside the target checkout and apply them to staged inputs only.
+
+For a Cargo workspace, copy [workspace lints](lints/workspace-lints.toml) into the root `Cargo.toml` and have members inherit them or carry a complete copy with [declared exceptions](chapters/rust.md#lint-baseline) so CI can check out the pinned commit and verify your effective tables. Repositories without a root `Cargo.toml` skip the Cargo lint setup.
 
 A `critx-guidelines.lock` file binds the full commit and policy version to separate digests for normative policy files and all indexed sources; see [pinning and updating](chapters/maintenance.md#pinning-and-updating) for digest boundaries and lint update rules.
 
@@ -74,7 +78,7 @@ For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest
 
 ## Policy revision
 
-Policy `1.3.0` (revision 67) adds [assurance-driven design](chapters/assurance-driven-design.md) as G13. Before consequential or severe implementation, identify an observation that would overturn the design. Use ReGen to keep projections tied to their sources, CritX Workflow to select and coordinate checks, and CritX CERT to examine candidate and release bundles offline.
+Policy `1.3.0` (source revision 68) extends verification guidance to C, C++ and Rust while retaining the Rust kernel requirements. Under [assurance-driven design](chapters/assurance-driven-design.md) (G13), identify an observation that would overturn the design before consequential or severe implementation. Use ReGen to keep projections tied to their sources, CritX Workflow to coordinate checks and CritX CERT to examine frozen evidence offline.
 
 The policy applies to existing and new implementations, including how they read, resolve, validate and write configuration.
 
@@ -88,11 +92,11 @@ Owner resolutions live in [decision records](decisions.json); every new policy r
 
 ## Build from source
 
-Use a [ReGen](https://github.com/CritX-AI/ReGen) source checkout at `../regen` with the tag `v2.1.1`. The build requires Rust 1.100.1 and Cargo's bin directory on `PATH`.
+Use a [ReGen](https://github.com/CritX-AI/ReGen) source checkout at `../regen` with the tag `v2.2.0`. The build requires Rust 1.100.1 and Cargo's bin directory on `PATH`.
 
 ```sh
 rustup toolchain install 1.100.1 --profile minimal
-git -C ../regen checkout --detach v2.1.1
+git -C ../regen checkout --detach v2.2.0
 cargo +1.100.1 install --locked --path ../regen/crates/regen-cli
 ```
 
@@ -145,7 +149,7 @@ Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) ch
 cargo build --locked --offline -p critx-workflow --no-default-features --features guidelines-evidence --bin critx-guidelines-evidence
 ```
 
-Add the directory containing the built command to `PATH`. From the Guidelines checkout, set `REVISION` to the reviewed commit. Leave the preceding case, inventory, assessment and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to absolute executable paths. Supply their expected SHA-256 digests from the trusted build records. Resolve the [ReGen tag](#build-from-source) with `REGEN_COMMIT=$(git -C ../regen rev-parse v2.1.1^{commit})`.
+Add the directory containing the built command to `PATH`. From the Guidelines checkout, set `REVISION` to the reviewed commit. Leave the preceding case, inventory, assessment and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to absolute executable paths. Supply their expected SHA-256 digests from the trusted build records. Use the exact [ReGen tag](#build-from-source) (`REGEN_COMMIT=v2.2.0`) or its full commit (`REGEN_COMMIT=$(git -C ../regen rev-parse v2.2.0^{commit})`).
 
 ```bash
 set -eo pipefail

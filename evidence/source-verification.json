@@ -3,7 +3,7 @@
     "definitions": {
       "decisions.json#/decisions": 14,
       "glossary.json#/domains": 6,
-      "glossary.json#/entries": 41,
+      "glossary.json#/entries": 43,
       "goals.json#/assumptions_of_use": 6,
       "goals.json#/goals": 13,
       "justifications.json#/classes": 7,
@@ -20,8 +20,8 @@
       "verification.json#/levels": 5
     },
     "source_sha256": {
-      "decisions.json": "fa123562f8fdcfdaab7379007b0a712202a9ca45d6f69dd0582cef7e7105f768",
-      "glossary.json": "e375a7c1b81531a4f99c51e57f9563050b237eb01afd69de09ee01bc125904f8",
+      "decisions.json": "caf481d49509384dce16160f37c2bcc939c2b920815880e7f5178c7542eb56f7",
+      "glossary.json": "468f4a27e7191ba44c5778a66e90aaa1924179f5671f23b34f0c5c3793ad8283",
       "goals.json": "4ded0128eb2d690c16d23d1932385ec057e2684c3579e20dd5e52ff8fe16445a",
       "justifications.json": "337696ec5170b827ded6b2af5911d0d745b62a2abf1d24cf6fa98908dc0a0b2c",
       "rules/add.json": "8f0b94e0fd04138ecfc1a00699d0169ec741a58f3cf16230049ea312250fcca2",
@@ -32,12 +32,12 @@
       "rules/scripting.json": "30ead31b11d681100bb49c2dc2bea71865053d4e439bde76a37f050832b6f018",
       "rules/test.json": "541154fd4a856a4468a45c32c8f6c5cd2a49ea43374a67a80e13200a2cec7bb0",
       "rules/trace.json": "0e297e8ab4ea21021e36f0bd632bf5818e1470416a05b92be96138f45728879a",
-      "rules/verify.json": "71543bcabe837806468227ced7536f5ea97c876904deff40b78095aed21ca5ff",
-      "verification.json": "bc819b53dce41b692b2c5477bb6fa8837fa46458d33099d0522632aecd371e90"
+      "rules/verify.json": "a361f74e5212c64573195ceef4cd3b50889c7a63b2d3dac5aec8e71fe6ac942b",
+      "verification.json": "4d835e603ff9c8b2b9b08f11147fdf00c4d9d5506d306caf91a021b202fc7acd"
     },
-    "unique": 181
+    "unique": 183
   },
-  "index_sha256": "3ba189a3140e4ba125d4739926b1efd8a2bb464d62f75e6dc2e61318018afcf5",
+  "index_sha256": "9cd26cfd4039fec138425096ce8f9bf7130fa29d2329703b701b4cdea01219a7",
   "policy": {
     "added_criteria": [
       "prefix-add"
