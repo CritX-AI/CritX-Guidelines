@@ -1,6 +1,6 @@
 # Automated checks and review boundaries
 
-Of the 73 `CX-*` rules, 44 name at least one `tool` in `checked_by` and 29 require review alone. Run the checks affected by your change and release type (`verification.json`).
+Of the 75 `CX-*` rules, 46 name at least one `tool` in `checked_by` and 29 require review alone. Run the checks affected by your change and release type (`verification.json`).
 
 ## 1. Consumer lock and lint baseline
 
@@ -58,13 +58,14 @@ For consequential or severe changes, challenge the GSN goal and plan before disp
 - Check ReGen provenance and losses, then verify staged runner bindings with `critx-workflow infra verify` (`CX-ADD-TRANSFORM`, `CX-ADD-SEPARATION`).
 - Resolve `add-check` for the `add-bundle` activity. Use `critx-workflow add check` and `critx-workflow add bundle`, then examine the frozen entry and inventory offline with `critx-cert verify --reader critx.add-bundle/1` (`CX-ADD-BUNDLE-GATE`). Report affected goals in development. Require current results for candidate goals or deferrals and for all shipped claims at release. Missing tools leave checks unexamined (`GAPS.md` rows 24 and 25).
 
-## 7. Formal proofs
+## 7. Formal proofs and execution evidence
 
 - Check `proof-tools.toml` against the actual proof tools, compilers and solvers. Compare each proof configuration with the production target and build (CX-VERIFY-PIN, CX-VERIFY-ADJACENT).
 - Run guarded Kani or CBMC harnesses against production code. Check `kani::cover!` reachability for Rust and separate CBMC coverage goals for C and supported C++. Require passing property and unwinding assertions. Distinguish property failure, insufficient unwinding, timeout and resource exhaustion (CX-VERIFY-CLAIM, CX-VERIFY-RUN). Preserve mandatory Kani coverage under CX-VERIFY-SCOPE.
 - For Lean, run `lake build` and check `#print axioms` for each theorem. Allow only `propext`, `Classical.choice`, `Quot.sound` and the native-computation axiom for listed `native_decide` uses on finite enumerations. Reject `sorryAx` and any unlisted axiom (CX-VERIFY-CLEAN). Transferring a model theorem to C, C++ or Rust at `V5` requires exhaustive mechanical agreement, including encodings and rejections. Samples support `V2` or `V3` for systematic input classes. Untied models are documentation (CX-VERIFY-TIE).
 - For deductive proofs, trace ACSL contracts and Frama-C WP or SMT obligations to the production source. Check the preconditions and every required outcome. An unknown result leaves the obligation open (CX-VERIFY-INTENT, CX-VERIFY-CLAIM).
 - Examine frozen `critx-proof-receipt/1` records separately from independent `critx.verification-recipe/1` replay. Check installed capabilities before crediting either result (CX-ADD-SEPARATION, `GAPS.md` row 27).
+- Compare the required environment with the measured one. A simulation leaves a required bench or device check open (CX-VERIFY-TARGET). For distinct binaries, inspect paired traces, probe isolation and timing budgets (CX-VERIFY-EQUIV). Check `critx-cert capabilities` for both readers before crediting automated examination (`GAPS.md` row 28).
 - **Freshness and incremental scope (`CX-VERIFY-FRESH`, `CX-VERIFY-INCREMENTAL`):** Bind proof artifacts to the exact input digests they cover and re-verify affected harnesses when covered code, harnesses, dependencies, flags, bounds, or tool pins change (`GAPS.md` row 15).
 
 ## 8. Review-only rules (29) and proportionality

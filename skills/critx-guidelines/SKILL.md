@@ -42,6 +42,6 @@ Use [selective lookup](references/lookup.md). Reserve full chapters and `public/
 
 For errors, warnings, exit codes and logging, apply `CX-DOC-DIAG-*` in `rules/doc.json` to each caller and its host.
 
-Run [affected checks](references/checks.md). Of 73 `CX-*` rules, 44 name a tool and 29 require review alone.
+Run [affected checks](references/checks.md). Of 75 `CX-*` rules, 46 name a tool and 29 require review alone.
 
 Distinguish failures, refusals and unexamined checks. Consult `GAPS.md` before claiming coverage. A pass covers only examined bytes and never authorizes acceptance or publication.

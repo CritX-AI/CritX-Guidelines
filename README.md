@@ -53,7 +53,7 @@ Use the [strength records](verification.json) to select evidence for each claim.
 
 - [Assurance and verification strategy](chapters/assurance.md). Connect each release claim to bound evidence and state what remains untested.
 - [Assurance-driven design](chapters/assurance-driven-design.md). Tailor and enforce the `CX-ADD-*` gates from falsifiable claim to offline `critx.add-bundle/1` examination alongside Foundation's [Core and values](https://critx.ai/foundation/assurance-driven-design/).
-- [Formal verification](chapters/verification.md). Select a proof method for a specific fault and distinguish offline receipt examination from independent verification replay.
+- [Formal verification](chapters/verification.md). Select a proof method, check target measurements and probe effects, and distinguish offline receipt examination from independent replay.
 - [Cross-platform code and testing](chapters/platforms.md). Check the supported target matrix and the native suites each target requires.
 - [Check gaps](GAPS.md). Find checks that still need implementation or review.
 
@@ -78,7 +78,9 @@ For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest
 
 ## Policy revision
 
-Policy `1.3.0` (source revision 68) extends verification guidance to C, C++ and Rust while retaining the Rust kernel requirements. Under [assurance-driven design](chapters/assurance-driven-design.md) (G13), identify an observation that would overturn the design before consequential or severe implementation. Use ReGen to keep projections tied to their sources, CritX Workflow to coordinate checks and CritX CERT to examine frozen evidence offline.
+Policy `1.3.0` (source revision 69) adds [target measurement and instrumentation equivalence](chapters/verification.md#check-the-execution-environment-and-probe-effects) to the verification rules for C, C++ and Rust. CX-VERIFY-TARGET limits measurement claims to the observed environment. CX-VERIFY-EQUIV governs when an instrumented run can support a claim about the shipped binary.
+
+Under [assurance-driven design](chapters/assurance-driven-design.md) (G13), identify an observation that would overturn the design before consequential or severe implementation. Use ReGen to keep projections tied to their sources, CritX Workflow to coordinate checks and CritX CERT to examine frozen evidence offline.
 
 The policy applies to existing and new implementations, including how they read, resolve, validate and write configuration.
 

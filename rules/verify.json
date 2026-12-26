@@ -122,6 +122,32 @@
       ],
       "rationale": "Pick the method by the property: no panic or overflow in a bounded helper is a Kani property.",
       "since": "1.0.0"
+    },
+    {
+      "id": "CX-VERIFY-TARGET",
+      "title": "Device and simulation measurements bind provenance and budgets",
+      "level": "must",
+      "statement": "For each embedded target, hardware-in-the-loop (HIL) bench or software-in-the-loop (SIL) simulation campaign used as verification evidence, bind the `critx.target-measurement/1` record in a sealed `critx.inventory/1`. Include the digests of the measured artifact, stimulus and raw sample stream, the clock domain, minimum sample counts and integer-scaled channel budgets. Check the sample counts and budgets and record the observed execution environment as `sil_simulation`, `hil_bench` or `embedded_target`. If simulation stands in for required bench or target hardware, report that obligation as unmet or unknown. Never credit a simulation as a hardware pass.",
+      "checked_by": [
+        {"kind": "tool", "by": "CERT examination of critx.target-measurement/1 provenance, sample bounds and environment sufficiency"},
+        {"kind": "review", "by": "Review of clock domain, sensor scaling and physical test setup"}
+      ],
+      "rationale": "A simulated clock can omit interrupt latency and device delays that determine whether the deployed system meets a deadline.",
+      "serves": ["G9", "G11"],
+      "since": "1.3.0"
+    },
+    {
+      "id": "CX-VERIFY-EQUIV",
+      "title": "Instrumented runs demonstrate behavioral equivalence",
+      "level": "must",
+      "statement": "For verification evidence collected with coverage, tracing, assertion, sanitizer or profiling instrumentation, use `critx.instrumentation-equivalence/1` to establish binary identity or behavioral equivalence. Compare the measured artifact digest with that of the exact shipped binary. If they differ, bind the uninstrumented and instrumented artifact digests, a shared stimulus corpus, probe isolation invariants and paired execution traces. Probes must share no mutable control state and allocate no heap memory in the control loop. For every stimulus, the traces must show identical decisions, outputs, final states, fault latches and exit codes. Where timing budgets apply, show that both runs meet their deadlines and that probe overhead stays within budget.",
+      "checked_by": [
+        {"kind": "tool", "by": "CERT examination of critx.instrumentation-equivalence/1 paired traces, isolation declarations and timing budgets"},
+        {"kind": "review", "by": "Review of probe placement and unmodeled hardware interference"}
+      ],
+      "rationale": "A probe can change a control decision or delay an output even when the instrumented run reports full coverage.",
+      "serves": ["G9", "G11"],
+      "since": "1.3.0"
     }
   ]
 }

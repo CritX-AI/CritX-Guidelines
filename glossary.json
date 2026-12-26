@@ -82,6 +82,25 @@
       "related": ["inventory", "evidence", "verification-strength"]
     },
     {
+      "id": "target-measurement",
+      "term": "target measurement",
+      "forms": {"plural": ["target measurements"]},
+      "match": "auto",
+      "definition": "A sampled observation for a specific artifact and stimulus in a simulation, on a hardware bench or on an embedded device. The clock domain and channel scale determine how the samples compare with the budget.",
+      "domains": ["assurance", "platforms"],
+      "level": "intermediate",
+      "related": ["evidence", "inventory", "instrumentation-equivalence"]
+    },
+    {
+      "id": "instrumentation-equivalence",
+      "term": "instrumentation equivalence",
+      "match": "auto",
+      "definition": "Agreement between the behavior of an instrumented build and the shipped binary for the same stimuli. For distinct builds, the comparison covers the paired traces and any applicable timing budgets.",
+      "domains": ["assurance", "checks"],
+      "level": "intermediate",
+      "related": ["target-measurement", "evidence", "verification-strength"]
+    },
+    {
       "id": "assumption-of-use",
       "term": "assumption of use",
       "forms": {"plural": ["assumptions of use"], "abbreviations": ["AoU"], "abbreviation_plurals": ["AoUs"]},
