@@ -21,7 +21,49 @@ Track existing violation sites by lint, crate, file, and item. New crates start 
 
 ## Deterministic checks
 
-Pin static checks to exact tool versions, configuration, selected inputs, and target, running offline so identical inputs always reproduce the same verdict. For empirical checks, record the environment, limits, and seeds as applicable. A failure followed by a pass on unchanged inputs leaves the obligation unmet; retain both attempts, treating a passing retry after a verified infrastructure interruption as a distinct case. Reserve human review for rules requiring judgment (`checked_by` entries of kind `review`).
+In a consumer repository, set `GUIDELINES_ROOT` to the guidelines checkout and [pin the policy](maintenance.md#pinning-and-updating) with `critx-workflow guidelines update --from "$GUIDELINES_ROOT"`. In CI, add `--check` to detect drift without changing the lock or lint settings. Follow every `checked_by` entry for each applicable rule. A tool result alone cannot settle a review finding.
+
+```regen-diagram
+{
+  "format": "regen.diagram/1",
+  "id": "enforcement",
+  "title": "From policy pin to offline examination",
+  "description": "Evaluate each check named by the rule. A deviation needs a site-specific reason and supplies no pass credit.",
+  "root": "checks",
+  "views": [{
+    "id": "checks",
+    "title": "Rule checks and deviations",
+    "description": "A rule can require both a tool result and review. Bind the results and any exceptions to the same delivery.",
+    "size": "fit",
+    "layout": {"kind": "flowchart", "direction": "down"},
+    "nodes": [
+      {"id": "update", "label": "critx-workflow guidelines update", "description": "Pin the selected guidelines commit and policy version in the consumer.", "data": {"kind": "start"}},
+      {"id": "lock", "label": "critx-guidelines.lock", "description": "In CI, compare both digests and effective lint settings with --check.", "data": {"kind": "step"}},
+      {"id": "method", "label": "Check kind?", "technical": "checked_by", "description": "Follow each entry for the applicable rule, including both paths when it names both kinds.", "data": {"kind": "decision"}},
+      {"id": "tool", "label": "Run automated checks", "description": "Keep missing or unavailable checks unexamined.", "data": {"kind": "step"}},
+      {"id": "review", "label": "Review the delivery", "description": "Review-only rules rely entirely on these findings.", "data": {"kind": "step"}},
+      {"id": "results", "label": "Collect findings", "data": {"kind": "merge"}},
+      {"id": "deviation", "label": "Deviation?", "data": {"kind": "decision"}},
+      {"id": "reason", "label": "Review the J-* class and reason", "description": "Check the site and the fields required by the class. A deferral leaves the claim open.", "data": {"kind": "step"}},
+      {"id": "cert", "label": "critx-cert", "technical": "offline examination", "description": "Examine the frozen inventory without invoking producers.", "data": {"kind": "end"}}
+    ],
+    "edges": [
+      {"id": "pin", "from": "update", "to": "lock"},
+      {"id": "select", "from": "lock", "to": "method"},
+      {"id": "automated", "from": "method", "to": "tool", "label": "tool"},
+      {"id": "judgment", "from": "method", "to": "review", "label": "review"},
+      {"id": "reports", "from": "tool", "to": "results"},
+      {"id": "findings", "from": "review", "to": "results"},
+      {"id": "assess", "from": "results", "to": "deviation"},
+      {"id": "exception", "from": "deviation", "to": "reason", "label": "yes"},
+      {"id": "direct", "from": "deviation", "to": "cert", "label": "no"},
+      {"id": "examine", "from": "reason", "to": "cert"}
+    ]
+  }]
+}
+```
+
+Pin static checks to the exact tools, configuration, inputs and target. Run them offline. For empirical checks, record the environment, limits and seeds as applicable. Retain every attempt. A pass after a failure on unchanged inputs leaves the obligation unmet. A verified infrastructure interruption permits a retry.
 
 ## Justification classes
 
