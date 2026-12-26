@@ -26,9 +26,9 @@
       "sha256": "05e5d56ef50870160e3a41e918a2fcb6f5b4e3fea82c77f5f1935eeb2fd03cf9"
     },
     {
-      "byte_len": 9897,
+      "byte_len": 10229,
       "key": "GAPS.md",
-      "sha256": "9ad3b8242ff7dc65fbff0287bf25c8565f208e48819d5bf8b6e5b9303701746f"
+      "sha256": "057aebc71974bb6f8ba5417050bd726a38a416fa9557dbdb9113024417c8e053"
     },
     {
       "byte_len": 1085,
@@ -46,9 +46,9 @@
       "sha256": "390aa3f282ddbb6fa02b0892c6d4d5448d220aae2002bea35e5cfe25f9d6e9e6"
     },
     {
-      "byte_len": 13916,
+      "byte_len": 13937,
       "key": "assurance-case.json",
-      "sha256": "79d997b79d87047a58f88e337162ab65a07625c7dfa36ed92b9b61784b834c79"
+      "sha256": "ed9ed8665045ff190b383e26cafecd2256aae52ee3f6f2d9d4cf2971bab1b24e"
     },
     {
       "byte_len": 4368,
@@ -206,14 +206,14 @@
       "sha256": "5d18674c039b824dd4c67c8dc3bce7f430a2386fd81ee2842795eea328d07059"
     },
     {
-      "byte_len": 163368,
+      "byte_len": 163370,
       "key": "evidence/assessment.json",
-      "sha256": "2d632ce434a65b43f8282663e10ec200b19f1fd521592a42449703cd9e5ab984"
+      "sha256": "bfaf61fcb3674a487b6cca4d3ca4ddb6544a82ea677618610bb6c15f2b4db7a7"
     },
     {
-      "byte_len": 13307,
+      "byte_len": 13308,
       "key": "evidence/double-build.json",
-      "sha256": "93f810f70732e7d5b9e84a614e75ead088207b5212d2ea397f211bf43b670ede"
+      "sha256": "e5f5265f0f648eebdec816caa0b829c8bebd6c28acae731ab3402f04444a75a4"
     },
     {
       "byte_len": 5332,

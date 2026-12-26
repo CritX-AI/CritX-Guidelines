@@ -2,13 +2,13 @@
   "source_revision": {
     "policy_version": "1.3.0",
     "policy_revision": 68,
-    "assessment_sha256": "2d632ce434a65b43f8282663e10ec200b19f1fd521592a42449703cd9e5ab984"
+    "assessment_sha256": "bfaf61fcb3674a487b6cca4d3ca4ddb6544a82ea677618610bb6c15f2b4db7a7"
   },
   "tool": {
     "name": "regen",
     "version": "2.2.0",
     "commit": "v2.2.0",
-    "executable_sha256": "547d84088b06ea37deef1c8eff72e5417907ef4ea6228aaacad7b980af6e0d02"
+    "executable_sha256": "3e74bc11c5c88e816be7a00191d3eb8f1a8187860d1c8a12ae9f71fb721aa3c2"
   },
   "target": "aarch64-apple-darwin",
   "builds": [
@@ -17,14 +17,14 @@
       "command": "regen run --root .",
       "exit": 0,
       "files": 71,
-      "tree_sha256": "20982ef732f33253e6497c9d3f267a0b0bedc6d9ca9cc9dfe706a4c76bc07eaf"
+      "tree_sha256": "73be66e7b7bbbce1ae9a63198153d7655a6cea2785c97d7e2e43814ef77db9ac"
     },
     {
       "source": "fresh copy of the originals bound in evidence/assessment.json",
       "command": "regen run --root .",
       "exit": 0,
       "files": 71,
-      "tree_sha256": "20982ef732f33253e6497c9d3f267a0b0bedc6d9ca9cc9dfe706a4c76bc07eaf"
+      "tree_sha256": "73be66e7b7bbbce1ae9a63198153d7655a6cea2785c97d7e2e43814ef77db9ac"
     }
   ],
   "comparison": {
@@ -85,9 +85,9 @@
       "sha256": "50408a86a903f3979b6a0ce202c1db155e6a5243b51e91f0d23f3a75a5521ee8"
     },
     {
-      "byte_len": 181489,
-      "key": "assets/regen-search-ce2f0e17f99df18c359463f53ace3fe5196e0498589d2ccf178256a28f38c331.js",
-      "sha256": "ce2f0e17f99df18c359463f53ace3fe5196e0498589d2ccf178256a28f38c331"
+      "byte_len": 181837,
+      "key": "assets/regen-search-05e89dfab6126cde9a577812933cb8f9723aff31a987955dccf19ce54c770ffd.js",
+      "sha256": "05e89dfab6126cde9a577812933cb8f9723aff31a987955dccf19ce54c770ffd"
     },
     {
       "byte_len": 12104,
@@ -120,9 +120,9 @@
       "sha256": "31fd051d3db8263e1fa68eaa8d134ed8da8b45bac09401758b068952cc7ce57a"
     },
     {
-      "byte_len": 9897,
+      "byte_len": 10229,
       "key": "assets/source/GAPS.md.txt",
-      "sha256": "9ad3b8242ff7dc65fbff0287bf25c8565f208e48819d5bf8b6e5b9303701746f"
+      "sha256": "057aebc71974bb6f8ba5417050bd726a38a416fa9557dbdb9113024417c8e053"
     },
     {
       "byte_len": 4741,
@@ -325,9 +325,9 @@
       "sha256": "68a84fcd90fe92166fa799c3408fb709af48adefa6230d526f1e77cfbaa8da80"
     },
     {
-      "byte_len": 27468,
+      "byte_len": 28014,
       "key": "gaps/index.html",
-      "sha256": "38fb58ef8c9948bb28b92271fcab2094aff159d050eff4948869f866645569df"
+      "sha256": "3028fafd6982e6b9ea1e0109c4cc6ae797ae72d9b41269b3b15f3751c420041a"
     },
     {
       "byte_len": 50665,
