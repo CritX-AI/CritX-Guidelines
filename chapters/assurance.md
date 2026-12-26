@@ -104,7 +104,7 @@ Suppose you package the [Microsoft Rust guidelines](#doc-diagram-1-view-sources-
 
 Use [[gsn-argument|Goal Structuring Notation (GSN)]] to organize shipped safety and security claims in [one central argument](use-case.md). Routine changes run the affected checks without requiring a new argument.
 
-For a change to an existing claim, see Foundation's [assurance-driven design](https://critx.ai/foundation/assurance-driven-design/) model for the worked split-read delta and apply the normative [`CX-ADD-*` handoff rules](assurance-driven-design.md) across the repository.
+When a claim changes, use Foundation's [assurance-driven design](https://critx.ai/foundation/assurance-driven-design/) model to challenge its assumptions and apply the [`CX-ADD-*` handoff rules](assurance-driven-design.md) to the affected scope.
 
 Give each product a module with one top goal per release: the product is acceptably safe and secure for its intended use under the stated [[assumption-of-use|assumptions of use]]. Keep cross-product claims at release level. Break each goal down by fault or threat, naming the asset, trust boundary, consequence, and control. For example, a runner controller that credits stale results could report untested code as verified. Check both the matching case and the controller's response to a changed input.
 
@@ -123,6 +123,46 @@ verification-levels
 ```
 
 ### Complementary methods across tiers
+
+The verification strength fixes the method for a claim. [Target measurements and instrumentation equivalence](verification.md#check-the-execution-environment-and-probe-effects) establish which observations apply to the shipped binary in its operating environment.
+
+```regen-diagram
+{
+  "format": "regen.diagram/1",
+  "id": "bounded-evidence",
+  "title": "Evidence for a release claim",
+  "description": "Choose the required strength per claim. Measurements and probe checks constrain which executions the evidence covers.",
+  "root": "evidence",
+  "views": [{
+    "id": "evidence",
+    "title": "Evidence and examination",
+    "description": "CERT examines supplied records offline. The owner judges Domain Acceptance.",
+    "size": "fit",
+    "layout": {"kind": "architecture", "direction": "right"},
+    "nodes": [
+      {"id": "V1", "label": "V1 Independent review", "description": "Compare the design with the applicable rules.", "data": {"kind": "component", "role": "input"}},
+      {"id": "V2", "label": "V2 Example tests", "description": "Reconcile discovered cases with observed outcomes.", "data": {"kind": "component", "role": "input"}},
+      {"id": "V3", "label": "V3 Systematic tests", "technical": "Static analysis", "description": "Check the declared input classes and targets with tests and supporting analysis.", "data": {"kind": "component", "role": "input"}},
+      {"id": "V4", "label": "V4 Bounded model checking", "technical": "Kani, CBMC", "description": "Retain the harness bounds and evidence that the checked properties were reachable.", "data": {"kind": "component", "role": "input"}},
+      {"id": "V5", "label": "V5 Deduction or tied model", "technical": "Frama-C WP, SMT, Lean", "description": "Record the proved contract or the domain of exhaustive agreement with production code.", "data": {"kind": "component", "role": "input"}},
+      {"id": "target", "label": "Target measurements", "technical": "CX-VERIFY-TARGET", "description": "Compare the observed environment with the one the claim requires.", "data": {"kind": "component", "role": "external"}},
+      {"id": "probes", "label": "Instrumentation equivalence", "technical": "CX-VERIFY-EQUIV", "description": "Check whether the run represents the shipped binary for these stimuli.", "data": {"kind": "component", "role": "external"}},
+      {"id": "inventory", "label": "Sealed inventory", "technical": "critx.inventory/1", "description": "Identify each original by logical key, length and digest.", "focal": true, "data": {"kind": "component", "role": "store"}},
+      {"id": "cert", "label": "Offline CERT examination", "technical": "No Domain Acceptance", "description": "Report findings for the records examined. Domain Acceptance remains a human decision.", "data": {"kind": "component"}}
+    ],
+    "edges": [
+      {"id": "judgments", "from": "V1", "to": "inventory"},
+      {"id": "cases", "from": "V2", "to": "inventory"},
+      {"id": "classes", "from": "V3", "to": "inventory"},
+      {"id": "bounds", "from": "V4", "to": "inventory"},
+      {"id": "hypotheses", "from": "V5", "to": "inventory"},
+      {"id": "samples", "from": "target", "to": "inventory"},
+      {"id": "pairs", "from": "probes", "to": "inventory"},
+      {"id": "originals", "from": "inventory", "to": "cert"}
+    ]
+  }]
+}
+```
 
 - Pair every `V4` or `V5` proof with [native platform cells](platforms.md) and parser fuzzing or property tests that probe beyond the proof domain.
 - Check production callers against Kani or CBMC harness bounds, contract preconditions and the [domain of model agreement](verification.md#check-the-limits-of-a-proof). Exercise rejection paths and cross-language calls on the target.
