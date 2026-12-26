@@ -13,7 +13,7 @@
     {
       "byte_len": 8007,
       "key": ".github/workflows/ci.yml",
-      "sha256": "2f95534764bc80002a7243c460c87f5ab3049610e0aca8605d3a0d1051e406be"
+      "sha256": "d9f000cd2e1e2aeb537d1b330ff594d1aeefb886b48bd68a8463e55f423151e2"
     },
     {
       "byte_len": 111,
@@ -26,9 +26,9 @@
       "sha256": "05e5d56ef50870160e3a41e918a2fcb6f5b4e3fea82c77f5f1935eeb2fd03cf9"
     },
     {
-      "byte_len": 8739,
+      "byte_len": 9897,
       "key": "GAPS.md",
-      "sha256": "07c470cf3ce2d8b3ebaddb3833b6de86a3b685199c6ac5ce0b01967c7b78c63a"
+      "sha256": "9ad3b8242ff7dc65fbff0287bf25c8565f208e48819d5bf8b6e5b9303701746f"
     },
     {
       "byte_len": 1085,
@@ -41,14 +41,14 @@
       "sha256": "8f424e69fc5abe303d11e0f338ce6ca55546f038b1f7146f15d1adf19f944ce8"
     },
     {
-      "byte_len": 19748,
+      "byte_len": 20174,
       "key": "README.md",
-      "sha256": "0b8f14c74a5220c72c5af4644f4b52e5b96cec0cafdb82c034396801c556ccf4"
+      "sha256": "390aa3f282ddbb6fa02b0892c6d4d5448d220aae2002bea35e5cfe25f9d6e9e6"
     },
     {
-      "byte_len": 13624,
+      "byte_len": 13916,
       "key": "assurance-case.json",
-      "sha256": "3bb7bf5d50cdb35ae5d530e45733d613f64dcc9a04600ec7a237315bc9993b27"
+      "sha256": "13c5cf3d7b5793f041a5ec619a614988732e1a2b6c1e1fbf556c0f828310185c"
     },
     {
       "byte_len": 4368,
@@ -66,9 +66,9 @@
       "sha256": "da6473f22eabaa41c3b2ca5b02c3e7ba9153435489af4a1a0455d81e01c2a38e"
     },
     {
-      "byte_len": 13243,
+      "byte_len": 16107,
       "key": "chapters/assurance.md",
-      "sha256": "926c6f647f6e42abb2bb7fc673b04ed693b93bbb2bda9487e8e3f916b9765137"
+      "sha256": "1234f5475024bc07ff3c69834eddfbb8e34149b7402eae465ffa261d3ee9eedc"
     },
     {
       "byte_len": 4197,
@@ -101,14 +101,14 @@
       "sha256": "764f51375f6b69a141335a591ff5d3b0b9be5535df97c2f574693838420fbbbc"
     },
     {
-      "byte_len": 4352,
+      "byte_len": 4191,
       "key": "chapters/index.md",
-      "sha256": "2e3914778c7ede47c849ba6724ee899e17038894b69c3029d11b55413ea86836"
+      "sha256": "9d1b9e25722bdec78a5b78125699ce7313d8cd34d7e6b608b8be0bce6d1d0ed1"
     },
     {
-      "byte_len": 6248,
+      "byte_len": 6488,
       "key": "chapters/maintenance.md",
-      "sha256": "8d085f68bc0d714334dbdc3344101cd07339d7ad9d0322fb66a354e9d3f89cb1"
+      "sha256": "c9eb2af3ccede2ed856798067f549d64ce79848a918707bbfc0b8f4ff05aeb21"
     },
     {
       "byte_len": 1992,
@@ -116,9 +116,9 @@
       "sha256": "e0d94664acdf1281b04efb19575944dc3bc53bd77d93c7257c4827efd15ce9b7"
     },
     {
-      "byte_len": 2351,
+      "byte_len": 2581,
       "key": "chapters/rollout.md",
-      "sha256": "fe6be8a9a05da4abd45b13aa86bb5c77cffce94fee421697d2ab78369c22a4fa"
+      "sha256": "256d1e8d1cc13535afcd5b097d48ecc6ac2060e053014550a210e33cd77f54f3"
     },
     {
       "byte_len": 5665,
@@ -136,14 +136,14 @@
       "sha256": "c89961c5d004d7a1e149f0104853266db858167ff54f1341f1d8b4b84cd0da2c"
     },
     {
-      "byte_len": 1967,
+      "byte_len": 5461,
       "key": "chapters/verification.md",
-      "sha256": "f5936c7b64a858a2c0ce63a52d474c51cc6b9ee0369e979042572c6e6105ad3c"
+      "sha256": "218283e5481ed0ed9bcbdb7bce89084e1dacceedd8faf883d2578befe47344fb"
     },
     {
-      "byte_len": 7869,
+      "byte_len": 11011,
       "key": "chapters/work-modes.md",
-      "sha256": "228f52ee22f247ab0e05ddbd2d964f0a3ab5849fce2c5e7bab601dd3a73c2d4c"
+      "sha256": "309add6193f581b4c36a28a93b75650827f22d79c70b0c91b34851c953a341c0"
     },
     {
       "byte_len": 433,
@@ -161,9 +161,9 @@
       "sha256": "e1116ce4ff568f0d98505a4a8be9a38015ef18e23de88d91829a7b61f51b0af3"
     },
     {
-      "byte_len": 36264,
+      "byte_len": 40626,
       "key": "decisions.json",
-      "sha256": "fa123562f8fdcfdaab7379007b0a712202a9ca45d6f69dd0582cef7e7105f768"
+      "sha256": "caf481d49509384dce16160f37c2bcc939c2b920815880e7f5178c7542eb56f7"
     },
     {
       "byte_len": 2282,
@@ -206,24 +206,24 @@
       "sha256": "5d18674c039b824dd4c67c8dc3bce7f430a2386fd81ee2842795eea328d07059"
     },
     {
-      "byte_len": 159965,
+      "byte_len": 163368,
       "key": "evidence/assessment.json",
-      "sha256": "b9c2577224908ac3effb447037c7ee044635812bda3fd919f7e5247b7f7cd4af"
+      "sha256": "9dd8b15ac2f3ede2e1ae20cab92afcb650556ae6adb22c85e05d91379d4d6461"
     },
     {
-      "byte_len": 13306,
+      "byte_len": 13307,
       "key": "evidence/double-build.json",
-      "sha256": "3cf858a6b24ecbc25200047084272771b12c57890629cd311df96ae348875d44"
+      "sha256": "573514be2f420b2ff7ffa7a15b2f0a301e884a18731a04d1f6e726a9dc5cc2ef"
     },
     {
       "byte_len": 5332,
       "key": "evidence/source-verification.json",
-      "sha256": "2cec6f52a79399f4e2851eb5fbe60a979eae0715f58205f397e433bdc47d02b1"
+      "sha256": "666e9aa53c7519fd18bf1e006ccaa7b82cf656b0737f253313b78304511cf760"
     },
     {
-      "byte_len": 19898,
+      "byte_len": 20976,
       "key": "glossary.json",
-      "sha256": "e375a7c1b81531a4f99c51e57f9563050b237eb01afd69de09ee01bc125904f8"
+      "sha256": "468f4a27e7191ba44c5778a66e90aaa1924179f5671f23b34f0c5c3793ad8283"
     },
     {
       "byte_len": 7966,
@@ -233,7 +233,7 @@
     {
       "byte_len": 2633,
       "key": "guidelines.json",
-      "sha256": "3ba189a3140e4ba125d4739926b1efd8a2bb464d62f75e6dc2e61318018afcf5"
+      "sha256": "9cd26cfd4039fec138425096ce8f9bf7130fa29d2329703b701b4cdea01219a7"
     },
     {
       "byte_len": 2170,
@@ -421,9 +421,9 @@
       "sha256": "0e297e8ab4ea21021e36f0bd632bf5818e1470416a05b92be96138f45728879a"
     },
     {
-      "byte_len": 7793,
+      "byte_len": 8389,
       "key": "rules/verify.json",
-      "sha256": "71543bcabe837806468227ced7536f5ea97c876904deff40b78095aed21ca5ff"
+      "sha256": "a361f74e5212c64573195ceef4cd3b50889c7a63b2d3dac5aec8e71fe6ac942b"
     },
     {
       "byte_len": 2199,
@@ -476,14 +476,14 @@
       "sha256": "7a59e4ccfc60cbfa56e9b3a959991e9325356e93d05b6b811cfd4065fa546cb9"
     },
     {
-      "byte_len": 8370,
+      "byte_len": 8873,
       "key": "skills/critx-guidelines/references/checks.md",
-      "sha256": "04916768c22b71ed242b924c5dcae9b009613d248254202c086b9aceeccaa94e"
+      "sha256": "7f46077b9a2cbe97b59abb0bebcf8f9806289c7f3ed9c7a786de51f6e59c4346"
     },
     {
-      "byte_len": 4956,
+      "byte_len": 5033,
       "key": "skills/critx-guidelines/references/lookup.md",
-      "sha256": "34dcace58a2a4786020d43a68718e36b777d027c454291c56b882b715a142ce6"
+      "sha256": "e90d186b84b983bdaae36963c0da5073d591a17e3d4c3ded4c28027d71e4b7ba"
     },
     {
       "byte_len": 1074,
@@ -501,9 +501,9 @@
       "sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
     },
     {
-      "byte_len": 9732,
+      "byte_len": 10463,
       "key": "verification.json",
-      "sha256": "bc819b53dce41b692b2c5477bb6fa8837fa46458d33099d0522632aecd371e90"
+      "sha256": "4d835e603ff9c8b2b9b08f11147fdf00c4d9d5506d306caf91a021b202fc7acd"
     }
   ],
   "format": "critx.inventory/1"
