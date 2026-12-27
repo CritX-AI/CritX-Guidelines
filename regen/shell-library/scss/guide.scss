@@ -895,13 +895,26 @@ body:has(.cx-guide-map) {
   }
 }
 
+:is(.cx-nobr, .nobr, [data-nobr]) {
+  white-space: nowrap;
+}
+
+:is(.docs-navigation, .page-contents, .page-pager) a {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: pretty;
+}
+
 .cx-guide-map__group {
   min-width: 0;
   padding: 1.25rem 1.35rem;
   border: 1px solid var(--section-line);
   border-radius: var(--radius-panel);
   background: linear-gradient(145deg, color-mix(in srgb, var(--section-plane) 75%, var(--surface)), var(--surface));
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
 
   &:has(> h3:target) {
     border-color: var(--section-ink);
@@ -927,7 +940,7 @@ body:has(.cx-guide-map) {
     margin: 0;
     color: var(--half-ink);
     font-size: 0.875rem;
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   a {
