@@ -6,8 +6,8 @@
     "subject": "The CritX development guidelines, version 1.3.0, as bound by cert-input.json",
     "root_goal": "G1",
     "revision": {
-      "number": 119,
-      "predecessor_sha256": "sha256:9edf68bc43991c390c6711daa1f08bae7080e4218c36ce0d093d6b21671d9f94"
+      "number": 122,
+      "predecessor_sha256": "sha256:f1d3f604633e93d72cad065fb1853ea1b98b7cd89835e480855b8a7eded6fd3e"
     },
     "modules": []
   },
@@ -48,7 +48,7 @@
     {
       "id": "C2",
       "kind": "context",
-      "statement": "The build comparison covers the complete local output, including agent text and assets. Semantic fidelity, published bytes, consumer catalog coverage and consumer target verification campaigns remain outside this examination (GAPS.md, rows 5, 26, 27 and 28).",
+      "statement": "The build comparison covers the complete local output, including agent text and assets. Semantic fidelity, published bytes, consumer catalog coverage and consumer target verification campaigns remain outside this examination (GAPS.md, rows 2, 11 and 12).",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false
@@ -193,7 +193,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:99790447acdbcc8357bc80a5b4bc0d581e3a6a0965404f6710dc07bdad57ac86",
+        "sha256": "sha256:e311c3cafa12b81f7c6e55e582135165adbf05969d0c02bdc419e62fc623a78b",
         "kind": "observed",
         "dimension": "schema_validated",
         "class": "technical_check",
@@ -209,7 +209,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:99790447acdbcc8357bc80a5b4bc0d581e3a6a0965404f6710dc07bdad57ac86",
+        "sha256": "sha256:e311c3cafa12b81f7c6e55e582135165adbf05969d0c02bdc419e62fc623a78b",
         "kind": "observed",
         "dimension": "evidence_linked",
         "class": "technical_check",
@@ -225,7 +225,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/double-build.json",
-        "sha256": "sha256:f01a3e7294711a12cce5dcc5168fcf6cc804175ccd5d7919474921496473fd7b",
+        "sha256": "sha256:e7e94f3bbf22783a2e488b2d9382a8cd63ca1b189dfc15a11a3531092193a185",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="448" viewBox="0 0 596 448" role="img" aria-labelledby="title desc">
+  <title id="title">From policy pin to offline examination</title>
+  <desc id="desc">Update the guidelines lock. Collect all required automated checks and delivery reviews. If a deviation exists, verify its justification class and rationale. Examine the frozen inventory offline with critx-cert.</desc>
+  <style>
+    svg { color: #181c23; font: 17px "IBM Plex Sans", system-ui, sans-serif; }
+    text { fill: currentColor; text-anchor: middle; }
+    rect, path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    rect { stroke: #8a97a6; stroke-width: 1.3; }
+    .label { font-weight: 600; }
+    .flow { color: #355da8; }
+    .deviation { color: #a44933; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f5f7fa; }
+      rect { stroke: #556272; }
+      .flow { color: #7ca5f4; }
+      .deviation { color: #e78f78; }
+    }
+  </style>
+  <g font-family="monospace" font-size="16">
+    <text x="143" y="32">guidelines update</text>
+    <text x="453" y="32">critx-guidelines.lock</text>
+  </g>
+  <path class="flow" d="M250 26h80m-6-6 6 6-6 6 M453 44v9q0 8-8 8H306q-8 0-8 8v13m-6-6 6 6 6-6"/>
+  <text class="label" x="298" y="108">Check kind?</text>
+  <path class="flow" d="M298 120v14H151q-8 0-8 8v14m-6-6 6 6 6-6 M298 134h147q8 0 8 8v14m-6-6 6 6 6-6"/>
+  <rect x="30" y="160" width="226" height="50" rx="8"/>
+  <rect x="340" y="160" width="226" height="50" rx="8"/>
+  <text x="143" y="191">Automated checks</text>
+  <text x="453" y="191">Delivery review</text>
+  <path class="flow" d="M143 210v28q0 8 8 8h58m-6-6 6 6-6 6 M453 210v28q0 8-8 8h-58m6-6-6 6 6 6"/>
+  <text class="label" x="298" y="252">Collect findings</text>
+  <path class="flow" d="M298 264v33m-6-6 6 6 6-6"/>
+  <text class="label" x="298" y="324">Deviation?</text>
+  <path class="flow" d="M298 338v47m-6-6 6 6 6-6"/>
+  <text class="flow" x="270" y="368">No</text>
+  <g class="deviation">
+    <path d="M361 318h40m-6-6 6 6-6 6 M493 338v68q0 8-8 8h-41m6-6-6 6 6 6"/>
+    <text x="381" y="304">Yes</text>
+    <text class="label" x="499" y="324">Verify J-* rationale</text>
+  </g>
+  <rect x="156" y="389" width="284" height="50" rx="8"/>
+  <text class="flow label" x="298" y="420">Offline critx-cert examination</text>
+</svg>

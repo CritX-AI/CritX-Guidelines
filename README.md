@@ -53,8 +53,8 @@ Use the [strength records](verification.json) to select evidence for each claim.
 
 - [Assurance and verification strategy](chapters/assurance.md). Connect each release claim to bound evidence and state what remains untested.
 - [Assurance-driven design](chapters/assurance-driven-design.md). Apply [Foundation's design model](https://critx.ai/foundation/assurance-driven-design/) and the `CX-ADD-*` rules to challenge a claim and examine the handoff offline.
-- [Formal verification](chapters/verification.md). Select a proof method, check target measurements and probe effects, and distinguish offline receipt examination from independent replay.
-- [Cross-platform code and testing](chapters/platforms.md). Check the supported target matrix and the native suites each target requires.
+- [Formal verification](chapters/verification.md). Select a proof method, check its bounds, and distinguish offline receipt examination from independent replay.
+- [Cross-platform code and testing](chapters/platforms.md). Plan native suites for each supported target and check measurements and probe effects.
 - [Check gaps](GAPS.md). Find checks that still need implementation or review.
 
 ### Lifecycle
@@ -80,7 +80,7 @@ For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest
 
 Policy `1.3.0` (source revision 70) brings the [four core values and engineering culture](chapters/culture.md) together. It clarifies when [CLI-only replay](chapters/verification.md#offline-examination-and-independent-replay) can run producers (CX-PLAT-NOSHELL, CX-RUST-PARITY) and which [reviews a candidate or release requires](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) (CX-ADD-BUNDLE-GATE).
 
-The [verification rules for C, C++ and Rust](chapters/verification.md#check-the-execution-environment-and-probe-effects) cover target measurement and instrumentation equivalence. CX-VERIFY-TARGET limits measurement claims to the observed environment. CX-VERIFY-EQUIV governs when an instrumented run can support a claim about the shipped binary.
+The [cross-platform and target execution checks](chapters/platforms.md#check-the-execution-environment-and-probe-effects) cover target measurement and instrumentation equivalence. CX-VERIFY-TARGET limits measurement claims to the observed environment. CX-VERIFY-EQUIV governs when an instrumented run can support a claim about the shipped binary.
 
 Under [assurance-driven design](chapters/assurance-driven-design.md) (G13), identify an observation that would overturn the design before consequential or severe implementation. Use ReGen to keep projections tied to their sources, CritX Workflow to coordinate checks and CritX CERT to examine frozen evidence offline.
 

@@ -47,9 +47,9 @@ The [release policy](../policies/release.md) governs these guidelines as well; a
 - [Assurance-driven design](assurance-driven-design.md)\
   Apply Foundation's [assurance-driven design model](https://critx.ai/foundation/assurance-driven-design/) to challenge a claim and examine the resulting handoff offline under the `CX-ADD-*` rules.
 - [Formal verification](verification.md)\
-  Compare C, C++ and Rust proof methods, check target measurements and assess whether instrumentation changes behavior.
+  Compare C, C++ and Rust proof methods, check proof bounds, and examine or repeat recorded verification steps.
 - [Cross-platform code and testing](platforms.md)\
-  Check the support matrix and plan native suites.
+  Check the support matrix, plan native suites, and verify target measurements and probe equivalence across environments.
 - [Check gaps](../GAPS.md)\
   Find checks that still need implementation or review.
 

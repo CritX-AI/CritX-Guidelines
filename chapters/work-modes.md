@@ -28,45 +28,9 @@ AoU-6 excludes a local adversary. Treat supplied files as bounded data and refus
 
 ## Select a work profile
 
-The [policy index](../guidelines.json) defines four profiles in `critx.profile/1` format. Select one by `name@version`. An explicit selection overrides `quick@1.0.0`, the default, but cannot lower the repository's risk floors.
+The [policy index](../guidelines.json) defines four profiles in `critx.profile/1` format. Select one by `name@version`. The default is `quick@1.0.0`. Apply the highest risk floor even when you select a profile explicitly.
 
-```regen-diagram
-{
-  "format": "regen.diagram/1",
-  "id": "profile-selection",
-  "title": "Work profiles and release authority",
-  "description": "Select a default profile for the scope. Independent review applies at both higher risk floors.",
-  "root": "scope",
-  "views": [{
-    "id": "scope",
-    "title": "Profile by risk and scope",
-    "description": "Plan consequential or severe work even when the change starts with a spec. Release preparation is always severe.",
-    "size": "fit",
-    "layout": {"kind": "flowchart", "direction": "down"},
-    "nodes": [
-      {"id": "risk", "label": "Highest risk floor", "description": "Compare the profile, trusted path rules, tool effects and actual consequences.", "data": {"kind": "start"}},
-      {"id": "scope", "label": "Scope?", "description": "Use the release path for a candidate or release. Plan other work at either higher floor.", "data": {"kind": "decision"}},
-      {"id": "spec", "label": "Has a spec?", "data": {"kind": "decision"}},
-      {"id": "quick", "label": "quick@1.0.0", "description": "Run the affected checks without authoring lifecycle records.", "data": {"kind": "end"}},
-      {"id": "change", "label": "change@1.0.0", "description": "Trace the requirements to implementation and checks.", "data": {"kind": "end"}},
-      {"id": "mission", "label": "mission@1.0.0", "technical": "consequential or severe", "description": "Arrange independent plan criticism and review of the delivered change.", "data": {"kind": "end"}},
-      {"id": "prepare", "label": "release@1.0.0", "technical": "severe", "description": "Prepare the candidate with a checked argument and explicit residual risks.", "data": {"kind": "step"}},
-      {"id": "promote", "label": "Promote candidate to release", "description": "Satisfy the release column for the exact delivery, including freshness requirements.", "data": {"kind": "step"}},
-      {"id": "owner", "label": "AoU-5 owner authorization", "description": "Only the owner can authorize publication of the reviewed bytes to the named destination.", "data": {"kind": "end"}}
-    ],
-    "edges": [
-      {"id": "classify", "from": "risk", "to": "scope"},
-      {"id": "routine", "from": "scope", "to": "spec", "label": "routine"},
-      {"id": "unplanned", "from": "spec", "to": "quick", "label": "no"},
-      {"id": "specified", "from": "spec", "to": "change", "label": "yes"},
-      {"id": "plan", "from": "scope", "to": "mission", "label": "planned"},
-      {"id": "ship", "from": "scope", "to": "prepare", "label": "release"},
-      {"id": "candidate", "from": "prepare", "to": "promote"},
-      {"id": "permission", "from": "promote", "to": "owner", "label": "request"}
-    ]
-  }]
-}
-```
+![Select a work profile from the highest risk floor and scope: routine edits choose quick or change, planned work uses mission, and release preparation promotes a candidate to AoU-5 owner authorization.](../docs/profile-selection.svg)
 
 - `quick`: reversible edits such as typos or local refactors that need no spec. Run only the affected checks and author no lifecycle record.
 - `change`: feature or bug-fix work backed by a spec. Keep the spec in git, import its requirements with ReGen, run affected checks, and trace each requirement to code and verification. Add a plan for consequential, severe or owner-judged scope.

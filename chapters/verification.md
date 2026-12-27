@@ -25,53 +25,6 @@ For a deductive proof over source, connect the function's preconditions to its c
 
 For a separate model, compare the implementation and model at the production interface. Include invalid encodings, rejection behavior and state changes. Keep the Lean build (`lake build`) and axiom report with the theorem (CX-VERIFY-CLEAN). Sampled vectors support `V2` or, for systematic input classes, `V3`. Only exhaustive agreement transfers the theorem to the implementation over that domain (CX-VERIFY-TIE).
 
-## Check the execution environment and probe effects
-
-Production harnesses (CX-VERIFY-ADJACENT) and exhaustive model agreement (CX-VERIFY-TIE) connect a proof to the implementation. A proof that a controller selects the correct output can still leave the physical response time open.
-
-For a [[target-measurement|target measurement]], compare the observed environment with the one the claim requires (CX-VERIFY-TARGET). Software-in-the-loop (SIL) simulation can exercise the control logic while omitting interrupt latency. If the claim requires a hardware-in-the-loop (HIL) bench or an embedded target, a SIL result leaves that obligation open. Check the sample count, clock domain and channel scale before interpreting a timing margin.
-
-For [[instrumentation-equivalence|instrumentation equivalence]], first compare the measured and shipped binary digests (CX-VERIFY-EQUIV). If they differ, align the paired traces by stimulus and initial state. Matching final outputs can hide a fault latch that tripped and cleared between samples. Check the deadline and probe overhead separately whenever the claim limits timing.
-
-```regen-diagram
-{
-  "format": "regen.diagram/1",
-  "id": "execution-evidence",
-  "title": "Paired runs across environments",
-  "description": "Use the same stimuli for each pair. A hardware claim needs a new measurement in the required environment.",
-  "root": "pairs",
-  "views": [{
-    "id": "pairs",
-    "title": "Behavior and timing by environment",
-    "description": "Compare traces within each required environment. Moving to a bench or device requires new runs.",
-    "size": "fit",
-    "layout": {
-      "kind": "data_flow",
-      "lanes": [{"id": "baseline", "label": "Baseline"}, {"id": "common", "label": "Paired measurements"}, {"id": "probes", "label": "With probes"}],
-      "steps": [{"id": "input", "label": "Inputs"}, {"id": "build", "label": "Run"}, {"id": "sil", "label": "SIL simulation"}, {"id": "hil", "label": "HIL bench"}, {"id": "device", "label": "Embedded target"}]
-    },
-    "nodes": [
-      {"id": "corpus", "label": "Shared stimulus corpus", "description": "Pair runs by stimulus and starting state.", "group": "common", "stage": "input", "data": {"kind": "component", "role": "input"}},
-      {"id": "shipped", "label": "Uninstrumented binary", "description": "Identify the shipped artifact for this environment by digest.", "group": "baseline", "stage": "build", "data": {"kind": "component"}},
-      {"id": "instrumented", "label": "Instrumented binary", "description": "Identify the probe build and check isolation from the control loop.", "group": "probes", "stage": "build", "data": {"kind": "component"}},
-      {"id": "simulation", "label": "Compare paired traces", "technical": "sil_simulation", "description": "Simulated behavior leaves required hardware measurements open.", "group": "common", "stage": "sil", "data": {"kind": "component"}},
-      {"id": "bench", "label": "Check bench samples", "technical": "hil_bench", "description": "Compare the new trace pair and bench measurements against the planned limits.", "group": "common", "stage": "hil", "data": {"kind": "component", "role": "external"}},
-      {"id": "target", "label": "Check device budgets", "technical": "embedded_target", "description": "Use the device clock to check deadlines and probe overhead alongside behavior.", "group": "common", "stage": "device", "data": {"kind": "component", "role": "external"}}
-    ],
-    "edges": [
-      {"id": "baseline-run", "from": "corpus", "to": "shipped", "label": "stimuli"},
-      {"id": "probe-run", "from": "corpus", "to": "instrumented", "label": "stimuli"},
-      {"id": "reference", "from": "shipped", "to": "simulation", "label": "trace"},
-      {"id": "observed", "from": "instrumented", "to": "simulation", "label": "trace"},
-      {"id": "bench-run", "from": "simulation", "to": "bench", "label": "rerun"},
-      {"id": "target-run", "from": "bench", "to": "target", "label": "rerun"}
-    ]
-  }]
-}
-```
-
-The claim determines which environments need measurements. Keep the original samples and traces with the [bound evidence](assurance.md#bind-evidence-across-projects). Check [reader availability](../GAPS.md) for `critx.target-measurement/1` and `critx.instrumentation-equivalence/1` before crediting offline examination.
-
 ## Offline examination and independent replay
 
 CritX Workflow selects checks from the trusted catalog, records each attempt and stages the originals with `critx-workflow handoff`. Bind the production sources, harnesses, contracts or models, dependency locks, `proof-tools.toml`, target configuration, original reports and any replay recipe by key, length and digest in the [[inventory|inventory]] (`critx.inventory/1`). Keep the two uses of that inventory separate (CX-ADD-SEPARATION).
@@ -83,7 +36,7 @@ CritX Workflow selects checks from the trusted catalog, records each attempt and
 
 The trusted plan selects the executable, reader and comparison policy. The recipe and reports cannot grant execution authority (AoU-6). Preserve both attempts and leave any disputed result open.
 
-Check `critx-cert capabilities` for installed readers. CritX CERT 0.3.0 provides [opt-in replay](../GAPS.md) through `critx-cert repeat` with `--allow-exec` and explicit `--tool DRIVER=ABS_PATH` bindings.
+Check `critx-cert capabilities` for installed readers. CritX CERT 0.3.0 provides opt-in replay through `critx-cert repeat` with `--allow-exec` and explicit `--tool DRIVER=ABS_PATH` bindings.
 
 ## Rules
 

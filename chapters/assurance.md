@@ -16,7 +16,7 @@ Use `critx-workflow work` to select scope and `critx-workflow run` to dispatch t
 
 ### Map existing reports
 
-Select the ReGen mapping for the producer's report format in the trusted catalog. Record its version, the original and mapped digests and any omitted fields (CX-ADD-TRANSFORM). The following mapping names identify the required conversion. Check [availability](../GAPS.md) for the installed tools.
+Select the ReGen mapping for the producer's report format in the trusted catalog. Record its version, the original and mapped digests and any omitted fields (CX-ADD-TRANSFORM). The following mapping names identify the required conversion. Check the installed tools and [custom mappings](../GAPS.md) before relying on a conversion.
 
 | ReGen mapping | Compare | Unresolved evidence |
 | --- | --- | --- |
@@ -124,45 +124,9 @@ verification-levels
 
 ### Complementary methods across tiers
 
-The verification strength fixes the method for a claim. [Target measurements and instrumentation equivalence](verification.md#check-the-execution-environment-and-probe-effects) establish which observations apply to the shipped binary in its operating environment.
+The verification strength fixes the method for a claim. [Target measurements and instrumentation equivalence](platforms.md#check-the-execution-environment-and-probe-effects) establish which observations apply to the shipped binary in its operating environment.
 
-```regen-diagram
-{
-  "format": "regen.diagram/1",
-  "id": "bounded-evidence",
-  "title": "Evidence for a release claim",
-  "description": "Choose the required strength per claim. Measurements and probe checks constrain which executions the evidence covers.",
-  "root": "evidence",
-  "views": [{
-    "id": "evidence",
-    "title": "Evidence and examination",
-    "description": "CERT examines supplied records offline. The owner judges Domain Acceptance.",
-    "size": "fit",
-    "layout": {"kind": "architecture", "direction": "right"},
-    "nodes": [
-      {"id": "V1", "label": "V1 Independent review", "description": "Compare the design with the applicable rules.", "data": {"kind": "component", "role": "input"}},
-      {"id": "V2", "label": "V2 Example tests", "description": "Reconcile discovered cases with observed outcomes.", "data": {"kind": "component", "role": "input"}},
-      {"id": "V3", "label": "V3 Systematic tests", "technical": "Static analysis", "description": "Check the declared input classes and targets with tests and supporting analysis.", "data": {"kind": "component", "role": "input"}},
-      {"id": "V4", "label": "V4 Bounded model checking", "technical": "Kani, CBMC", "description": "Retain the harness bounds and evidence that the checked properties were reachable.", "data": {"kind": "component", "role": "input"}},
-      {"id": "V5", "label": "V5 Deduction or tied model", "technical": "Frama-C WP, SMT, Lean", "description": "Record the proved contract or the domain of exhaustive agreement with production code.", "data": {"kind": "component", "role": "input"}},
-      {"id": "target", "label": "Target measurements", "technical": "CX-VERIFY-TARGET", "description": "Compare the observed environment with the one the claim requires.", "data": {"kind": "component", "role": "external"}},
-      {"id": "probes", "label": "Instrumentation equivalence", "technical": "CX-VERIFY-EQUIV", "description": "Check whether the run represents the shipped binary for these stimuli.", "data": {"kind": "component", "role": "external"}},
-      {"id": "inventory", "label": "Sealed inventory", "technical": "critx.inventory/1", "description": "Identify each original by logical key, length and digest.", "focal": true, "data": {"kind": "component", "role": "store"}},
-      {"id": "cert", "label": "Offline CERT examination", "technical": "No Domain Acceptance", "description": "Report findings for the records examined. Domain Acceptance remains a human decision.", "data": {"kind": "component"}}
-    ],
-    "edges": [
-      {"id": "judgments", "from": "V1", "to": "inventory"},
-      {"id": "cases", "from": "V2", "to": "inventory"},
-      {"id": "classes", "from": "V3", "to": "inventory"},
-      {"id": "bounds", "from": "V4", "to": "inventory"},
-      {"id": "hypotheses", "from": "V5", "to": "inventory"},
-      {"id": "samples", "from": "target", "to": "inventory"},
-      {"id": "pairs", "from": "probes", "to": "inventory"},
-      {"id": "originals", "from": "inventory", "to": "cert"}
-    ]
-  }]
-}
-```
+![V1 through V5 verification methods, target measurements, and instrumentation equivalence feed a sealed inventory examined offline by CritX CERT without granting Domain Acceptance.](../docs/bounded-evidence.svg)
 
 - Pair every `V4` or `V5` proof with [native platform cells](platforms.md) and parser fuzzing or property tests that probe beyond the proof domain.
 - Check production callers against Kani or CBMC harness bounds, contract preconditions and the [domain of model agreement](verification.md#check-the-limits-of-a-proof). Exercise rejection paths and cross-language calls on the target.
