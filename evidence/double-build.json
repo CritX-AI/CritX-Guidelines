@@ -2,13 +2,13 @@
   "source_revision": {
     "policy_version": "1.3.0",
     "policy_revision": 70,
-    "assessment_sha256": "e311c3cafa12b81f7c6e55e582135165adbf05969d0c02bdc419e62fc623a78b"
+    "assessment_sha256": "fb995524e5edce7a102804cf0cdef41cbb8d7c2aa553c3b76a96718490d46851"
   },
   "tool": {
     "name": "regen",
     "version": "2.2.0",
     "commit": "v2.2.0",
-    "executable_sha256": "292c7d248cca17556af2351c297b1f54499df8e585aadd57ba96dcb7464fb968"
+    "executable_sha256": "664b78cf585360628529f1cb48bd627a9f9c537f91f050268cf9e893cc9ec65d"
   },
   "target": "aarch64-apple-darwin",
   "builds": [
@@ -17,14 +17,14 @@
       "command": "regen run --root .",
       "exit": 0,
       "files": 76,
-      "tree_sha256": "64b5e84549fe949e863a1149132960d6ea74e6bbf7edc38aaf260df9be008fd7"
+      "tree_sha256": "6493bf8f3beee3fd671264d2587f023801958a6ee79f1e4da2db1fa5491ee161"
     },
     {
       "source": "fresh copy of the originals bound in evidence/assessment.json",
       "command": "regen run --root .",
       "exit": 0,
       "files": 76,
-      "tree_sha256": "64b5e84549fe949e863a1149132960d6ea74e6bbf7edc38aaf260df9be008fd7"
+      "tree_sha256": "6493bf8f3beee3fd671264d2587f023801958a6ee79f1e4da2db1fa5491ee161"
     }
   ],
   "comparison": {
@@ -65,19 +65,19 @@
       "sha256": "bb3343f6ed1421e337c1817ff0c3b5a89f374e4847e39578a6bac590290ee207"
     },
     {
-      "byte_len": 13139,
+      "byte_len": 13442,
       "key": "assets/libraries/guidelines-shell/scripts/guide.js",
-      "sha256": "06e34ba4ca48a0a6201d4e962b8d0acf482661864b6fb4c69fe153d1b43e7530"
+      "sha256": "77870e074e085e30e0220ea1c70949e0d17fc90071c31b29c58ebf5e21cb5943"
     },
     {
-      "byte_len": 45286,
+      "byte_len": 46633,
       "key": "assets/libraries/guidelines-shell/scss/guide.css",
-      "sha256": "15b66b374813370ad87b7f2f3836cdb1f473f8f170bd03ad7471fcc7029ccb4e"
+      "sha256": "e12e89ac187f49f6ef11c118d693487fb9c20162bf2e8f1d42272ccd27be3555"
     },
     {
-      "byte_len": 50551,
+      "byte_len": 51503,
       "key": "assets/regen-diagram.css",
-      "sha256": "18f5ac5e34fd922a74fb04578d6fd69b4fd62e568759acf1f49416ef01001e73"
+      "sha256": "fbb1f63b0ed98183b2907cc0c8911ce4c60986ac6d58ca9f0123f69193d7fb1c"
     },
     {
       "byte_len": 120372,
@@ -85,9 +85,9 @@
       "sha256": "50408a86a903f3979b6a0ce202c1db155e6a5243b51e91f0d23f3a75a5521ee8"
     },
     {
-      "byte_len": 183042,
-      "key": "assets/regen-search-25238be8c08fb58ca31cee94a1c802005ddadf1b3bb198ccd4f4bc9ef534de48.js",
-      "sha256": "25238be8c08fb58ca31cee94a1c802005ddadf1b3bb198ccd4f4bc9ef534de48"
+      "byte_len": 182074,
+      "key": "assets/regen-search-a76c5af49353685ace77c3cdcd6808b4d51d6ff5aec562b229109653a171a478.js",
+      "sha256": "a76c5af49353685ace77c3cdcd6808b4d51d6ff5aec562b229109653a171a478"
     },
     {
       "byte_len": 12104,
@@ -115,9 +115,9 @@
       "sha256": "81321c4910fc685a2f82fcc9a758ab972a8a14f07b7f688bc24f3ded2c547989"
     },
     {
-      "byte_len": 77560,
+      "byte_len": 77842,
       "key": "assets/regen-viewport.js",
-      "sha256": "31fd051d3db8263e1fa68eaa8d134ed8da8b45bac09401758b068952cc7ce57a"
+      "sha256": "184c97a8cbb3cf1c209aed5e8d2ba352faac887ec07e3d9dc602ac4db5693960"
     },
     {
       "byte_len": 4694,
@@ -165,9 +165,9 @@
       "sha256": "764f51375f6b69a141335a591ff5d3b0b9be5535df97c2f574693838420fbbbc"
     },
     {
-      "byte_len": 4159,
+      "byte_len": 3189,
       "key": "assets/source/chapters/index.md.txt",
-      "sha256": "b99c53fa47e04a03bccad09db32791e17421bdd65ad358d9ffb22321c8f50478"
+      "sha256": "0d76ff4ba95153c0703c1fc06e6cc625b4903bd228ef51b40e6aae46a1d90f9a"
     },
     {
       "byte_len": 6488,
@@ -315,9 +315,9 @@
       "sha256": "45e447a032a22a2f5988457d9eef2cf23a4a002d1093082c8b309db2e8ba4e1d"
     },
     {
-      "byte_len": 124630,
+      "byte_len": 125278,
       "key": "assurance/index.html",
-      "sha256": "ee5549dfd93a488bc8f471de3aec2bd90af2f752a95d0b00f7c8089de02eb4de"
+      "sha256": "d817c84e5a25ecc2cf0390d65a335117f79ea4aca5b94744544437cb882b5f08"
     },
     {
       "byte_len": 25351,
@@ -360,9 +360,9 @@
       "sha256": "103f76f42f3acdba1c927c5363b097ef307f0045d40d75b1f5bcf64e7af2cef6"
     },
     {
-      "byte_len": 18445,
+      "byte_len": 19112,
       "key": "index.html",
-      "sha256": "e08ef61ff1786d351013a14b95e37ea2d22148c7faab7e6ee9d4b93ae0db5971"
+      "sha256": "242a8b765dede26917a39fa53409673df887452db9debe3a371649e49294c12f"
     },
     {
       "byte_len": 22804,
