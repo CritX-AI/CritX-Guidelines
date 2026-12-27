@@ -36,7 +36,7 @@ Use the [strength records](verification.json) to select evidence for each claim.
 ### Overview
 
 - [Overview](chapters/index.md). Find the policy sources and see how ReGen and CritX CERT use them.
-- [Engineering culture](chapters/culture.md). Translate Foundation's [design philosophy](https://critx.ai/foundation/) and [core values](https://critx.ai/foundation/values/) into explicit assumptions, accountable judgment, and proportionate rigor.
+- [Core values and engineering culture](chapters/culture.md). Apply integrity, respect, discernment, and balance to interface design, AI delegation, and collaborative review.
 - [Use case and design goals](chapters/use-case.md). Check whether the guidelines fit your software. They assume a trusted local account and toolchain and exclude shared multi-user services, concurrent writers to one working tree, live cross-device sync, and local adversaries.
 - [Work modes and default tailoring](chapters/work-modes.md). Pick the right profile, checks, and planning rigor for anything from a typo to a combined release.
 - [Glossary](chapters/glossary.md). Look up definitions from the [glossary records](glossary.json).
@@ -52,7 +52,7 @@ Use the [strength records](verification.json) to select evidence for each claim.
 ### Verification
 
 - [Assurance and verification strategy](chapters/assurance.md). Connect each release claim to bound evidence and state what remains untested.
-- [Assurance-driven design](chapters/assurance-driven-design.md). Tailor and enforce the `CX-ADD-*` gates from falsifiable claim to offline `critx.add-bundle/1` examination alongside Foundation's [Core and values](https://critx.ai/foundation/assurance-driven-design/).
+- [Assurance-driven design](chapters/assurance-driven-design.md). Apply [Foundation's design model](https://critx.ai/foundation/assurance-driven-design/) and the `CX-ADD-*` rules to challenge a claim and examine the handoff offline.
 - [Formal verification](chapters/verification.md). Select a proof method, check target measurements and probe effects, and distinguish offline receipt examination from independent replay.
 - [Cross-platform code and testing](chapters/platforms.md). Check the supported target matrix and the native suites each target requires.
 - [Check gaps](GAPS.md). Find checks that still need implementation or review.
@@ -78,7 +78,9 @@ For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest
 
 ## Policy revision
 
-Policy `1.3.0` (source revision 69) adds [target measurement and instrumentation equivalence](chapters/verification.md#check-the-execution-environment-and-probe-effects) to the verification rules for C, C++ and Rust. CX-VERIFY-TARGET limits measurement claims to the observed environment. CX-VERIFY-EQUIV governs when an instrumented run can support a claim about the shipped binary.
+Policy `1.3.0` (source revision 70) brings the [four core values and engineering culture](chapters/culture.md) together. It clarifies when [CLI-only replay](chapters/verification.md#offline-examination-and-independent-replay) can run producers (CX-PLAT-NOSHELL, CX-RUST-PARITY) and which [reviews a candidate or release requires](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) (CX-ADD-BUNDLE-GATE).
+
+The [verification rules for C, C++ and Rust](chapters/verification.md#check-the-execution-environment-and-probe-effects) cover target measurement and instrumentation equivalence. CX-VERIFY-TARGET limits measurement claims to the observed environment. CX-VERIFY-EQUIV governs when an instrumented run can support a claim about the shipped binary.
 
 Under [assurance-driven design](chapters/assurance-driven-design.md) (G13), identify an observation that would overturn the design before consequential or severe implementation. Use ReGen to keep projections tied to their sources, CritX Workflow to coordinate checks and CritX CERT to examine frozen evidence offline.
 
@@ -94,12 +96,12 @@ Owner resolutions live in [decision records](decisions.json); every new policy r
 
 ## Build from source
 
-Use a [ReGen](https://github.com/CritX-AI/ReGen) source checkout at `../regen` with the tag `v2.2.0`. The build requires Rust 1.100.1 and Cargo's bin directory on `PATH`.
+Use a [ReGen](https://github.com/CritX-AI/ReGen) 2.2.0 source checkout at `../ReGen`. The build accepts a full reviewed commit in `REGEN_COMMIT` for pre-publication builds and defaults to the tag `v2.2.0`. It requires Rust 1.100.1 and Cargo's bin directory on `PATH`.
 
 ```sh
 rustup toolchain install 1.100.1 --profile minimal
-git -C ../regen checkout --detach v2.2.0
-cargo +1.100.1 install --locked --path ../regen/crates/regen-cli
+git -C ../ReGen checkout --detach "${REGEN_COMMIT:-v2.2.0}"
+cargo +1.100.1 install --locked --path ../ReGen/crates/regen-cli
 ```
 
 Build the guide from the repository root:
@@ -151,7 +153,7 @@ Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) ch
 cargo build --locked --offline -p critx-workflow --no-default-features --features guidelines-evidence --bin critx-guidelines-evidence
 ```
 
-Add the directory containing the built command to `PATH`. From the Guidelines checkout, set `REVISION` to the reviewed commit. Leave the preceding case, inventory, assessment and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to absolute executable paths. Supply their expected SHA-256 digests from the trusted build records. Use the exact [ReGen tag](#build-from-source) (`REGEN_COMMIT=v2.2.0`) or its full commit (`REGEN_COMMIT=$(git -C ../regen rev-parse v2.2.0^{commit})`).
+Add the directory containing the built command to `PATH`. From the Guidelines checkout, set `REVISION` to the reviewed commit. Leave the preceding case, inventory, assessment and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to absolute executable paths. Supply their expected SHA-256 digests from the trusted build records. Set `REGEN_COMMIT` to the full [ReGen build](#build-from-source) commit or the exact tag (`v2.2.0`) for a tagged build.
 
 ```bash
 set -eo pipefail

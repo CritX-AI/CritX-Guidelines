@@ -18,8 +18,8 @@ The [release policy](../policies/release.md) governs these guidelines as well; a
 
 - [Overview](index.md)\
   Find the policy sources and see how ReGen and CritX CERT use them.
-- [Engineering culture](culture.md)\
-  Translate Foundation's [design philosophy](https://critx.ai/foundation/) and [core values](https://critx.ai/foundation/values/) into interface restraint, multimodal clarity, AI boundaries, and collaborative review.
+- [Core values and engineering culture](culture.md)\
+  Apply integrity, respect, discernment, and balance to interface design, AI delegation, and collaborative review.
 - [Use case and design goals](use-case.md)\
   Check the single-user scope, [roles](use-case.md#roles) and assumptions of use.
 - [Work modes and default tailoring](work-modes.md)\

@@ -1,7 +1,7 @@
 {
   "ids": {
     "definitions": {
-      "decisions.json#/decisions": 14,
+      "decisions.json#/decisions": 15,
       "glossary.json#/domains": 6,
       "glossary.json#/entries": 45,
       "goals.json#/assumptions_of_use": 6,
@@ -20,24 +20,24 @@
       "verification.json#/levels": 5
     },
     "source_sha256": {
-      "decisions.json": "92b458a534d064e97309c8c30e945d06dbe5be02073b0015388bfb94fb252e91",
+      "decisions.json": "86666fe1b0b22c2a18dd59e9043e430562884714d36dbebc06a2f615628e8f7c",
       "glossary.json": "829451e3fa708b359ba113fd440af5fd5ea58c30a093844f395ee53d6c7e3764",
       "goals.json": "4ded0128eb2d690c16d23d1932385ec057e2684c3579e20dd5e52ff8fe16445a",
       "justifications.json": "337696ec5170b827ded6b2af5911d0d745b62a2abf1d24cf6fa98908dc0a0b2c",
-      "rules/add.json": "8f0b94e0fd04138ecfc1a00699d0169ec741a58f3cf16230049ea312250fcca2",
+      "rules/add.json": "affcf86e6b2fa9b9fa45ac14f40ca0ca1facc2643c779ec0c198bd0d87a01338",
       "rules/configuration.json": "11da8c1368cd11fb4d537bc16d81291e1f990598c339a7f69213feb754ffaf29",
       "rules/doc.json": "2a30544dd53f7bbd413da378d3fd4b79a8c3f1ef851ea7371bd3785a4e1d0147",
-      "rules/platform.json": "2bcf0a09db7a4d72ecec13be77a160101cc62668521bc547dc23dbb5b76ff2bd",
-      "rules/rust.json": "24b693c6a3380057562396461939ae20ae329595d88a48e35a9b11d7eb09e266",
+      "rules/platform.json": "cee3d5f9a33f389ecac3a8ec978036bcbcb6f3215855d86b53df85eb30638a1d",
+      "rules/rust.json": "fbc8580785ca64179562df2a59b6892bf231f6d0a31eb28f01c931a9cec0d393",
       "rules/scripting.json": "30ead31b11d681100bb49c2dc2bea71865053d4e439bde76a37f050832b6f018",
       "rules/test.json": "541154fd4a856a4468a45c32c8f6c5cd2a49ea43374a67a80e13200a2cec7bb0",
       "rules/trace.json": "0e297e8ab4ea21021e36f0bd632bf5818e1470416a05b92be96138f45728879a",
       "rules/verify.json": "66a325407c54c822932a02ce9573e25e30d66db7d3d5a586a4b67186ef3725c8",
       "verification.json": "4d835e603ff9c8b2b9b08f11147fdf00c4d9d5506d306caf91a021b202fc7acd"
     },
-    "unique": 187
+    "unique": 188
   },
-  "index_sha256": "786288d8095393c75fa803dc330d4446dab687e07c1ee85084e90cc8580b8754",
+  "index_sha256": "619205c544ed727bae2c5692b80a483343b170b4ae159aab0bdfe9d994e5b3b5",
   "policy": {
     "added_criteria": [
       "prefix-add"

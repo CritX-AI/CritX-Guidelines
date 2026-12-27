@@ -77,11 +77,11 @@
       "id": "CX-PLAT-NOSHELL",
       "title": "Only the dispatcher launches tools",
       "level": "must",
-      "statement": "Never shell out from model or reader libraries. Product dispatchers resolve tools from trusted configuration, invoke executables by absolute path, and pass a constructed environment; CERT examines supplied bytes and executes nothing.",
+      "statement": "Never shell out from model or reader libraries. Product dispatchers resolve tools from trusted configuration, invoke executables by absolute path and pass a constructed environment. Offline CERT examination, readers, library APIs and MCP servers must never run producers. Only the CERT CLI may replay a verification recipe, with explicit opt-in via `critx-cert repeat --allow-exec --tool DRIVER=ABS_PATH`. Run the selected tool on an isolated copy of the verified inputs and leave saved evidence unchanged.",
       "checked_by": [
-        {"kind": "review", "by": "Review"}
+        {"kind": "review", "by": "Review of dispatcher entry points, trusted tool selection, CLI-only replay isolation and preservation of saved evidence"}
       ],
-      "rationale": "Testing and execution belong in the caller; subject data cannot choose an executable or produce a side effect in a read-only examination.",
+      "rationale": "Supplied data cannot authorize execution or choose an executable. A separate replay preserves the original observation for comparison.",
       "serves": ["G1"],
       "since": "1.0.0"
     }

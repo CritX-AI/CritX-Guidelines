@@ -6,8 +6,8 @@
     "subject": "The CritX development guidelines, version 1.3.0, as bound by cert-input.json",
     "root_goal": "G1",
     "revision": {
-      "number": 116,
-      "predecessor_sha256": "sha256:58fdfc07eed136f494017d20d95dfe08dd9b4f51241deb251c14e73db7f6645b"
+      "number": 119,
+      "predecessor_sha256": "sha256:9edf68bc43991c390c6711daa1f08bae7080e4218c36ce0d093d6b21671d9f94"
     },
     "modules": []
   },
@@ -95,13 +95,13 @@
     {
       "id": "Sn6",
       "kind": "solution",
-      "statement": "The policy 1.3.0 index at source revision 69 names the Microsoft commit, text digest, source and notice. It lists goals.json, rules/add.json, rules/verify.json, verification.json, glossary.json and the chapters on culture, work modes, assurance, assurance-driven design and verification.",
+      "statement": "The policy 1.3.0 index at source revision 70 names the Microsoft commit, text digest, source and notice. It lists goals.json, rules/add.json, rules/verify.json, verification.json, glossary.json and the chapters on culture, work modes, assurance, assurance-driven design and verification.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "guidelines.json",
-        "sha256": "sha256:786288d8095393c75fa803dc330d4446dab687e07c1ee85084e90cc8580b8754",
+        "sha256": "sha256:619205c544ed727bae2c5692b80a483343b170b4ae159aab0bdfe9d994e5b3b5",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -155,13 +155,13 @@
     {
       "id": "Sn7",
       "kind": "solution",
-      "statement": "The offline check for policy 1.3.0 matches the local Microsoft text and commit to the frozen 1.2.0 pins, resolves all 25 cited anchors and matches the Microsoft MIT license bytes. G2 covers only these local checks. The receipt reports 187 distinct definition IDs across the policy and glossary.",
+      "statement": "The offline check for policy 1.3.0 matches the local Microsoft text and commit to the frozen 1.2.0 pins, resolves all 25 cited anchors and matches the Microsoft MIT license bytes. G2 covers only these local checks. The receipt reports 188 distinct definition IDs across the policy and glossary.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:5c59f3a3bd8e5f8b170c6898c53679b33983248d5c84ecaca91a9edb06fdd514",
+        "sha256": "sha256:8f86786e09f9e650b2486f1ccd5db51b50b43b39e279768cb38c4718ce365d8c",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -177,7 +177,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:5c59f3a3bd8e5f8b170c6898c53679b33983248d5c84ecaca91a9edb06fdd514",
+        "sha256": "sha256:8f86786e09f9e650b2486f1ccd5db51b50b43b39e279768cb38c4718ce365d8c",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -193,7 +193,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:d37b1169ce978e2d0c0282a53a9dbd0c00d9a5d42f99918ab17a27ee98572c20",
+        "sha256": "sha256:99790447acdbcc8357bc80a5b4bc0d581e3a6a0965404f6710dc07bdad57ac86",
         "kind": "observed",
         "dimension": "schema_validated",
         "class": "technical_check",
@@ -209,7 +209,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:d37b1169ce978e2d0c0282a53a9dbd0c00d9a5d42f99918ab17a27ee98572c20",
+        "sha256": "sha256:99790447acdbcc8357bc80a5b4bc0d581e3a6a0965404f6710dc07bdad57ac86",
         "kind": "observed",
         "dimension": "evidence_linked",
         "class": "technical_check",
@@ -225,7 +225,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/double-build.json",
-        "sha256": "sha256:cea3639134a07110d1649776cee10c0fe7dc5ae5077e7afe85df6197d67882c7",
+        "sha256": "sha256:f01a3e7294711a12cce5dcc5168fcf6cc804175ccd5d7919474921496473fd7b",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -235,7 +235,7 @@
     {
       "id": "G6",
       "kind": "goal",
-      "statement": "Source revision 69 indexes the design goals, assurance-driven design and verification rules, verification levels, activities, glossary and related chapters. The offline source receipt binds the index and record files by SHA-256 and reports 187 distinct definition IDs, including 13 goals, 6 add-family rules, 12 verification rules, 5 strength levels, 16 verification activities and 45 glossary entries.",
+      "statement": "Source revision 70 indexes the design goals, assurance-driven design and verification rules, verification levels, activities, glossary and related chapters. The offline source receipt binds the index and record files by SHA-256 and reports 188 distinct definition IDs, including 13 goals, 6 add-family rules, 12 verification rules, 5 strength levels, 16 verification activities and 45 glossary entries.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,

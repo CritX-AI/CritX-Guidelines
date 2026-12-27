@@ -70,7 +70,7 @@
       "id": "CX-ADD-BUNDLE-GATE",
       "title": "Gate candidates and releases on the examined handoff",
       "level": "must",
-      "statement": "For each candidate and release, bind the `critx.add-bundle/1` handoff in a flat `critx.inventory/1` with `critx-guidelines.lock`, the GSN argument, the fresh repository graph, requirement trace counts, transformation and infrastructure bindings, and review records. Require offline CritX CERT validation before the decision. Keep `domain_acceptance` and `release_authorized` false pending human Domain Acceptance and separate owner authorization under AoU-5, respectively.",
+      "statement": "A resolved GSN counter-goal can satisfy the standalone design challenge (`design_only`) with zero review records. For each candidate and release, bind the `critx.add-bundle/1` handoff in a flat `critx.inventory/1` with `critx-guidelines.lock`, the GSN argument, the fresh repository graph, requirement trace counts, transformation and infrastructure bindings, and review records. Require witnessed, unit-bound records of independent pre-dispatch plan criticism and independent review of the delivered bytes for every unit in scope, with no open blockers. Require offline CritX CERT validation before the decision. Keep `domain_acceptance` and `release_authorized` false pending human Domain Acceptance and separate owner authorization under AoU-5, respectively.",
       "checked_by": [
         {"kind": "tool", "by": "critx-workflow add bundle and critx-cert verify --reader critx.add-bundle/1"}
       ],

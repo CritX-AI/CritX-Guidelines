@@ -93,6 +93,12 @@
       "state": "closed",
       "decision": "Authorization for a batch of release operations",
       "resolution": "Owner, 2026-12-01: “consent shall definitely be deliverable in batches, requesting consent individually for multiple operations in succession is just bad UX that leads to circumvention rather than best practices.” One acknowledgment names the operations it covers. An operation outside that batch waits."
+    },
+    {
+      "id": "D-OPEN-15",
+      "state": "closed",
+      "decision": "Core values and the boundary between examination and execution",
+      "resolution": "These guidelines define the four core values alongside engineering culture in `chapters/culture.md`. Offline CERT examination never runs producers. Opt-in replay through `critx-cert repeat` preserves the saved evidence and is a listed CLI-only exclusion from MCP parity (CX-PLAT-NOSHELL, CX-RUST-PARITY)."
     }
   ],
   "history": [
@@ -549,6 +555,30 @@
         {"id": "skills/critx-guidelines/references/lookup.md", "by": ["route measurement and equivalence questions to the verification family"]},
         {"id": "README.md", "by": ["link the new rules and identify source revision 69"]},
         {"id": "evidence/source-verification.json", "by": ["refresh the offline source receipt for revision 69"]}
+      ]
+    },
+    {
+      "revision": 70,
+      "summary": "Consolidate the four core values and engineering culture in Guidelines. Separate opt-in CLI replay from offline examination and distinguish a standalone design challenge from candidate and release reviews. Repair joint-case links and archive CI evidence for the selected sibling commits.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["advance the source revision within policy 1.3.0"]},
+        {"id": "D-OPEN-15", "by": ["record the home of the core values and the offline-examination versus CLI-replay execution boundary"]},
+        {"id": "decisions.json", "by": ["record the decision and the causes of revision 70"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["index D-OPEN-15"]},
+        {"id": "chapters/culture.md", "by": ["D-OPEN-15"]},
+        {"id": "chapters/index.md", "by": ["link directly to the four core values"]},
+        {"id": "NOTICE.md", "by": ["credit Jan Toennemann and identify the MIT license for the adapted values"]},
+        {"id": "README.md", "by": ["link the values and revised rules", "match the case and revision of the ReGen build source"]},
+        {"id": "CX-PLAT-NOSHELL", "by": ["D-OPEN-15"]},
+        {"id": "rules/platform.json", "by": ["confine producer execution to isolated opt-in CLI replay in CERT"]},
+        {"id": "CX-RUST-PARITY", "by": ["D-OPEN-15"]},
+        {"id": "rules/rust.json", "by": ["align the parity requirement with the operation inventory and listed CLI-only exclusions"]},
+        {"id": "CX-ADD-BUNDLE-GATE", "by": ["distinguish design-only challenges from witnessed reviews for each unit"]},
+        {"id": "rules/add.json", "by": ["require plan and delivery review coverage without open blockers for candidates and releases"]},
+        {"id": "chapters/assurance-driven-design.md", "by": ["link the core values", "explain the scope of each review under CX-ADD-BUNDLE-GATE"]},
+        {"id": "docs/guide-pages.json", "by": ["name the combined culture chapter", "link the use case to G1 and release policy to AddPolicy in the joint case"]},
+        {"id": ".github/workflows/ci.yml", "by": ["use the case-sensitive ReGen path and verify sibling commits before installation", "archive the policy, inventory, evidence and offline CERT reports per hosted target"]},
+        {"id": "GAPS.md", "by": ["distinguish the hosted workflow's archived outputs from observed CI results"]}
       ]
     }
   ]

@@ -11,9 +11,9 @@
       "sha256": "fae2d3a2e4722287df70ec9811edffc0f676265cdd7c0b124cdc2353b7260cec"
     },
     {
-      "byte_len": 8007,
+      "byte_len": 10380,
       "key": ".github/workflows/ci.yml",
-      "sha256": "d9f000cd2e1e2aeb537d1b330ff594d1aeefb886b48bd68a8463e55f423151e2"
+      "sha256": "b0749901e23397fa72846704150b96071efed97ae5905ee8a909014a79243d14"
     },
     {
       "byte_len": 111,
@@ -26,9 +26,9 @@
       "sha256": "05e5d56ef50870160e3a41e918a2fcb6f5b4e3fea82c77f5f1935eeb2fd03cf9"
     },
     {
-      "byte_len": 11087,
+      "byte_len": 11197,
       "key": "GAPS.md",
-      "sha256": "3efa5584aaa22fc4fa765a3acc5bae81d51d36d16967f2af8cd73658a36f2e02"
+      "sha256": "b7eef869c13a2f0c402f28ff7939e6c6020f6caaf1c422228c4a2d2838574f4f"
     },
     {
       "byte_len": 1085,
@@ -36,19 +36,19 @@
       "sha256": "facb0b1b799fa4a5e71c3715e80f3637c242ff827dac29232a89ed58c06282f9"
     },
     {
-      "byte_len": 420,
+      "byte_len": 647,
       "key": "NOTICE.md",
-      "sha256": "8f424e69fc5abe303d11e0f338ce6ca55546f038b1f7146f15d1adf19f944ce8"
+      "sha256": "7c94689fcca698ee7e78e7d8c5494cf2165eb8fc1b21ecc1cb06cefa4a4cfee5"
     },
     {
-      "byte_len": 20440,
+      "byte_len": 20800,
       "key": "README.md",
-      "sha256": "0d834c036545976c1d87bc74ef15ee637ae40e31b45b95ea2a6746b2d784f4f7"
+      "sha256": "6de1ab4f08922de2309515d25e6f3c5260c6981c08e76e70a8509f3e6fa9d773"
     },
     {
       "byte_len": 13941,
       "key": "assurance-case.json",
-      "sha256": "ada068a1b05bcfd470b971702e4fd1c3e869e16c67c307b47211141da15fd4a7"
+      "sha256": "f9e2b2db36b5c502a5ffea767f1632303c0ec801f523b0aad7aee9d21110e333"
     },
     {
       "byte_len": 4368,
@@ -61,9 +61,9 @@
       "sha256": "7a5786360427b37bf81ad2d2b1dfb0e4731a2b81bd29ab5c0acff2b174188e96"
     },
     {
-      "byte_len": 6970,
+      "byte_len": 7557,
       "key": "chapters/assurance-driven-design.md",
-      "sha256": "92e2c521d62e95d38a7bc42d47e41b57adb8f155f9d25f782c8a946ca5b19a42"
+      "sha256": "2bff104dc81e6fbd5c849126fe2450f6041504c30df3f51098cc5d453e6a1e65"
     },
     {
       "byte_len": 19379,
@@ -76,9 +76,9 @@
       "sha256": "92a5c98d2c645e7495aa204c54a298a15500900e0ea8f125aac7c46f1798e681"
     },
     {
-      "byte_len": 4425,
+      "byte_len": 5293,
       "key": "chapters/culture.md",
-      "sha256": "5a5e3b4e5c87170aa8f9bf79d92e573e2dfbf8c9da47e2f19477911441a0c0f4"
+      "sha256": "0bff1bf2941f849d3a85f01d04d92d777e51833db13169dea7d5e80c629c99d7"
     },
     {
       "byte_len": 6266,
@@ -101,9 +101,9 @@
       "sha256": "764f51375f6b69a141335a591ff5d3b0b9be5535df97c2f574693838420fbbbc"
     },
     {
-      "byte_len": 4182,
+      "byte_len": 4096,
       "key": "chapters/index.md",
-      "sha256": "7a46027ee9d5aca02b889fb301fab40cd52097c7b60dfe48d19aa4d7313a7e23"
+      "sha256": "3057e51a34683bc345a6f7a4a5dc9f2d20c1ac6bb89649c928745e6c1eaa9566"
     },
     {
       "byte_len": 6488,
@@ -161,9 +161,9 @@
       "sha256": "e1116ce4ff568f0d98505a4a8be9a38015ef18e23de88d91829a7b61f51b0af3"
     },
     {
-      "byte_len": 43872,
+      "byte_len": 46792,
       "key": "decisions.json",
-      "sha256": "92b458a534d064e97309c8c30e945d06dbe5be02073b0015388bfb94fb252e91"
+      "sha256": "86666fe1b0b22c2a18dd59e9043e430562884714d36dbebc06a2f615628e8f7c"
     },
     {
       "byte_len": 2282,
@@ -176,9 +176,9 @@
       "sha256": "5ddedfb60ca8cd0f9f391d1715d40b416caca5789365e5172f51c5d7924b66b5"
     },
     {
-      "byte_len": 6971,
+      "byte_len": 6970,
       "key": "docs/guide-pages.json",
-      "sha256": "9062c0c4392dace9284d09cff23ce1d209796f8834f0bbbc8f4d3b8aa4d80b23"
+      "sha256": "7c81b7a46c66f21fad5a071ee737a2174f04c9136a5c2305407337891a9d0906"
     },
     {
       "byte_len": 412,
@@ -206,19 +206,19 @@
       "sha256": "5d18674c039b824dd4c67c8dc3bce7f430a2386fd81ee2842795eea328d07059"
     },
     {
-      "byte_len": 166177,
+      "byte_len": 166422,
       "key": "evidence/assessment.json",
-      "sha256": "d37b1169ce978e2d0c0282a53a9dbd0c00d9a5d42f99918ab17a27ee98572c20"
+      "sha256": "99790447acdbcc8357bc80a5b4bc0d581e3a6a0965404f6710dc07bdad57ac86"
     },
     {
       "byte_len": 13308,
       "key": "evidence/double-build.json",
-      "sha256": "cea3639134a07110d1649776cee10c0fe7dc5ae5077e7afe85df6197d67882c7"
+      "sha256": "f01a3e7294711a12cce5dcc5168fcf6cc804175ccd5d7919474921496473fd7b"
     },
     {
       "byte_len": 5332,
       "key": "evidence/source-verification.json",
-      "sha256": "5c59f3a3bd8e5f8b170c6898c53679b33983248d5c84ecaca91a9edb06fdd514"
+      "sha256": "8f86786e09f9e650b2486f1ccd5db51b50b43b39e279768cb38c4718ce365d8c"
     },
     {
       "byte_len": 22009,
@@ -233,7 +233,7 @@
     {
       "byte_len": 2633,
       "key": "guidelines.json",
-      "sha256": "786288d8095393c75fa803dc330d4446dab687e07c1ee85084e90cc8580b8754"
+      "sha256": "619205c544ed727bae2c5692b80a483343b170b4ae159aab0bdfe9d994e5b3b5"
     },
     {
       "byte_len": 2170,
@@ -381,9 +381,9 @@
       "sha256": "d28bb9f0511eb9397d9bec629d5941ad93a6cf34a809377f431bf9c98708d1a1"
     },
     {
-      "byte_len": 5810,
+      "byte_len": 6099,
       "key": "rules/add.json",
-      "sha256": "8f0b94e0fd04138ecfc1a00699d0169ec741a58f3cf16230049ea312250fcca2"
+      "sha256": "affcf86e6b2fa9b9fa45ac14f40ca0ca1facc2643c779ec0c198bd0d87a01338"
     },
     {
       "byte_len": 7079,
@@ -396,14 +396,14 @@
       "sha256": "2a30544dd53f7bbd413da378d3fd4b79a8c3f1ef851ea7371bd3785a4e1d0147"
     },
     {
-      "byte_len": 5065,
+      "byte_len": 5448,
       "key": "rules/platform.json",
-      "sha256": "2bcf0a09db7a4d72ecec13be77a160101cc62668521bc547dc23dbb5b76ff2bd"
+      "sha256": "cee3d5f9a33f389ecac3a8ec978036bcbcb6f3215855d86b53df85eb30638a1d"
     },
     {
-      "byte_len": 15536,
+      "byte_len": 15801,
       "key": "rules/rust.json",
-      "sha256": "24b693c6a3380057562396461939ae20ae329595d88a48e35a9b11d7eb09e266"
+      "sha256": "fbc8580785ca64179562df2a59b6892bf231f6d0a31eb28f01c931a9cec0d393"
     },
     {
       "byte_len": 4851,
@@ -483,7 +483,7 @@
     {
       "byte_len": 5124,
       "key": "skills/critx-guidelines/references/lookup.md",
-      "sha256": "55aea9abfd157fe0704db4972589863811623b104e6f8ba4bdf5f3aed8a056a0"
+      "sha256": "eeae5bc03e4ae937a78529949674a60612a50e735bbc92ce37ebd79753b42678"
     },
     {
       "byte_len": 1074,

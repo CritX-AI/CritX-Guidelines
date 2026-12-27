@@ -2,7 +2,7 @@
 
 Before changing a safety or security property, state what would disprove it. If a check contradicts an assumption, revise the design or narrow the claim and rerun the affected checks.
 
-[CritX Foundation](https://critx.ai/foundation/) defines the [core values](https://critx.ai/foundation/values/) and [assurance-driven design model](https://critx.ai/foundation/assurance-driven-design/). The `CX-ADD-*` rules apply that model to a repository and its [handoff protocol](https://critx.ai/foundation/assurance-driven-design/#03-enforce-non-self-authorizing-handoffs-in-foundation).
+[Core values and engineering culture](culture.md) explains how we weigh evidence and give technical criticism. The `CX-ADD-*` rules apply [CritX Foundation's assurance-driven design model](https://critx.ai/foundation/assurance-driven-design/) and [handoff protocol](https://critx.ai/foundation/assurance-driven-design/#03-enforce-non-self-authorizing-handoffs-in-foundation) to work in a repository.
 
 ```regen-diagram
 {
@@ -56,6 +56,10 @@ The [work profile and risk floor](work-modes.md#classify-the-change) determine w
 | `release` | Apply the mission checks and examine the frozen handoff for both candidate and release. Use the [activity table](assurance.md#activities-by-release-type) to distinguish their obligations. |
 
 ## Enforcing the repository handoff
+
+For a standalone design argument (`design_only`), check how the argument answers the objection. A resolved GSN counter-goal can satisfy this challenge check with zero review records.
+
+For a candidate, trace the required units from the candidate goals and any deferrals. For a release, cover all shipped claims. Each unit needs witnessed records of independent criticism of the exact plan revision before dispatch and independent review of the delivered bytes. A counter-goal cannot replace either record. Missing coverage or an open blocker prevents handoff (CX-ADD-BUNDLE-GATE).
 
 Check [reader and tool availability](../GAPS.md) before relying on a result. Keep production, orchestration and examination separate (CX-ADD-SEPARATION).
 
