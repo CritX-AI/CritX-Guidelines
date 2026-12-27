@@ -17,49 +17,49 @@ The [release policy](../policies/release.md) governs these guidelines as well; a
 ### Overview
 
 - [Overview](index.md)\
-  Find the policy sources and see how ReGen and CritX CERT use them.
+  Find the policy records behind the guide.
 - [Core values and engineering culture](culture.md)\
-  Apply integrity, respect, discernment, and balance to interface design, AI delegation, and collaborative review.
+  Apply the four values to design and review.
 - [Use case and design goals](use-case.md)\
-  Check the single-user scope, [roles](use-case.md#roles) and assumptions of use.
+  Check the [roles](use-case.md#roles) and assumptions of use.
 - [Work modes and default tailoring](work-modes.md)\
-  Pick a work profile, write a checkable spec when needed, and separate verification, acceptance, and release authority.
+  Choose a work profile for your change.
 - [Glossary](glossary.md)\
   Look up the terms used in the guide.
 
 ### Implementation
 
 - [Design documentation and traceability](documentation.md)\
-  Keep design knowledge well structured, tag traces, and check for drift.
+  Trace requirements to code and tests.
 - [Rust guidelines](rust.md)\
-  Use Rust for shipped behavior and apply the [baseline and adaptation](rust.md#baseline-and-adaptation), CritX rules, and workspace lints.
+  See how [CritX adapts Microsoft's rules](rust.md#baseline-and-adaptation).
 - [Scripting guidelines](scripting.md)\
-  Use Python or TypeScript for development or thin host bindings. Move stable behavior to Rust and prefer WebAssembly from shared Rust for the web.
+  Decide when to replace a script with Rust.
 - [Configuration best practices](configuration.md)\
-  Resolve overrides, explain effective settings, and migrate files safely.
+  Trace each setting to its source.
 - [Diagnostics and exit codes](diagnostics.md)\
-  Explain failures, report degraded results and keep logs separate from machine output.
+  Explain what failed and how to fix it.
 
 ### Verification
 
 - [Assurance and verification strategy](assurance.md)\
-  Structure the GSN release argument, assign verification strengths (`V1`–`V5`), measure four coverages, and select activities and reuse rules by release type.
+  Choose a verification strength (`V1`–`V5`).
 - [Assurance-driven design](assurance-driven-design.md)\
-  Apply Foundation's [assurance-driven design model](https://critx.ai/foundation/assurance-driven-design/) to challenge a claim and examine the resulting handoff offline under the `CX-ADD-*` rules.
+  Challenge a claim with [Foundation's model](https://critx.ai/foundation/assurance-driven-design/).
 - [Formal verification](verification.md)\
-  Compare C, C++ and Rust proof methods, check proof bounds, and examine or repeat recorded verification steps.
+  Choose a proof method by language.
 - [Cross-platform code and testing](platforms.md)\
-  Check the support matrix, plan native suites, and verify target measurements and probe equivalence across environments.
+  Check target measurements and timing.
 - [Check gaps](../GAPS.md)\
-  Find checks that still need implementation or review.
+  Find missing checks and open reviews.
 
 ### Lifecycle
 
 - [Enforcement](enforcement.md)\
-  Run local and CI checks, shrink the lint ratchet, and record deviations.
+  Run the same checks locally and in CI.
 - [Maintenance](maintenance.md)\
-  Version, pin, and update the policy across repositories.
+  Pin or update the policy in a repository.
 - [Rollout and guideline decisions](rollout.md)\
-  Configure repository checks and inspect the recorded decisions.
+  Pilot the checks in one repository.
 - [Release policy](../policies/release.md)\
-  Check which operations require owner authorization before publishing.
+  Check when owner authorization applies.

@@ -1,27 +1,48 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: MIT -->
-{% macro section(key, label) -%}
+{% macro section(key, fallback="Additional pages") -%}
   {%- if key != "more" -%}
+  {%- set group = shared.groups | filter(attribute="id", value=key) | first -%}
   <svg class="section-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    {%- if key == "overview" %}
+    {%- if group.icon == "compass" %}
     <circle cx="10" cy="10" r="8"/>
     <path d="M14 6 11.5 11.5 6 14 8.5 8.5Z"/>
-    {%- elif key == "implementation" %}
+    {%- elif group.icon == "code" %}
     <path d="m6 5-4.5 5L6 15m8-10 4.5 5-4.5 5M11.5 3l-3 14"/>
-    {%- elif key == "verification" %}
+    {%- elif group.icon == "shield-check" %}
     <path d="M10 1.75 17 4.5v4.25c0 4.25-2.5 7.25-7 9.5-4.5-2.25-7-5.25-7-9.5V4.5Z"/>
     <path d="m6.75 9.5 2.25 2.25 4.25-4.5"/>
-    {%- elif key == "lifecycle" %}
+    {%- elif group.icon == "git-branch" %}
     <circle cx="5" cy="4" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="15" cy="5" r="2"/>
     <path d="M5 6v8m10-7c0 6-10 2-10 7"/>
     {%- endif %}
   </svg>
-  {% endif %}{{ label }}
-{%- endmacro section %}
+  {{ group.label }}
+  {%- else -%}
+  {{ fallback }}
+  {%- endif -%}
+{%- endmacro section -%}
+
+{# The index ends with one Markdown h3 and list per group. Keep ReGen's
+   rendered lists intact, including inline links, terms and rule references. #}
+{%- macro guide_map(body) -%}
+  {%- set parts = body | split(pat='<h3 id="') -%}
+  {{ parts | first | safe }}
+  <div class="cx-guide-map">
+    {%- for part in parts | slice(start=1) %}
+      {%- set key = part | split(pat='"') | first %}
+      <section class="cx-guide-map__group" data-section="{{ key }}" aria-labelledby="{{ key }}">
+        <h3 id="{{ key }}">{{ self::section(key=key) }}</h3>
+        {{ part | split(pat="</h3>") | last | trim | safe }}
+      </section>
+    {%- endfor %}
+  </div>
+{%- endmacro guide_map %}
+
 {%- set_global active_group_key = "more" -%}
-{%- set_global active_group_label = "Additional pages" -%}
+{%- set active_fallback = "Additional pages" -%}
 {%- if translation_id is starting_with("footer-notice-") -%}
-  {%- set_global active_group_label = "Text file" -%}
+  {%- set active_fallback = "Text file" -%}
 {%- endif -%}
 {%- set_global planned_ids = [] -%}
 {%- set groups = [] -%}
@@ -30,7 +51,6 @@
   {%- set_global planned_ids = planned_ids | concat(with=group.pages) -%}
   {%- if translation_id in group.pages %}
     {%- set_global active_group_key = group.id %}
-    {%- set_global active_group_label = group.label %}
   {%- endif %}
 {%- endfor %}
 <html lang="{{ language.code }}" dir="{{ language.direction }}" data-section="{{ active_group_key }}">
@@ -127,7 +147,7 @@
       <details class="docs-navigation" data-guide-navigation open>
         <summary>
           <span>Chapters</span>
-          <span class="pager-label group-badge">{{ self::section(key=active_group_key, label=active_group_label) }}</span>
+          <span class="pager-label group-badge">{{ self::section(key=active_group_key, fallback=active_fallback) }}</span>
         </summary>
         <nav aria-label="Guidelines chapters">
           {%- set_global pager_previous = false %}{% set_global pager_next = false %}{% set_global pager_found = false -%}
@@ -142,13 +162,11 @@
           {%- for key in keys -%}
             {%- if key == "more" -%}
               {%- set ids = extra_ids -%}
-              {%- set label = "Additional pages" -%}
             {%- else -%}
               {%- set group = groups | filter(attribute="id", value=key) | first -%}
               {%- set ids = group.pages -%}
-              {%- set label = group.label -%}
             {%- endif %}
-          <p class="nav-group" id="nav-group-{{ key }}" data-nav-group="{{ key }}" data-section="{{ key }}">{{ self::section(key=key, label=label) }}</p>
+          <p class="nav-group" id="nav-group-{{ key }}" data-nav-group="{{ key }}" data-section="{{ key }}">{{ self::section(key=key) }}</p>
           <ul aria-labelledby="nav-group-{{ key }}" data-nav-list="{{ key }}" data-section="{{ key }}">
             {%- for id in ids %}
               {%- set item = navigation | filter(attribute="id", value=id) | first -%}
@@ -157,11 +175,9 @@
               {%- elif not pager_found -%}
                 {%- set_global pager_previous = item -%}
                 {%- set_global pager_previous_key = key -%}
-                {%- set_global pager_previous_label = label -%}
               {%- elif not pager_next -%}
                 {%- set_global pager_next = item -%}
                 {%- set_global pager_next_key = key -%}
-                {%- set_global pager_next_label = label -%}
               {%- endif %}
             <li><a href="{{ item.path }}"{% if item.id == translation_id %} aria-current="page"{% endif %}>{% if item.id == "p00-index" %}Overview{% else %}{{ item.title }}{% endif %}</a></li>
             {%- endfor %}
@@ -192,7 +208,7 @@
 
     <main id="content" class="guide-main" tabindex="-1"{% if page.data.terms is defined and page.data.terms %} data-regen-terms-glossary="{{ page.data.terms.glossary }}" data-regen-terms-exclude="{{ page.data.terms.exclude }}"{% endif %}>
       <nav class="page-tools" aria-label="Page tools">
-        <span class="group-badge">{{ self::section(key=active_group_key, label=active_group_label) }}</span>
+        <span class="group-badge">{{ self::section(key=active_group_key, fallback=active_fallback) }}</span>
         <a class="tool-link" href="{{ page.data.source_url }}">{% if translation_id is starting_with("footer-notice-") %}Raw text{% else %}Original Markdown{% endif %}</a>
         <a class="tool-link" href="{{ site_root }}agents/all.txt">Plain-text agent edition</a>
       </nav>
@@ -217,20 +233,24 @@
       {%- endif %}
 
       <article class="guide-article{% if translation_id == "p00-index" %} guide-index{% endif %}">
+        {%- if translation_id == "p00-index" %}
+        {{ self::guide_map(body=page.data.body) }}
+        {%- else %}
         {{ page.data.body | safe }}
+        {%- endif %}
       </article>
 
       {%- if pager_found and (pager_previous or pager_next) %}
       <nav class="page-pager" aria-label="Chapter navigation">
         {%- if pager_previous %}
         <a class="page-pager-previous" data-section="{{ pager_previous_key }}" rel="prev" href="{{ pager_previous.path }}">
-          <span class="pager-label">Previous {{ self::section(key=pager_previous_key, label=pager_previous_label) }}</span>
+          <span class="pager-label">Previous {{ self::section(key=pager_previous_key) }}</span>
           <span>{% if pager_previous.id == "p00-index" %}Overview{% else %}{{ pager_previous.title }}{% endif %}</span>
         </a>
         {%- endif %}
         {%- if pager_next %}
         <a class="page-pager-next" data-section="{{ pager_next_key }}" rel="next" href="{{ pager_next.path }}">
-          <span class="pager-label">Next {{ self::section(key=pager_next_key, label=pager_next_label) }}</span>
+          <span class="pager-label">Next {{ self::section(key=pager_next_key) }}</span>
           <span>{{ pager_next.title }}</span>
         </a>
         {%- endif %}

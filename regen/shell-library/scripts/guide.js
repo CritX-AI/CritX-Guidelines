@@ -141,15 +141,6 @@
 
   applyPrefs();
 
-  // Reuse the sidebar icons on the matching Markdown section headings.
-  for (const heading of document.querySelectorAll(".guide-index > h3[id]")) {
-    const icon = document.getElementById("nav-group-" + heading.id)?.querySelector(".section-icon");
-    if (icon) {
-      heading.dataset.section = heading.id;
-      heading.prepend(icon.cloneNode(true));
-    }
-  }
-
   // Responsive disclosure state for sidebar navigation and TOC rail
   const navDetails = document.querySelector("[data-guide-navigation]");
   const tocDetails = document.querySelector("[data-page-contents]");
@@ -355,19 +346,34 @@
         }
       };
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((e) => e.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          if (visible.length > 0) {
-            const found = pairs.find((p) => p.target === visible[0].target);
-            if (found) setCurrent(found.link);
-          }
-        },
-        { rootMargin: "-80px 0px -65% 0px", threshold: 0 }
-      );
+      const setCurrentHeading = (heading) => {
+        const match = pairs.find((pair) => pair.target === heading);
+        if (match) setCurrent(match.link);
+      };
 
+      const map = document.querySelector(".cx-guide-map");
+      const updateCurrent = (entries = []) => {
+        // Two groups can share a row, and the last row may never reach the
+        // observer's top band. Prefer the selected group while it is in view.
+        const heading = map?.querySelector("h3:target");
+        if (heading) {
+          const { top, bottom } = heading.getBoundingClientRect();
+          if (bottom > 0 && top < window.innerHeight) {
+            setCurrentHeading(heading);
+            return;
+          }
+        }
+
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setCurrentHeading(visible[0].target);
+      };
+
+      if (map) window.addEventListener("hashchange", () => updateCurrent());
+      const observer = new IntersectionObserver(updateCurrent, {
+        rootMargin: "-80px 0px -65% 0px", threshold: 0
+      });
       for (const { target } of pairs) {
         observer.observe(target);
       }

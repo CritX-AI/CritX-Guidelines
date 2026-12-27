@@ -24,10 +24,10 @@
     {"source": "chapters/glossary.md", "title": "Glossary", "slug": "glossary", "id": "p99-glossary", "assurance": ["guidelines:G4", "guidelines:G6"]}
   ],
   "groups": [
-    {"id": "overview", "label": "Overview", "icon": "book", "pages": ["p00-index", "p00a-culture", "p01-use-case", "p01a-work-modes", "p99-glossary"]},
-    {"id": "implementation", "label": "Implementation", "icon": "terminal", "pages": ["p03-documentation", "p04-rust", "p04a-scripting", "p04b-configuration", "p04c-diagnostics"]},
-    {"id": "verification", "label": "Verification", "icon": "list-checked", "pages": ["p02-assurance", "p02a-add", "p05-verification", "p06-platforms", "p11-gaps"]},
-    {"id": "lifecycle", "label": "Lifecycle", "icon": "flow-data", "pages": ["p07-enforcement", "p08-maintenance", "p09-rollout", "p10-release-policy"]}
+    {"id": "overview", "label": "Overview", "icon": "compass", "pages": ["p00-index", "p00a-culture", "p01-use-case", "p01a-work-modes", "p99-glossary"]},
+    {"id": "implementation", "label": "Implementation", "icon": "code", "pages": ["p03-documentation", "p04-rust", "p04a-scripting", "p04b-configuration", "p04c-diagnostics"]},
+    {"id": "verification", "label": "Verification", "icon": "shield-check", "pages": ["p02-assurance", "p02a-add", "p05-verification", "p06-platforms", "p11-gaps"]},
+    {"id": "lifecycle", "label": "Lifecycle", "icon": "git-branch", "pages": ["p07-enforcement", "p08-maintenance", "p09-rollout", "p10-release-policy"]}
   ],
   "supplementary_roots": [],
   "excluded_components": [],

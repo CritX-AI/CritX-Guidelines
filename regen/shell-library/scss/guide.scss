@@ -406,7 +406,7 @@ svg {
 .guide-shell {
   display: grid;
   grid-template-columns: var(--nav-width) minmax(0, var(--article-max));
-  gap: 0 clamp(1.75rem, 3.5vw, 3.25rem);
+  gap: 0 var(--shell-gap);
   align-items: start;
   max-width: var(--page-max);
   margin: 0 auto;
@@ -484,7 +484,6 @@ svg {
 }
 
 .nav-group,
-.guide-index h3[data-section],
 .page-pager .pager-label {
   display: flex;
   align-items: center;
@@ -643,7 +642,6 @@ svg {
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--muted-ink);
-      pointer-events: none;
       list-style: none;
 
       &::-webkit-details-marker {
@@ -877,26 +875,82 @@ svg {
   }
 }
 
-.guide-index > h3#overview { color: var(--note-ink); }
-.guide-index > h3#implementation { color: var(--warning-ink); }
-.guide-index > h3#verification { color: var(--tip-ink); }
-.guide-index > h3#lifecycle { color: var(--important-ink); }
-
-.guide-index h3[data-section] + ul {
-  padding-inline-start: 1.7rem; // 1.25rem icon plus 0.45rem gap
+// Give the map room between the two rails and keep the header aligned.
+body:has(.cx-guide-map) {
+  --article-max: 68rem;
+  --page-max: calc(var(--nav-width) + var(--article-max) + var(--toc-width) + 2 * (var(--page-gutter) + var(--shell-gap)));
 }
 
-.guide-index h3 + ul {
-  padding: 0;
-  list-style: none;
-  color: var(--half-ink);
+.guide-index > p {
+  max-width: 65ch;
+}
+
+.cx-guide-map {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem 1.5rem;
+
+  @media (min-width: 46rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cx-guide-map__group {
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--section-line);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--section-plane) 75%, var(--surface)), var(--surface));
+  overflow-wrap: anywhere;
+
+  &:has(> h3:target) {
+    border-color: var(--section-ink);
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    color: var(--section-ink);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
   li {
-    margin-bottom: 0.875rem;
+    margin: 0;
+    color: var(--half-ink);
+    font-size: 0.875rem;
+    text-wrap: balance;
+  }
+
+  a {
+    color: var(--section-ink);
+    text-decoration-color: color-mix(in srgb, var(--section-ink) 55%, transparent);
+
+    &:is(:hover, :focus-visible) {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--section-ink) 14%, var(--raised));
+      text-decoration-color: currentColor;
+    }
   }
 
   li > a:first-child {
+    display: block;
+    width: fit-content;
+    font-size: 0.98rem;
     font-weight: 600;
+
+    // The block title replaces the hard break used in the Markdown list.
+    + br {
+      display: none;
+    }
   }
 }
 
