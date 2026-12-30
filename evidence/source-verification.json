@@ -52,7 +52,7 @@
       "verification.json#/levels": 5
     },
     "source_sha256": {
-      "decisions.json": "e83c2f5c48c33fb5737074ea5b368e9a11a4deb467143b36e676be23cac57451",
+      "decisions.json": "db800beb441786dda9ed1026df3a0ebc13516bd4db9f89efd29d3093e62fb9e3",
       "glossary.json": "5c77609159710d807cb0a72b0227ca76280864b34ca0414c4b4e96a8520dee4c",
       "goals.json": "4ded0128eb2d690c16d23d1932385ec057e2684c3579e20dd5e52ff8fe16445a",
       "justifications.json": "337696ec5170b827ded6b2af5911d0d745b62a2abf1d24cf6fa98908dc0a0b2c",
@@ -69,7 +69,7 @@
     },
     "unique": 188
   },
-  "index_sha256": "5e6bbb66d4aadde8af3eb73d5e217076087880bcce0d1ea85640a53f48773ed1",
+  "index_sha256": "135dda57cae55374780e9c655e6833ee8e3161cda2ec39bcc7f16d99b67d3840",
   "policy": {
     "added_criteria": [
       "prefix-add"
