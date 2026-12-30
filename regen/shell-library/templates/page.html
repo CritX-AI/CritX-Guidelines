@@ -223,13 +223,13 @@
           {%- set core_values = ["integrity", "respect", "discernment", "balance"] %}
           {%- set_global values_listed = false %}
           {%- for heading in page.data.contents %}
-          {%- if translation_id == "p00a-culture" and heading.id in core_values %}
+          {%- if translation_id == "p00a-culture" and heading.id in core_values and heading.level == 2 %}
           {%- if not values_listed %}
           <li aria-level="1" data-level="2">
             <span class="toc-group">Core values</span>
             <ul>
               {%- for value in page.data.contents %}
-              {%- if value.id in core_values %}
+              {%- if value.id in core_values and value.level == 2 %}
               <li aria-level="2" data-level="3"><a href="#{{ value.id }}">{{ value.title }}</a></li>
               {%- endif %}
               {%- endfor %}
