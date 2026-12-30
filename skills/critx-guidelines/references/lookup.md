@@ -19,8 +19,9 @@ Read only the smallest record file matching your task domain. Do not load `publi
 | Cross-platform paths, bytes, stack depth, target splits | `rules/platform.json` | `CX-PLAT-*` rules and the tested native environment matrix |
 | Test suites, hermeticity, closure, skips, flakiness | `rules/test.json`, `ci/workflow-template.yml`, `ci/nextest.toml` | `CX-TEST-*` rules, shared CI template, and nextest profiles |
 | Formal proofs (Kani, CBMC, Lean, Frama-C WP, SMT), target measurements and instrumentation equivalence | `rules/verify.json`, `chapters/verification.md`, `chapters/platforms.md` | `CX-VERIFY-*` rules, C, C++ and Rust routes, proof receipts, measured environments, paired traces and replay limits |
-| Requirement tracing (`Implements:` / `Verifies:`) | `rules/trace.json` | `CX-TRACE-*` rules for tagging, CI trace checks, and impact scope |
-| Assurance-driven design | `rules/add.json`, `chapters/assurance-driven-design.md` | `CX-ADD-*` rules for claims, challenges, repository graph impact, ReGen transformations, tool roles and offline handoff |
+| Requirement tracing (`Implements:` / `Verifies:`) | `rules/trace.json` | `CX-TRACE-*` rules for tags, CI trace checks, impact, per-cell reuse with `verify --incremental` and unfiltered release runs |
+| Assurance-driven design | `rules/add.json`, `chapters/assurance-driven-design.md` | `CX-ADD-*` rules for claims, challenges, graph impact, ReGen transformations, tool roles and offline `critx.add-bundle/2` handoff |
+| Repository graph | `glossary.json` (`repository-graph`), `rules/add.json` | Session context with `repo-graph brief` and architectural invariants with `repo-graph overlay` |
 | Documentation, glossary, visualizations, skills | `rules/doc.json`, `glossary.json` | `CX-DOC-*` rules (including `CX-DOC-AGENTS` skill budgets) and canonical terms |
 | Error messages, warnings, process status and logging | `rules/doc.json`, `chapters/diagnostics.md` | `CX-DOC-DIAG-*`: recovery, severity, exit codes, channels, bounds and redaction |
 | Threat model and design goals | `goals.json` | `G1` to `G13` and `AoU-1` to `AoU-6` |

@@ -4,7 +4,7 @@
 # Request every release-blocking target for each release candidate.
 # Keep the Python (uv) and Node setup only for suites that use them. The template needs no sibling checkout.
 # The template pairs nextest discovery with offline CritX CERT examination of JUnit outcomes,
-# assurance-case.json completeness, and optional critx.add-bundle/1 handoffs; it does not build guides.
+# assurance-case.json completeness, and optional critx.add-bundle/2 handoffs. It does not build guides.
 # Tested systems: Linux x86_64 (kernel 7.3, glibc 2.44); Windows 11 x64 build 26200; macOS 27 on Apple silicon; Rust 1.100.1.
 # Linux: the pinned Arch container provides glibc 2.44 on ubuntu-26.04 (host glibc 2.43); it uses the hosted kernel.
 # Windows: windows-2025-vs2026 runs Server 2025 x64 build 26100, the closest hosted x64 image to Windows 11 build 26200.
@@ -180,7 +180,7 @@ jobs:
             python ci/cert_gate.py case --cert "$cert_bin" --repo .
           fi
           if [[ -f .critx/handoff/add-bundle.json && -f .critx/handoff/inventory.json ]]; then
-            (cd .critx/handoff && "$cert_bin" verify add-bundle.json --reader critx.add-bundle/1 --input inventory.json --format text)
+            (cd .critx/handoff && "$cert_bin" verify add-bundle.json --reader critx.add-bundle/2 --input inventory.json --format text)
           fi
 
   macos:

@@ -45,7 +45,8 @@ Covers: `CX-RUST-NEXTEST`, `CX-RUST-DOCS`, `CX-RUST-TESTS`, `CX-RUST-PARITY`, `C
 
 ## 5. Traceability, docs, and evidence examination
 
-- Run `ci/check_trace.py` where configured to check local `Implements:` and `Verifies:` tag syntax and target existence (`CX-TRACE-TAG`, `CX-TRACE-CHECK`); changed-input impact (`CX-TRACE-IMPACT`) and bound evidence freshness require separate diff and examiner checks (`GAPS.md` rows 4 and 5).
+- Run `ci/check_trace.py` where configured to check `Implements:` and `Verifies:` tag syntax and target existence (`CX-TRACE-TAG`, `CX-TRACE-CHECK`).
+- Use `critx-workflow verify --incremental` for changes. Check each reused cell's input digest and evidence freshness. Rerun affected or unresolved cells and keep release runs unfiltered (`CX-TRACE-IMPACT`, `GAPS.md` rows 4 and 5).
 - Run `regen run --root .` to build guides, check glossary term diagnostics (`CX-DOC-TERMS`), and render agent text; example execution and claim-to-evidence parity (`CX-DOC-TASK`, `CX-DOC-CLAIMS`), page and prose budgets (`CX-DOC-8020`), and keyboard and accessible text-view checks on representative visualizations (`CX-DOC-SHOW`) require their dedicated test suites or review (`GAPS.md` row 7).
 - Run `critx-cert assess`, `analyze`, and `audit` against bound originals without re-executing producers.
 - Inspect outgoing content before every public write, including contribution-flow pushes and pull requests (`AoU-5`).
@@ -54,9 +55,10 @@ Covers: `CX-RUST-NEXTEST`, `CX-RUST-DOCS`, `CX-RUST-TESTS`, `CX-RUST-PARITY`, `C
 
 For consequential or severe changes, challenge the GSN goal and plan before dispatch. Record the falsifying observation and obtain an independent verdict on that revision (`CX-ADD-CLAIM-FIRST`, `CX-ADD-CHALLENGE`).
 
-- Select checks with `critx-workflow repo-graph impact`. Run `critx-workflow repo-graph check` against current sources. Stop handoff on stale notes and review affected invariants before rebinding (`CX-ADD-GRAPH-IMPACT`).
+- Start with `critx-workflow repo-graph brief`. Use `critx-workflow repo-graph impact` per target to select checks and set disjoint write fences for parallel worktrees (`AoU-4`).
+- Run `critx-workflow repo-graph check` against current sources. A stale overlay note blocks handoff. Review the invariant before rebinding it with `critx-workflow repo-graph overlay verify-note --target PATH` (`CX-ADD-GRAPH-IMPACT`).
 - Check ReGen provenance and losses, then verify staged runner bindings with `critx-workflow infra verify` (`CX-ADD-TRANSFORM`, `CX-ADD-SEPARATION`).
-- Resolve `add-check` for the `add-bundle` activity. Use `critx-workflow add check` and `critx-workflow add bundle`, then examine the frozen entry and inventory offline with `critx-cert verify --reader critx.add-bundle/1` (`CX-ADD-BUNDLE-GATE`). Report affected goals in development. Require current results for candidate goals or deferrals and for all shipped claims at release. Missing tools leave checks unexamined (`GAPS.md` row 10).
+- Resolve `add-check` for the `add-bundle` activity. Run `critx-workflow add check` and `critx-workflow add bundle`, then examine the frozen handoff offline with `critx-cert verify add-bundle.json --reader critx.add-bundle/2 --input inventory.json` (`CX-ADD-BUNDLE-GATE`). Report affected goals in development. Require current results for candidate goals or deferrals and for all shipped claims at release. Missing tools leave checks unexamined (`GAPS.md` row 10).
 
 ## 7. Formal proofs and execution evidence
 

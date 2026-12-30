@@ -6,11 +6,11 @@ license: MIT
 
 # CritX development guidelines
 
-Apply the current rules to existing and new implementations alike.
+Apply these rules to new and existing code.
 
 ## 1. Threat model and proportionality floor
 
-Every task runs under six assumptions of use (`goals.json`):
+Six assumptions of use apply (`goals.json`).
 
 - `AoU-1` (trusted execution environment): the machine, account, OS, filesystem, toolchains, and git behave as documented.
 - `AoU-2` (enrolled runners): the user owns and explicitly enrolls remote runners; enrollment covers in-scope catalog work without per-run prompts.
@@ -21,7 +21,7 @@ Every task runs under six assumptions of use (`goals.json`):
 
 Apply the highest floor (G11). Changes to parser limits, refusals, secrets, privileges or check criteria and reversible external effects are at least `consequential`. Releases, irreversible shared effects and safety-critical effects are `severe`. Both require independent plan criticism and delivery review.
 
-Before dispatch at either floor, name the claim, bounds and falsifying observation (G13, `CX-ADD-CLAIM-FIRST`). See `rules/add.json` for graph impact and handoff checks.
+Before dispatch at either floor, name the claim, bounds and falsifying observation (G13, `CX-ADD-CLAIM-FIRST`).
 
 - `quick@1.0.0`: spec-free routine edits with affected checks only.
 - `change@1.0.0`: requirement-backed changes with trace and boundary checks.
@@ -32,7 +32,7 @@ Cite governing rule IDs (`CX-*`, `AoU-*`, `M-*`) in reviews, commits, and refusa
 
 ## 2. Selective rule lookup
 
-Resolve the `critx-guidelines` root from `critx-host.json` (`sources.guidelines`), `$CRITX_GUIDELINES`, or sibling `../critx-guidelines`.
+Resolve the root from `critx-host.json` (`sources.guidelines`), `$CRITX_GUIDELINES`, or `../critx-guidelines`.
 
 Ship Rust by default (`CX-RUST-SHIP`). Keep scripts for development or thin host bindings. Move stable operations to Rust. Prefer WebAssembly from shared Rust for the web (`CX-SCRIPT-WEB`).
 
@@ -43,5 +43,7 @@ Use [selective lookup](references/lookup.md). Reserve full chapters and `public/
 For errors, warnings, exit codes and logging, apply `CX-DOC-DIAG-*` in `rules/doc.json` to each caller and its host.
 
 Run [affected checks](references/checks.md). Of 75 `CX-*` rules, 46 name a tool and 29 require review alone.
+
+Use Workflow's `repo-graph brief` for context, `repo-graph overlay` for invariants and `verify --incremental` for changes. See `rules/add.json` for `critx.add-bundle/2`.
 
 Distinguish failures, refusals and unexamined checks. Consult `GAPS.md` before claiming coverage. A pass covers only examined bytes and never authorizes acceptance or publication.
