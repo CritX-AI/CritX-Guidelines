@@ -1,14 +1,14 @@
 {
   "source_revision": {
     "policy_version": "1.3.0",
-    "policy_revision": 71,
-    "assessment_sha256": "ce3119a330841c5775b851a308a2f01a4bcaf1ad260f608d2c297f4fdeacfd29"
+    "policy_revision": 72,
+    "assessment_sha256": "2628afc5a9703c50a4a6424983ef287edc4cfda291d198e2acab8f626db1c319"
   },
   "tool": {
     "name": "regen",
     "version": "2.2.0",
-    "commit": "9a4d31ced9a2f2b5f162d23135123437059ceda0",
-    "executable_sha256": "656ee13399ba8aefdea3551a17178264ec5cc10a667eacd5f922c1722c4cb70f"
+    "commit": "9a639ee6e08c7f9d65d22fb01f8efca63c1a6821",
+    "executable_sha256": "747677b3198d812badf985f95811b57d35a11d42b93bf0a2dc6c85605cd6ab24"
   },
   "target": "x86_64-unknown-linux-gnu",
   "builds": [
@@ -17,14 +17,14 @@
       "command": "regen run --root .",
       "exit": 0,
       "files": 78,
-      "tree_sha256": "93e4beea9f82fb1f203831fbc193404b0f06ab242d1fe10faa2acd439955de05"
+      "tree_sha256": "52a3a7d80fd1a0789965567af77d138c86ed2b17a2b693664848050004a49ad5"
     },
     {
       "source": "fresh copy of the originals bound in evidence/assessment.json",
       "command": "regen run --root .",
       "exit": 0,
       "files": 78,
-      "tree_sha256": "93e4beea9f82fb1f203831fbc193404b0f06ab242d1fe10faa2acd439955de05"
+      "tree_sha256": "52a3a7d80fd1a0789965567af77d138c86ed2b17a2b693664848050004a49ad5"
     }
   ],
   "comparison": {
@@ -35,9 +35,9 @@
   "tree_digest_recipe": "SHA-256 of the UTF-8 compact JSON array below, sorted by key with object fields in lexical order, without a final newline.",
   "entries": [
     {
-      "byte_len": 56615,
+      "byte_len": 56591,
       "key": "agents/all.txt",
-      "sha256": "0d15e5d95d585839189e6ac39a643adb85ed096ffeb6973ade79a4134177f56e"
+      "sha256": "ece5e53cedadce39cf1d97b3533a2e76d786e95817cf109cedde3fe25f635e59"
     },
     {
       "byte_len": 15086,
@@ -70,9 +70,9 @@
       "sha256": "5fdf4ba5acb32fe086d77bd84cd4686f8173db0ada49d095f1537aff4b080b29"
     },
     {
-      "byte_len": 50563,
+      "byte_len": 51803,
       "key": "assets/libraries/guidelines-shell/scss/guide.css",
-      "sha256": "881091c563be7580e23fb2805be8b9599939ad0c03f979cf0cb2435278621772"
+      "sha256": "f34dbc6b117ac97268243c82a5cd229de90c146c2cd1e53889a4c92ebf78111c"
     },
     {
       "byte_len": 51360,
@@ -80,14 +80,14 @@
       "sha256": "84c38947a75ee6ad49a97b974e4833e152e2c3a722603090d89c4891a502dc83"
     },
     {
-      "byte_len": 121570,
+      "byte_len": 121690,
       "key": "assets/regen-diagram.js",
-      "sha256": "38cbb14b8126f03655a2dfdb5217e014472054b50f5db6cb3c4a1210b5489fc7"
+      "sha256": "505e5ff502caf6dd8afe7c426d207d834b76f87be7b182f8400dd950ab96cdc2"
     },
     {
-      "byte_len": 183815,
-      "key": "assets/regen-search-159894662c387cb7e2c105b3739fcd2ca7297a8f1daef8255e16f05959e00d1d.js",
-      "sha256": "159894662c387cb7e2c105b3739fcd2ca7297a8f1daef8255e16f05959e00d1d"
+      "byte_len": 183722,
+      "key": "assets/regen-search-70879862a5669587556b06b204e66ac4771081d97ed64499ccead9aa0ceef216.js",
+      "sha256": "70879862a5669587556b06b204e66ac4771081d97ed64499ccead9aa0ceef216"
     },
     {
       "byte_len": 12104,
@@ -145,9 +145,9 @@
       "sha256": "92a5c98d2c645e7495aa204c54a298a15500900e0ea8f125aac7c46f1798e681"
     },
     {
-      "byte_len": 5293,
+      "byte_len": 5436,
       "key": "assets/source/chapters/culture.md.txt",
-      "sha256": "0bff1bf2941f849d3a85f01d04d92d777e51833db13169dea7d5e80c629c99d7"
+      "sha256": "3f411c1bff687c6b6ee64eeb87c569bbc8bc6c6a11ef663338a72608e6e0fbd7"
     },
     {
       "byte_len": 6266,
@@ -170,9 +170,9 @@
       "sha256": "764f51375f6b69a141335a591ff5d3b0b9be5535df97c2f574693838420fbbbc"
     },
     {
-      "byte_len": 3189,
+      "byte_len": 3355,
       "key": "assets/source/chapters/index.md.txt",
-      "sha256": "0d76ff4ba95153c0703c1fc06e6cc625b4903bd228ef51b40e6aae46a1d90f9a"
+      "sha256": "1c4f94f7aefd0ae5b86b86c8df03f4006b59f17fd447716d7b686216ec504f3e"
     },
     {
       "byte_len": 6488,
@@ -210,9 +210,9 @@
       "sha256": "237ead568a771b89f859f00590631b9326ce4d6ad13509f98536b299a04f3423"
     },
     {
-      "byte_len": 11242,
+      "byte_len": 11206,
       "key": "assets/source/chapters/work-modes.md.txt",
-      "sha256": "f7b2fdaacd317cc4a25ab6f250034f3a53037342232c0e137de28a1de2cf3013"
+      "sha256": "228638e7db4003098cdec4954913f500882838dd4ee4752eb191a51cf75d0212"
     },
     {
       "byte_len": 2522,
@@ -245,9 +245,9 @@
       "sha256": "5ddedfb60ca8cd0f9f391d1715d40b416caca5789365e5172f51c5d7924b66b5"
     },
     {
-      "byte_len": 2402,
+      "byte_len": 2429,
       "key": "assets/source/docs/profile-selection.svg",
-      "sha256": "a92053ad6e1b4db1acff5ffd0d1ddd590754ea30028f3d02771b4ebe45896784"
+      "sha256": "f90db7a6a265a09b5bb3173625f7ab85bf9fdb1a4749c535e51b1acdaa3669ea"
     },
     {
       "byte_len": 412,
@@ -282,7 +282,7 @@
     {
       "byte_len": 2633,
       "key": "assets/source/guidelines.json",
-      "sha256": "5e6bbb66d4aadde8af3eb73d5e217076087880bcce0d1ea85640a53f48773ed1"
+      "sha256": "135dda57cae55374780e9c655e6833ee8e3161cda2ec39bcc7f16d99b67d3840"
     },
     {
       "byte_len": 2170,
@@ -315,94 +315,94 @@
       "sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
     },
     {
-      "byte_len": 30561,
+      "byte_len": 31246,
       "key": "assurance-driven-design/index.html",
-      "sha256": "826090165ea40c81dd514c46c513280abaedcf704dc7ba079809825d25aa2c36"
+      "sha256": "d33167313eb768935ff7b75fba2699c078d96465e1ffcd7ea8e4d2ae15c723c2"
     },
     {
-      "byte_len": 128735,
+      "byte_len": 129570,
       "key": "assurance/index.html",
-      "sha256": "d2827c283c95949fad2f6df027f01c9b3bb0af1e7729e61f99ec9e02f9c9bbd5"
+      "sha256": "b5ca86ed67ef1326751efb4d482922a05e9d3d50d19492fadc44551764ebfa04"
     },
     {
-      "byte_len": 28824,
+      "byte_len": 29539,
       "key": "configuration/index.html",
-      "sha256": "f52b9879a4b79ba86e28d3b0a0474a4c1e9c2aedc88a2b6d12d8b7c540688ca4"
+      "sha256": "1289c6810b284b559006156667c2996cf2b472cdaa62699c9348a83abeacf588"
     },
     {
-      "byte_len": 21870,
+      "byte_len": 22991,
       "key": "culture/index.html",
-      "sha256": "b0dd77644bfd0b141d1131aca479bf873ccdaecef8839b3ead6302b49ce933fe"
+      "sha256": "f9e0a53ac32fc998e4913d63c50a7daf3cb89077ab69a5623686339b56fd798e"
     },
     {
-      "byte_len": 26617,
+      "byte_len": 27362,
       "key": "diagnostics/index.html",
-      "sha256": "9a6f5a56884e8594fc804a48a3753429b1f616979b76be39a74f1cb6601fc290"
+      "sha256": "6e6d3208689a6181520a0644c8cf00e2710ae1ba9cb6170bf12c213e527bfc2e"
     },
     {
-      "byte_len": 31397,
+      "byte_len": 32112,
       "key": "documentation/index.html",
-      "sha256": "971ada35364cb84e2d6cb6f646a6ea83fa67bb5e81a1e427cef2e2bd358aeee0"
+      "sha256": "9e2c30141f6d707fa6805368301de5b9c1f769909721fb4356a4b68716474eaf"
     },
     {
-      "byte_len": 27038,
+      "byte_len": 27783,
       "key": "enforcement/index.html",
-      "sha256": "60bcc9c966125d475aed29deeaefa0e4964f8725756776f6b8a444ee6aa38beb"
+      "sha256": "d97b6f52e30db2dee5762d883266b801940297fde5b6f4a9610df9862605b284"
     },
     {
-      "byte_len": 14324,
+      "byte_len": 14859,
       "key": "footer-notices/license/index.html",
-      "sha256": "16d8a58e1c25e3c00b6e2e475d2753963381492f0c9f836d853e772ab7329866"
+      "sha256": "ce91867170186cd88ec9c4a636858eb6126e1f2071dc6b430501f6330f835730"
     },
     {
-      "byte_len": 16626,
+      "byte_len": 17191,
       "key": "footer-notices/notices/index.html",
-      "sha256": "21aa7b5afcbc1ea3a67fb2f3174badf0414c33c678af580e968105c8bd282b38"
+      "sha256": "e80eaa0e473eb75ac3be4dc0c966ba93e7ee4b1ed4ab8e59a1130a12a040e969"
     },
     {
-      "byte_len": 23708,
+      "byte_len": 24273,
       "key": "gaps/index.html",
-      "sha256": "80672365c514fd991a294c40bdb2cd0b6754fa18e7f52e4cb283626691f0abe7"
+      "sha256": "96d49036daccd075b5fa2dbf84d59e1d4fb575e6ce42221887379cfe7a410fc6"
     },
     {
-      "byte_len": 54981,
+      "byte_len": 55726,
       "key": "glossary/index.html",
-      "sha256": "6a79602d49cf09c74cbcae365218a1eb3c9585bf5d8ea6490105630344a39f81"
+      "sha256": "a6910a7e7a7c2f6f8039fab801f9a63968d2fda1903dc3ecc92aca92a6c00454"
     },
     {
-      "byte_len": 22063,
+      "byte_len": 22980,
       "key": "index.html",
-      "sha256": "9294970c431d0264e4d8fc0144f6d514d0b03203a0f6ef4f45dcf2269acb5736"
+      "sha256": "9f38e0a5413d7c56bf8ba68a9e803f73e5178bccabfd142370001d82a401c32e"
     },
     {
-      "byte_len": 24570,
+      "byte_len": 25225,
       "key": "maintenance/index.html",
-      "sha256": "22b00fe13f489dca5dfb39b6dfb4dcde3c3aa8137323c27df4138b73b1e5e753"
+      "sha256": "0237935a876c1cff03111d1b8b0b1edf77489a97013a611108dba1c4e723853b"
     },
     {
-      "byte_len": 40006,
+      "byte_len": 40721,
       "key": "platforms/index.html",
-      "sha256": "69e0307b74ccf4713acbc822ad1c013a8f7ed0f96623f518b64026bf4cad14d9"
+      "sha256": "3c4d666c407841a44ece812010c1bfbeeac395f368b36929ae6f70048f8f2b52"
     },
     {
-      "byte_len": 18260,
+      "byte_len": 18885,
       "key": "release-policy/index.html",
-      "sha256": "6d4169e1ec1ead72939c2c9c24f723fc669064b761869298b7e7865e0e563e6f"
+      "sha256": "f780aca5c9372b5c8472fea24c35b7848b0e5d509d80415e7e409c7312884dbd"
     },
     {
-      "byte_len": 26204,
+      "byte_len": 26420,
       "key": "rollout/index.html",
-      "sha256": "b4a4d3b0809f242bc0b23e994a52811f07b2134f8b7fb8b00fb60d130634248f"
+      "sha256": "456f6e915f17dceb17bd890c16f67b2062a29609beb3e80b3ef4bdeed60947f9"
     },
     {
-      "byte_len": 42180,
+      "byte_len": 42895,
       "key": "rust/index.html",
-      "sha256": "23c401990ee023392c07283952c61c48b8979178ef3ec2700d26e7b46fb78e76"
+      "sha256": "8bdf52b8ff9fcc63eaf077b0e61e6d64970eb77866ad27840a72b6f6761abe30"
     },
     {
-      "byte_len": 23713,
+      "byte_len": 24428,
       "key": "scripting/index.html",
-      "sha256": "c7c14efa794262ec050578436dd2558ff3f4f172562fc07b3464f36adb753d61"
+      "sha256": "af0ba50b8c05d14f4de408661558f86517390324ec38ec0d9019e5394a48c9f5"
     },
     {
       "byte_len": 3377,
@@ -410,19 +410,19 @@
       "sha256": "d95857335326e0d9c225a4fcec10d4869cc3963591e216d026baae773f1dd5e7"
     },
     {
-      "byte_len": 30974,
+      "byte_len": 31689,
       "key": "use-case/index.html",
-      "sha256": "6ea584b8cc27798d789e74f85fc7d43e063973c581f1749967344ac470450eb3"
+      "sha256": "a8c46a6b63b72de10792f35fbc763683cbb721f3c5ea92472c825702ce952402"
     },
     {
-      "byte_len": 32644,
+      "byte_len": 33329,
       "key": "verification/index.html",
-      "sha256": "56dd7c689301b3306ff7ae8e2b12ba3f1ac95637f18f092435189b6fb1a371f5"
+      "sha256": "047a0beeba75ff94fd69042a546138884c0ccfdbb7df65ff67e933f4715ab54e"
     },
     {
-      "byte_len": 34519,
+      "byte_len": 35340,
       "key": "work-modes/index.html",
-      "sha256": "2042ee11195cf3da7ca2338c63838f06ba3618f8ee89f99ec113a396dd65d052"
+      "sha256": "6aa4205727dd7e1a4a8d06f2bb96cbffd0eadf5f0b685a25f68aa75ec53d7c7b"
     }
   ]
 }

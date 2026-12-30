@@ -6,8 +6,8 @@
     "subject": "The CritX development guidelines, version 1.3.0, as bound by cert-input.json",
     "root_goal": "G1",
     "revision": {
-      "number": 136,
-      "predecessor_sha256": "sha256:eb1064b5ff0bd0d61b3deaa5e00d988d385d87000626d4d83fa442a85275ef41"
+      "number": 139,
+      "predecessor_sha256": "sha256:03fb32e0596b2c093d4ce567a93881499991231108c05a6c465503015dc5d3b8"
     },
     "modules": []
   },
@@ -95,13 +95,13 @@
     {
       "id": "Sn6",
       "kind": "solution",
-      "statement": "The revision 71 index identifies the Microsoft commit, text digest, source and notice and lists the policy records and chapters.",
+      "statement": "The revision 72 index identifies the Microsoft commit, text digest, source and notice and lists the policy records and chapters.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "guidelines.json",
-        "sha256": "sha256:5e6bbb66d4aadde8af3eb73d5e217076087880bcce0d1ea85640a53f48773ed1",
+        "sha256": "sha256:135dda57cae55374780e9c655e6833ee8e3161cda2ec39bcc7f16d99b67d3840",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -161,7 +161,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:177b14aea61056cd55f00adb187047d9adc632530f815068524c4315f326b1f3",
+        "sha256": "sha256:1d89e7a7e933ff393e8fbf1b72b85a06894b18252a46d82553753ba8618e8bad",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -177,7 +177,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:177b14aea61056cd55f00adb187047d9adc632530f815068524c4315f326b1f3",
+        "sha256": "sha256:1d89e7a7e933ff393e8fbf1b72b85a06894b18252a46d82553753ba8618e8bad",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -193,7 +193,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:ce3119a330841c5775b851a308a2f01a4bcaf1ad260f608d2c297f4fdeacfd29",
+        "sha256": "sha256:2628afc5a9703c50a4a6424983ef287edc4cfda291d198e2acab8f626db1c319",
         "kind": "observed",
         "dimension": "schema_validated",
         "class": "technical_check",
@@ -209,7 +209,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:ce3119a330841c5775b851a308a2f01a4bcaf1ad260f608d2c297f4fdeacfd29",
+        "sha256": "sha256:2628afc5a9703c50a4a6424983ef287edc4cfda291d198e2acab8f626db1c319",
         "kind": "observed",
         "dimension": "evidence_linked",
         "class": "technical_check",
@@ -225,7 +225,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/double-build.json",
-        "sha256": "sha256:a339e62ab2f90849104e104f147f5244e39ad73048e110f3cb2272460631897c",
+        "sha256": "sha256:4238ab541f17b82ff8fb113fce48e353717f25e977fb3bd7d9bbc2f2f474d09d",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -235,7 +235,7 @@
     {
       "id": "G6",
       "kind": "goal",
-      "statement": "Source revision 71 indexes the 1.3.0 goals, rules, verification levels, activities, glossary and chapters. The offline check confirms that the SHA-256-bound records define G13 and its six CX-ADD-* rules and require add-bundle with add-check for candidates and releases.",
+      "statement": "Source revision 72 indexes the 1.3.0 goals, rules, verification levels, activities, glossary and chapters. The offline check confirms that the SHA-256-bound records define G13 and its six CX-ADD-* rules and require add-bundle with add-check for candidates and releases.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
