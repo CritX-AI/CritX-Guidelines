@@ -1,4 +1,36 @@
 {
+  "add_contract": {
+    "activity": "add-bundle",
+    "catalog_check": "add-check",
+    "goal": "G13",
+    "obligations": {
+      "candidate": "required",
+      "release": "required"
+    },
+    "release_types": {
+      "ids": [
+        "development",
+        "candidate",
+        "release"
+      ],
+      "namespace": "verification.json#/release_types",
+      "scope": "Release types name obligation columns. Activity IDs name rows in verification.json#/activities_by_release_type and domain IDs classify terms in glossary.json#/domains. Column IDs are unique within their own namespace.",
+      "unique": 3
+    },
+    "rule_fields": [
+      "statement",
+      "rationale",
+      "checked_by"
+    ],
+    "rules": [
+      "CX-ADD-CLAIM-FIRST",
+      "CX-ADD-CHALLENGE",
+      "CX-ADD-GRAPH-IMPACT",
+      "CX-ADD-TRANSFORM",
+      "CX-ADD-SEPARATION",
+      "CX-ADD-BUNDLE-GATE"
+    ]
+  },
   "ids": {
     "definitions": {
       "decisions.json#/decisions": 15,
@@ -88,7 +120,7 @@
     "schemas_sha256": "4b4842a4b152ecbc47737b17280447180baf625c75ddfeaf3dcbd8636b4a859a",
     "text_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
   },
-  "scope": "Offline comparison with policy 1.2.0 and local Microsoft sources",
+  "scope": "Offline checks of the 1.3.0 ADD contract, definition IDs, frozen 1.2.0 policy and local Microsoft sources",
   "upstream": {
     "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
     "decisions_sha256": "2daef62ab637bca58690e0ac94e6a64754cc1ea1986d5f0661046a6512bc1c17",
@@ -123,5 +155,5 @@
     ],
     "text_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
   },
-  "verifier_sha256": "f093e1012c6d6ee89a7582f814897a5ad67d62198ac7ea00c178612000aa2fe2"
+  "verifier_sha256": "e8bcc0d07076147db0311e6f3c452d3bade6f10fcdff58d946cea759b50ac90d"
 }

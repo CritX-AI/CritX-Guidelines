@@ -18,6 +18,10 @@ RULES_SCHEMA_SHA256 = "3c9629c8c730a3c167efeb252368cc00a53d01ff01f96218a5a444019
 SCHEMAS_SHA256 = "4b4842a4b152ecbc47737b17280447180baf625c75ddfeaf3dcbd8636b4a859a"
 MIT_SHA256 = "7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322"
 RECEIPT = Path("evidence/source-verification.json")
+ADD_RULE_IDS = [
+    "CX-ADD-CLAIM-FIRST", "CX-ADD-CHALLENGE", "CX-ADD-GRAPH-IMPACT",
+    "CX-ADD-TRANSFORM", "CX-ADD-SEPARATION", "CX-ADD-BUNDLE-GATE",
+]
 
 
 def require(ok: bool, message: str) -> None:
@@ -123,6 +127,21 @@ def check_upstream(index: dict, policy: dict, rules: dict) -> dict:
             "license": "MIT License, Microsoft Corporation", "license_sha256": MIT_SHA256}
 
 
+def nonblank(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def collect_ids(rows: list, location: str, seen: dict[str, str]) -> None:
+    require(isinstance(rows, list) and bool(rows), f"{location}: expected definitions")
+    for i, row in enumerate(rows):
+        here = f"{location}/{i}"
+        key = row.get("id") if isinstance(row, dict) else None
+        require(nonblank(key), f"{here}: missing ID")
+        if key in seen:
+            raise ValueError(f"duplicate ID {key[:128]!r} at {seen[key]} and {here}")
+        seen[key] = here
+
+
 def check_ids(rules: dict) -> dict:
     groups = {
         "goals.json": ["goals", "assumptions_of_use"],
@@ -139,17 +158,59 @@ def check_ids(rules: dict) -> dict:
         for field in fields:
             location = f"{path}#/{field}"
             rows = document[field]
-            require(isinstance(rows, list) and rows, f"{location}: expected definitions")
+            collect_ids(rows, location, seen)
             counts[location] = len(rows)
-            for i, row in enumerate(rows):
-                key = row["id"]
-                here = f"{location}/{i}"
-                require(isinstance(key, str) and key, f"{here}: missing ID")
-                if key in seen:
-                    raise ValueError(f"duplicate ID {key[:128]!r} at {seen[key]} and {here}")
-                seen[key] = here
     return {"unique": len(seen), "definitions": counts,
             "source_sha256": {name: digest(read(Path(name))) for name in groups}}
+
+
+def check_add_contract(rules: dict) -> dict:
+    goals = record(Path("goals.json"))["goals"]
+    require(any(goal["id"] == "G13" and goal.get("title") == "Assurance-driven design" for goal in goals),
+            "goals.json: restore G13 (Assurance-driven design)")
+    require("rules/add.json" in rules, "restore rules/add.json and its index entry")
+    family = rules["rules/add.json"]["rules"]
+    require([rule["id"] for rule in family] == ADD_RULE_IDS,
+            "rules/add.json: restore the six CX-ADD rules in policy order")
+    for rule in family:
+        key = rule["id"]
+        require(isinstance(rule.get("serves"), list) and "G13" in rule["serves"],
+                f"rules/add.json: {key} must serve G13")
+        for field in ("statement", "rationale"):
+            require(nonblank(rule.get(field)), f"rules/add.json: restore {key}.{field}")
+        checks = rule.get("checked_by")
+        require(isinstance(checks, list) and bool(checks), f"rules/add.json: restore {key}.checked_by")
+        for check in checks:
+            require(isinstance(check, dict) and check.get("kind") in ("tool", "review") and nonblank(check.get("by")),
+                    f"rules/add.json: specify a tool or review method in {key}.checked_by")
+
+    verification = record(Path("verification.json"))
+    release_types: dict[str, str] = {}
+    collect_ids(verification["release_types"], "verification.json#/release_types", release_types)
+    bundles = [row for row in verification["activities_by_release_type"] if row["id"] == "add-bundle"]
+    require(len(bundles) == 1, "verification.json: expected one add-bundle activity")
+    bundle = bundles[0]
+    catalog = bundle.get("catalog_checks")
+    require(isinstance(catalog, list) and "add-check" in catalog,
+            "verification.json: restore add-check in add-bundle.catalog_checks")
+    obligations = {}
+    for phase in ("candidate", "release"):
+        require(phase in release_types, f"verification.json: restore the {phase} release type")
+        column = bundle.get(phase)
+        require(isinstance(column, dict) and column.get("obligation") == "required",
+                f"verification.json: set add-bundle.{phase}.obligation to required")
+        obligations[phase] = column["obligation"]
+    return {
+        "goal": "G13", "rules": ADD_RULE_IDS, "rule_fields": ["statement", "rationale", "checked_by"],
+        "activity": bundle["id"], "catalog_check": "add-check", "obligations": obligations,
+        "release_types": {
+            "namespace": "verification.json#/release_types", "ids": list(release_types),
+            "unique": len(release_types),
+            "scope": "Release types name obligation columns. Activity IDs name rows in "
+                     "verification.json#/activities_by_release_type and domain IDs classify terms in "
+                     "glossary.json#/domains. Column IDs are unique within their own namespace.",
+        },
+    }
 
 
 def verify_sources() -> bytes:
@@ -157,11 +218,14 @@ def verify_sources() -> bytes:
     policy = check_policy(index)
     rules = {path.as_posix(): record(path) for path in sorted(Path("rules").glob("*.json"))}
     require(rules and sorted(rules) == sorted(index["records"]["rules"]), "rule files differ from the index")
+    for role in ("goals", "justifications", "verification", "decisions", "glossary"):
+        require(index["records"][role] == f"{role}.json", f"guidelines.json: restore the {role}.json binding")
     result = {
-        "scope": "Offline comparison with policy 1.2.0 and local Microsoft sources",
+        "scope": "Offline checks of the 1.3.0 ADD contract, definition IDs, frozen 1.2.0 policy and local Microsoft sources",
         "verifier_sha256": digest(read(Path(__file__))),
         "index_sha256": digest(read(Path("guidelines.json"))),
-        "policy": policy, "upstream": check_upstream(index, policy, rules), "ids": check_ids(rules),
+        "policy": policy, "ids": check_ids(rules), "add_contract": check_add_contract(rules),
+        "upstream": check_upstream(index, policy, rules),
     }
     return (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
 
@@ -199,7 +263,8 @@ def compare_guide(guide: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--guide", type=Path, help="compare this complete guide tree with both clean builds")
+    parser.add_argument("--guide", "--compare-guide", type=Path,
+                        help="compare this complete guide tree with both clean builds")
     parser.add_argument("--write-receipt", action="store_true", help="renew the offline source receipt")
     args = parser.parse_args()
     receipt = verify_sources()
