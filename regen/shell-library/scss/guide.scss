@@ -866,13 +866,18 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
   color: var(--muted-ink);
   text-decoration: none;
   font-weight: 500;
 
-  &:hover {
+  &:is(:hover, :focus-visible) {
+    border-color: var(--context-ink);
+    background: var(--context-hover);
     color: var(--context-ink);
-    text-decoration: underline;
+    text-decoration: none;
   }
 }
 
@@ -1899,7 +1904,6 @@ pre .tk-prompt {
   .page-tools:has(.doc-assurance-menu) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 0;
 
     .tool-link {
       width: fit-content;
