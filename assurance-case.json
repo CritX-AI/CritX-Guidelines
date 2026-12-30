@@ -6,8 +6,8 @@
     "subject": "The CritX development guidelines, version 1.3.0, as bound by cert-input.json",
     "root_goal": "G1",
     "revision": {
-      "number": 126,
-      "predecessor_sha256": "sha256:99d5368ec1c964852b292a5553785ca56df902a79c110cbb5936a6a6758155c4"
+      "number": 127,
+      "predecessor_sha256": "sha256:e6ef182c517d33f9842244363b94dd954c919cacb97e6930f73a125214d5fa7c"
     },
     "modules": []
   },
@@ -95,13 +95,13 @@
     {
       "id": "Sn6",
       "kind": "solution",
-      "statement": "The policy 1.3.0 index at source revision 70 names the Microsoft commit, text digest, source and notice. It lists goals.json, rules/add.json, rules/verify.json, verification.json, glossary.json and the chapters on culture, work modes, assurance, assurance-driven design and verification.",
+      "statement": "The policy 1.3.0 index at source revision 71 names the Microsoft commit, text digest, source and notice. It lists goals.json, rules/add.json, rules/verify.json, verification.json, glossary.json and the chapters on culture, work modes, assurance, assurance-driven design and verification.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "guidelines.json",
-        "sha256": "sha256:619205c544ed727bae2c5692b80a483343b170b4ae159aab0bdfe9d994e5b3b5",
+        "sha256": "sha256:5e6bbb66d4aadde8af3eb73d5e217076087880bcce0d1ea85640a53f48773ed1",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -161,7 +161,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:8f86786e09f9e650b2486f1ccd5db51b50b43b39e279768cb38c4718ce365d8c",
+        "sha256": "sha256:d3d6a07635e72e0a32aa1b442ca3071829d1dfb67f3db04e767f5f50694c310e",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -177,7 +177,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:8f86786e09f9e650b2486f1ccd5db51b50b43b39e279768cb38c4718ce365d8c",
+        "sha256": "sha256:d3d6a07635e72e0a32aa1b442ca3071829d1dfb67f3db04e767f5f50694c310e",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -187,13 +187,13 @@
     {
       "id": "Sn3",
       "kind": "solution",
-      "statement": "The schema rows pair each examined record with its schema, and the policy rows verify all 31 criteria in cert/policy.json including prefix-add. The case checks refer to the revision before Sn3, Sn4 and Sn5 were attached.",
+      "statement": "The schema rows pair each examined record with its schema, and the policy rows verify all 31 criteria in cert/policy.json including prefix-add. CERT checked a working copy with Sn3, Sn4 and Sn5 detached.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:e2115d6725d71f9ebb276f312f6dd2b76a7f0838eea133d2a530914995d08efd",
+        "sha256": "sha256:567522e7b9238c1b3a254774d9cad88345c34078578edf1b38feac37dbf22c8f",
         "kind": "observed",
         "dimension": "schema_validated",
         "class": "technical_check",
@@ -209,7 +209,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:e2115d6725d71f9ebb276f312f6dd2b76a7f0838eea133d2a530914995d08efd",
+        "sha256": "sha256:567522e7b9238c1b3a254774d9cad88345c34078578edf1b38feac37dbf22c8f",
         "kind": "observed",
         "dimension": "evidence_linked",
         "class": "technical_check",
@@ -225,7 +225,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/double-build.json",
-        "sha256": "sha256:fa63a6afdcc3c042dd3c2076f3c4b8043ac2dab50b51c20b75d8a0f5db109ba9",
+        "sha256": "sha256:2a3d0448c896adfe5da19231ce055ca47760d1777ce766d6d104cfe37da73f84",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -235,7 +235,7 @@
     {
       "id": "G6",
       "kind": "goal",
-      "statement": "Source revision 70 indexes the design goals, assurance-driven design and verification rules, verification levels, activities, glossary and related chapters. The offline source receipt binds the index and record files by SHA-256 and reports 188 distinct definition IDs, including 13 goals, 6 add-family rules, 12 verification rules, 5 strength levels, 16 verification activities and 45 glossary entries.",
+      "statement": "Source revision 71 indexes the design goals, assurance-driven design and verification rules, verification levels, activities, glossary and related chapters. The offline source receipt binds the index and record files by SHA-256 and reports 188 distinct definition IDs, including 13 goals, 6 add-family rules, 12 verification rules, 5 strength levels, 16 verification activities and 45 glossary entries.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
