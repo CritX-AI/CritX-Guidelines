@@ -1,4 +1,4 @@
-# Request targets via ci/<targets>/<name> or workflow_dispatch (all, linux, windows or macos).
+# Pushes and pull requests to main run every system. Request targets via ci/<targets>/<name> or workflow_dispatch (all, linux, windows or macos).
 # Request every release-blocking target for each release candidate.
 # Tested systems: Linux x86_64 (kernel 7.3, glibc 2.44); Windows 11 x64 build 26200; macOS 27 on Apple silicon; Rust 1.100.1.
 # Linux: the pinned Arch container provides glibc 2.44 on ubuntu-26.04 (host glibc 2.43); it uses the hosted kernel.
@@ -9,7 +9,9 @@
 name: Selected source checks
 on:
   push:
-    branches: ["ci/**"]
+    branches: [main, "ci/**"]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       targets:
@@ -29,8 +31,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.ref }}-${{ inputs.targets }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.head.sha || inputs.targets || github.event_name }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 env:
   REGEN_REF: ${{ inputs.regen_commit || 'review/white-rabbit' }}
   FOUNDATION_REF: ${{ inputs.foundation_commit || 'review/white-rabbit' }}
@@ -48,6 +50,7 @@ jobs:
     timeout-minutes: 90
     name: Indexed sources (ubuntu-26.04)
     if: >-
+      github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'linux')) ||
       (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/linux/')))
     runs-on: ubuntu-26.04
@@ -195,6 +198,7 @@ jobs:
     timeout-minutes: 90
     name: Indexed sources (xcode-27)
     if: >-
+      github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'macos')) ||
       (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/macos/')))
     runs-on: xcode-27
@@ -206,6 +210,7 @@ jobs:
     timeout-minutes: 90
     name: Indexed sources (windows-2025-vs2026)
     if: >-
+      github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'windows')) ||
       (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/windows/')))
     runs-on: windows-2025-vs2026
