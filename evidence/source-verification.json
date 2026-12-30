@@ -1,12 +1,45 @@
 {
+  "add_contract": {
+    "activity": "add-bundle",
+    "catalog_check": "add-check",
+    "goal": "G13",
+    "obligations": {
+      "candidate": "required",
+      "release": "required"
+    },
+    "release_types": {
+      "ids": [
+        "development",
+        "candidate",
+        "release"
+      ],
+      "namespace": "verification.json#/release_types",
+      "scope": "Release types name obligation columns. Activity IDs name rows in verification.json#/activities_by_release_type and domain IDs classify terms in glossary.json#/domains. Column IDs are unique within their own namespace.",
+      "unique": 3
+    },
+    "rule_fields": [
+      "statement",
+      "rationale",
+      "checked_by"
+    ],
+    "rules": [
+      "CX-ADD-CLAIM-FIRST",
+      "CX-ADD-CHALLENGE",
+      "CX-ADD-GRAPH-IMPACT",
+      "CX-ADD-TRANSFORM",
+      "CX-ADD-SEPARATION",
+      "CX-ADD-BUNDLE-GATE"
+    ]
+  },
   "ids": {
     "definitions": {
-      "decisions.json#/decisions": 14,
+      "decisions.json#/decisions": 15,
       "glossary.json#/domains": 6,
-      "glossary.json#/entries": 39,
+      "glossary.json#/entries": 45,
       "goals.json#/assumptions_of_use": 6,
-      "goals.json#/goals": 12,
+      "goals.json#/goals": 13,
       "justifications.json#/classes": 7,
+      "rules/add.json#/rules": 6,
       "rules/configuration.json#/rules": 9,
       "rules/doc.json#/rules": 10,
       "rules/platform.json#/rules": 6,
@@ -14,37 +47,42 @@
       "rules/scripting.json#/rules": 6,
       "rules/test.json#/rules": 6,
       "rules/trace.json#/rules": 3,
-      "rules/verify.json#/rules": 10,
-      "verification.json#/activities_by_release_type": 15,
+      "rules/verify.json#/rules": 12,
+      "verification.json#/activities_by_release_type": 16,
       "verification.json#/levels": 5
     },
     "source_sha256": {
-      "decisions.json": "c1575f485b199268c6cbceb3592a35067e4faa6fce4abda7958adf2680075ae0",
-      "glossary.json": "ed76413231c3480ae86919f30dc921b76b897b548cc304b07e6136f1a1da4061",
-      "goals.json": "e58d8bff10de136b66ffade70ea71779ce820a13297203011af092d3e0e863b3",
+      "decisions.json": "db800beb441786dda9ed1026df3a0ebc13516bd4db9f89efd29d3093e62fb9e3",
+      "glossary.json": "5c77609159710d807cb0a72b0227ca76280864b34ca0414c4b4e96a8520dee4c",
+      "goals.json": "4ded0128eb2d690c16d23d1932385ec057e2684c3579e20dd5e52ff8fe16445a",
       "justifications.json": "337696ec5170b827ded6b2af5911d0d745b62a2abf1d24cf6fa98908dc0a0b2c",
+      "rules/add.json": "c52c930de044d388608a95e56a9282d39396ab09764ab28a18f09d50c2fdf122",
       "rules/configuration.json": "11da8c1368cd11fb4d537bc16d81291e1f990598c339a7f69213feb754ffaf29",
       "rules/doc.json": "2a30544dd53f7bbd413da378d3fd4b79a8c3f1ef851ea7371bd3785a4e1d0147",
-      "rules/platform.json": "2bcf0a09db7a4d72ecec13be77a160101cc62668521bc547dc23dbb5b76ff2bd",
-      "rules/rust.json": "24b693c6a3380057562396461939ae20ae329595d88a48e35a9b11d7eb09e266",
+      "rules/platform.json": "cee3d5f9a33f389ecac3a8ec978036bcbcb6f3215855d86b53df85eb30638a1d",
+      "rules/rust.json": "fbc8580785ca64179562df2a59b6892bf231f6d0a31eb28f01c931a9cec0d393",
       "rules/scripting.json": "30ead31b11d681100bb49c2dc2bea71865053d4e439bde76a37f050832b6f018",
       "rules/test.json": "541154fd4a856a4468a45c32c8f6c5cd2a49ea43374a67a80e13200a2cec7bb0",
-      "rules/trace.json": "0e297e8ab4ea21021e36f0bd632bf5818e1470416a05b92be96138f45728879a",
-      "rules/verify.json": "71543bcabe837806468227ced7536f5ea97c876904deff40b78095aed21ca5ff",
-      "verification.json": "66e6f00a65c42c004ea82000723d2c07177a9a4c17d734e345405c1b9ec83b36"
+      "rules/trace.json": "c5b58ff41fef1ddc2aca92c0f9a1ffc0b9b0ffaaa4c6eee11cd5d7efef55ac1a",
+      "rules/verify.json": "9b3208d24d674ce3f828e8bcd11c2fe286d0c075f11dfec490842cd286d3fee3",
+      "verification.json": "4d835e603ff9c8b2b9b08f11147fdf00c4d9d5506d306caf91a021b202fc7acd"
     },
-    "unique": 171
+    "unique": 188
   },
-  "index_sha256": "15458755315fe16f42ef2640ca0dda06f85dd72babfed7fa34636837e3fa812d",
+  "index_sha256": "135dda57cae55374780e9c655e6833ee8e3161cda2ec39bcc7f16d99b67d3840",
   "policy": {
+    "added_criteria": [
+      "prefix-add"
+    ],
+    "baseline_schemas_sha256": "2054024e554f85912f482d7a579b7728c1b1658ebc1dd9bedcdbf899d89f5146",
     "baseline_sha256": "08ce245661a4d56a1a90653ed07b9a113cd95803ab684e296d55e77622404197",
     "changed_expectations": {
       "status": "release",
-      "version": "1.2.1"
+      "version": "1.3.0"
     },
     "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
     "criteria_preserved": 30,
-    "policy_sha256": "edfa4b876e72d32587ad50a3fd8b84ed4dc4d9cfe3b6d411ce5c78e2349614a4",
+    "policy_sha256": "7a5786360427b37bf81ad2d2b1dfb0e4731a2b81bd29ab5c0acff2b174188e96",
     "schemas": {
       "decisions": [
         "schema/decisions.schema.json",
@@ -68,7 +106,7 @@
       ],
       "rules": [
         "schema/rules.schema.json",
-        "30093d0cb7f1cd045b521a1fd53cf6c1947d291cae79c3f33cf865d103c81d22"
+        "3c9629c8c730a3c167efeb252368cc00a53d01ff01f96218a5a4440195784221"
       ],
       "upstream_decisions": [
         "schema/upstream-decisions.schema.json",
@@ -79,10 +117,10 @@
         "e401c7ce3a14f40d9942a8ac33e4646f01197835dbd152a1632acc8b73c5595f"
       ]
     },
-    "schemas_sha256": "2054024e554f85912f482d7a579b7728c1b1658ebc1dd9bedcdbf899d89f5146",
+    "schemas_sha256": "4b4842a4b152ecbc47737b17280447180baf625c75ddfeaf3dcbd8636b4a859a",
     "text_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
   },
-  "scope": "Offline comparison with policy 1.2.0 and local Microsoft sources",
+  "scope": "Offline checks of the 1.3.0 ADD contract, definition IDs, frozen 1.2.0 policy and local Microsoft sources",
   "upstream": {
     "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
     "decisions_sha256": "2daef62ab637bca58690e0ac94e6a64754cc1ea1986d5f0661046a6512bc1c17",
@@ -117,5 +155,5 @@
     ],
     "text_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
   },
-  "verifier_sha256": "3fc91ba06dbb101ee703bda85b4cddfd43843977d164112201e542e7bfdc5049"
+  "verifier_sha256": "e8bcc0d07076147db0311e6f3c452d3bade6f10fcdff58d946cea759b50ac90d"
 }

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="312" viewBox="0 0 684 312" role="img" aria-labelledby="title desc">
+  <title id="title">Work profile by risk and scope</title>
+  <desc id="desc">Apply the highest risk floor. For routine work choose quick without a specification or change with one. Use mission for planned work and release to prepare a candidate. After promotion, request owner authorization under AoU-5.</desc>
+  <style>
+    svg { color: #181c23; font: 17px "IBM Plex Sans", system-ui, sans-serif; }
+    text { text-anchor: middle; fill: currentColor; }
+    path, rect { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    rect { stroke: #8a97a6; stroke-width: 1.3; }
+    .label { font-weight: 600; }
+    .flow { color: #355da8; }
+    .owner { color: #a44933; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f5f7fa; }
+      rect { stroke: #556272; }
+      .flow { color: #7ca5f4; }
+      .owner { color: #e78f78; }
+    }
+  </style>
+  <text class="label" x="342" y="24">Highest risk floor and scope</text>
+  <path class="flow" d="M342 37v20H162q-8 0-8 8v14m-6-6 6 6 6-6 M342 57h224q8 0 8 8v14m-6-6 6 6 6-6 M389 57v22m-6-6 6 6 6-6"/>
+  <text x="154" y="104">Routine edits</text>
+  <text x="389" y="104">Planned work</text>
+  <text x="574" y="104">Release preparation</text>
+  <path class="flow" d="M154 116v12H84q-8 0-8 8v10m-6-6 6 6 6-6 M154 128h70q8 0 8 8v10m-6-6 6 6 6-6 M389 116v30m-6-6 6 6 6-6 M574 116v30m-6-6 6 6 6-6"/>
+  <rect x="6" y="150" width="140" height="76" rx="8"/>
+  <rect x="162" y="150" width="140" height="76" rx="8"/>
+  <rect x="318" y="150" width="142" height="76" rx="8"/>
+  <rect x="476" y="150" width="196" height="76" rx="8"/>
+  <text x="76" y="179">No spec</text>
+  <text x="232" y="179">With spec</text>
+  <text x="389" y="179">Plan review</text>
+  <text x="574" y="179">Candidate</text>
+  <g class="flow" font-family="monospace" font-size="17" font-weight="600">
+    <text x="76" y="207">quick</text>
+    <text x="232" y="207">change</text>
+    <text x="389" y="207">mission</text>
+    <text x="574" y="207">release</text>
+  </g>
+  <path class="flow" d="M574 226v46q0 8-8 8h-77m6-6-6 6 6 6"/>
+  <text class="label" x="388" y="286">Promote candidate</text>
+  <g class="owner">
+    <path d="M289 280h-26m6-6-6 6 6 6"/>
+    <text class="label" x="133" y="286">AoU-5 owner authorization</text>
+  </g>
+</svg>

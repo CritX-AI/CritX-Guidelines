@@ -1,6 +1,36 @@
 # Work modes and default tailoring
 
-Start with the smallest [[work-profile|profile]] that covers the change and its risks. The [policy index](../guidelines.json) defines four profiles in `critx.profile/1` format. Select one by `name@version`. An explicit selection overrides `quick@1.0.0`, the default, but cannot lower the repository's risk floors.
+Choose where CritX can store policy and run checks, then select the smallest [[work-profile|work profile]] that covers the change and its risks. All three project engagement modes use the same [verification routes for C, C++ and Rust](verification.md#verification-routes-by-language) and the same risk floors.
+
+## Choose a project engagement mode
+
+### Tailored new project (`greenfield`)
+
+Start with the supported targets, build configurations and failures the project must rule out. Commit `critx-guidelines.lock`, the `.critx/` catalog mappings, lint baselines and `proof-tools.toml` in the initial commit. Map each applicable check to its tools, inputs and expected reports. Start new components with empty violation baselines and apply the [workspace lints](rust.md#lint-baseline) to Cargo members.
+
+### Existing project (`migrated`)
+
+Keep the existing CMake/CTest, Make or Cargo jobs running. Map one suite at a time into the CritX Workflow catalog. Capture the expected test IDs in `critx.test-discovery/1` before execution, or retain native nextest discovery. Compare those IDs with the [mapped reports](assurance.md#map-existing-reports) alongside current CI before expanding the scope.
+
+Use the existing SARIF findings as the `lint-ratchet` baseline for each target and configuration. Reject new sites and remove fixed ones. Keep uncovered activities visible during migration. A candidate can carry a scoped `J-DEFERRED` entry under the [release activity rules](assurance.md#activities-by-release-type). A proposed [[deferral|deferral]] leaves the activity outstanding until the planning record covers it.
+
+### Zero-footprint external overlay (`external_overlay`)
+
+Use an [[external-overlay|external overlay]] for an upstream, supplier or frozen project whose checkout and environment must remain unchanged. Point `critx-workflow --root` at a separate directory. Keep `critx-guidelines.lock`, the `.critx/` catalog, baselines, `proof-tools.toml`, the [[verification-recipe|verification recipe]] (`critx.verification-recipe/1`) and `.critx/work/` records there.
+
+Bind the target revision and exact source bytes in an [[inventory|inventory]]. Stage those inputs in an isolated checkout. Direct build products, caches, temporary files, reports and process settings to the isolated run. Leave the target free of generated files, hooks, tool installations and environment changes. If a build writes into its source tree, run it on the staged copy and account for generated inputs there (CX-TEST-HERMETIC, CX-TEST-CLOSURE).
+
+### Assumptions in every mode
+
+The [assumptions of use](use-case.md#assumptions-of-use) apply to the project and any overlay. Use the trusted host and toolchains (AoU-1), select only enrolled remote runners (AoU-2) and build offline from pinned inputs (AoU-3). Keep one writer per tree and local state (AoU-4). Keep work private under the [release policy](../policies/release.md) (AoU-5).
+
+AoU-6 excludes a local adversary. Treat supplied files as bounded data and refuse malformed or oversized inputs (CX-RUST-REFUSE, CX-RUST-BOUNDS). Only the user or a trusted plan can select supplied code to execute. The checkout and its reports cannot select tools, readers or policy.
+
+## Select a work profile
+
+The [policy index](../guidelines.json) defines four profiles in `critx.profile/1` format. The default is `quick`. Apply the highest risk floor even when you select a profile explicitly.
+
+![Select a work profile from the highest risk floor and scope: routine edits choose quick or change, planned work uses mission, and release preparation promotes a candidate to AoU-5 owner authorization.](../docs/profile-selection.svg)
 
 - `quick`: reversible edits such as typos or local refactors that need no spec. Run only the affected checks and author no lifecycle record.
 - `change`: feature or bug-fix work backed by a spec. Keep the spec in git, import its requirements with ReGen, run affected checks, and trace each requirement to code and verification. Add a plan for consequential, severe or owner-judged scope.
@@ -41,6 +71,8 @@ Write each requirement as an observable, checkable statement. This spec changes 
 Declare `Domain` and `Targets` whenever the claim depends on them, and leave unspecified scope unknown instead of inferring platform coverage from the host running the test. Tag the implementation with `Implements: REQ-READER-1` in module docs and the check with `Verifies: REQ-READER-1` (CX-TRACE-TAG). This example proves one boundary observation; a claim over all oversized inputs requires a stronger method and explicit domain.
 
 Keep the [[requirement-set|requirement set]] source and trace tags in git. Test below, at and above the limit, and report unexamined links as gaps (see [`GAPS.md`](../GAPS.md) for current trace-check coverage). Have the [[critic|critic]] examine the plan and the [[reviewer|reviewer]] check the delivered parser and tests against `REQ-READER-1`. If routine work expands to either higher class, reuse the existing requirement IDs in the plan.
+
+The [assurance-driven design example](assurance-driven-design.md) splits the same document across two reads to catch a counter that resets between chunks.
 
 ## What the records answer
 

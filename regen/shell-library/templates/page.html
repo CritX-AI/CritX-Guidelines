@@ -1,27 +1,48 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: MIT -->
-{% macro section(key, label) -%}
+{% macro section(key, fallback="Additional pages") -%}
   {%- if key != "more" -%}
+  {%- set group = shared.groups | filter(attribute="id", value=key) | first -%}
   <svg class="section-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    {%- if key == "overview" %}
+    {%- if group.icon == "compass" %}
     <circle cx="10" cy="10" r="8"/>
     <path d="M14 6 11.5 11.5 6 14 8.5 8.5Z"/>
-    {%- elif key == "implementation" %}
+    {%- elif group.icon == "code" %}
     <path d="m6 5-4.5 5L6 15m8-10 4.5 5-4.5 5M11.5 3l-3 14"/>
-    {%- elif key == "verification" %}
+    {%- elif group.icon == "shield-check" %}
     <path d="M10 1.75 17 4.5v4.25c0 4.25-2.5 7.25-7 9.5-4.5-2.25-7-5.25-7-9.5V4.5Z"/>
     <path d="m6.75 9.5 2.25 2.25 4.25-4.5"/>
-    {%- elif key == "lifecycle" %}
+    {%- elif group.icon == "git-branch" %}
     <circle cx="5" cy="4" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="15" cy="5" r="2"/>
     <path d="M5 6v8m10-7c0 6-10 2-10 7"/>
     {%- endif %}
   </svg>
-  {% endif %}{{ label }}
-{%- endmacro section %}
+  {{ group.label }}
+  {%- else -%}
+  {{ fallback }}
+  {%- endif -%}
+{%- endmacro section -%}
+
+{# The index ends with one Markdown h3 and list per group. Keep ReGen's
+   rendered lists intact, including inline links, terms and rule references. #}
+{%- macro guide_map(body) -%}
+  {%- set parts = body | split(pat='<h3 id="') -%}
+  {{ parts | first | safe }}
+  <div class="cx-guide-map">
+    {%- for part in parts | slice(start=1) %}
+      {%- set key = part | split(pat='"') | first %}
+      <section class="cx-guide-map__group" data-section="{{ key }}" aria-labelledby="{{ key }}">
+        <h3 id="{{ key }}">{{ self::section(key=key) }}</h3>
+        {{ part | split(pat="</h3>") | last | trim | safe }}
+      </section>
+    {%- endfor %}
+  </div>
+{%- endmacro guide_map %}
+
 {%- set_global active_group_key = "more" -%}
-{%- set_global active_group_label = "Additional pages" -%}
+{%- set active_fallback = "Additional pages" -%}
 {%- if translation_id is starting_with("footer-notice-") -%}
-  {%- set_global active_group_label = "Text file" -%}
+  {%- set active_fallback = "Text file" -%}
 {%- endif -%}
 {%- set_global planned_ids = [] -%}
 {%- set groups = [] -%}
@@ -30,7 +51,6 @@
   {%- set_global planned_ids = planned_ids | concat(with=group.pages) -%}
   {%- if translation_id in group.pages %}
     {%- set_global active_group_key = group.id %}
-    {%- set_global active_group_label = group.label %}
   {%- endif %}
 {%- endfor %}
 <html lang="{{ language.code }}" dir="{{ language.direction }}" data-section="{{ active_group_key }}">
@@ -48,7 +68,7 @@
   {% for name in ["regen-viewport.css", "regen-explorer.css", "regen-showcase.css", "regen-diagram.css", "regen-exploration.css", "regen-terms.css"] %}{% if assets[name] is defined and assets[name] %}<link rel="stylesheet" href="{{ assets[name] }}">
   {% endif %}{% endfor %}{% if libraries is defined and libraries %}{% for href in library_stylesheets %}<link rel="stylesheet" href="{{ href }}">
   {% endfor %}{% for script in library_scripts %}<script {% if script.kind == "module" %}type="module"{% else %}defer{% endif %} src="{{ script.src }}"></script>
-  {% endfor %}{% endif %}{% for name in ["regen-viewport.js", "regen-explorer.js", "regen-showcase.js", "regen-diagram.js", "regen-exploration.js", "regen-terms-data.js", "regen-terms.js"] %}{% if assets[name] is defined and assets[name] %}<script defer src="{{ assets[name] }}"></script>
+  {% endfor %}{% endif %}{% for name in ["regen-search.js", "regen-viewport.js", "regen-explorer.js", "regen-showcase.js", "regen-diagram.js", "regen-exploration.js", "regen-terms-data.js", "regen-terms.js"] %}{% if assets[name] is defined and assets[name] %}<script defer src="{{ assets[name] }}"></script>
   {%- endif %}{% endfor %}
 </head>
 <body>
@@ -56,32 +76,48 @@
 
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand-link" href="{{ site_root }}index.html" aria-label="{{ project.title }} home">
+      <a class="brand-link" href="{{ site_root }}index.html" aria-label="CritX Guidelines home">
         {%- if shell_assets is defined %}
         <img class="brand-mark brand-silver" src="{{ shell_assets['r1.svg'] }}" width="44" height="44" alt="">
         <img class="brand-mark brand-paper" src="{{ shell_assets['r1-paper.svg'] }}" width="44" height="44" alt="">
         {%- endif %}
         <span class="brand-text">
-          <span class="brand-title">{{ project.title }}</span>
-          <span class="brand-subtitle">CritX policy guide</span>
+          <span class="brand-title">CritX Guidelines</span>
         </span>
       </a>
 
-      <form class="guide-search" data-guide-search role="search" hidden>
-        <label class="sr-only" for="guide-filter">Filter chapters</label>
-        <input class="guide-search-input" id="guide-filter" type="search" autocomplete="off" placeholder="Filter chapters">
-        <p class="guide-search-status" role="status" aria-live="polite"></p>
+      {%- if assets["regen-search-data.js"] is defined %}
+      <form class="guide-search" data-guide-search hidden role="search"
+            data-search-index="{{ assets['regen-search-data.js'] }}" data-page="{{ page.data.planned_route }}" data-root="{{ site_root }}">
+        <div class="search-field">
+          <label for="guide-search">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.75"/><path d="m13 13 4.5 4.5"/>
+            </svg>
+            <span class="sr-only">Search the guide</span>
+          </label>
+          <input class="guide-search-input" id="guide-search" type="search" autocomplete="off" spellcheck="false"
+                 aria-keyshortcuts="/" aria-controls="search-results" placeholder="Search the guide" maxlength="120">
+        </div>
+        <section id="search-results" aria-label="Search results" hidden>
+          <div class="search-tools">
+            <span role="status" aria-live="polite"></span>
+            <button type="button" data-prev aria-label="Previous results" hidden>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+            </button>
+            <button type="button" data-next aria-label="Next results" hidden>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+            </button>
+            <button type="button" data-close aria-label="Close search">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg>
+            </button>
+          </div>
+          <ol></ol>
+        </section>
       </form>
+      {%- endif %}
 
       <div class="header-controls">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme" hidden>
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <circle cx="10" cy="10" r="4.2" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M10 2.2V4.2M10 15.8V17.8M2.2 10H4.2M15.8 10H17.8M4.5 4.5L5.9 5.9M14.1 14.1L15.5 15.5M15.5 4.5L14.1 5.9M5.9 14.1L4.5 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span class="icon-btn-label" data-theme-label>Theme</span>
-        </button>
-
         <details class="reading-options" data-reading-options hidden>
           <summary class="icon-btn" aria-label="Reading options">
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -90,7 +126,7 @@
               <circle cx="13" cy="10" r="1.8" fill="var(--void)" stroke="currentColor" stroke-width="1.5"/>
               <circle cx="8.5" cy="14.5" r="1.8" fill="var(--void)" stroke="currentColor" stroke-width="1.5"/>
             </svg>
-            <span class="icon-btn-label">Options</span>
+            <span class="icon-btn-label">Reading options</span>
           </summary>
           <form class="reading-sheet">
             <p class="reading-notice" data-reading-notice role="status"></p>
@@ -117,6 +153,11 @@
             <button class="icon-btn reading-reset" type="reset">Reset options</button>
           </form>
         </details>
+        <a class="icon-btn repository-link" href="https://github.com/CritX-AI/CritX-Guidelines" aria-label="CritX Guidelines on GitHub" title="CritX Guidelines on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-1.96c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.69 2.58 1.2 3.2.92.1-.71.39-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.14-2.96-.12-.28-.5-1.4.11-2.92 0 0 .92-.3 3.03 1.13a10.6 10.6 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.52.23 2.64.11 2.92.71.78 1.14 1.76 1.14 2.96 0 4.23-2.57 5.16-5.03 5.43.4.34.75 1.01.75 2.04v2.92c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/>
+          </svg>
+        </a>
       </div>
     </div>
     <p class="reading-notice" data-reading-notice role="status"></p>
@@ -127,7 +168,7 @@
       <details class="docs-navigation" data-guide-navigation open>
         <summary>
           <span>Chapters</span>
-          <span class="pager-label group-badge">{{ self::section(key=active_group_key, label=active_group_label) }}</span>
+          <span class="pager-label group-badge">{{ self::section(key=active_group_key, fallback=active_fallback) }}</span>
         </summary>
         <nav aria-label="Guidelines chapters">
           {%- set_global pager_previous = false %}{% set_global pager_next = false %}{% set_global pager_found = false -%}
@@ -142,13 +183,11 @@
           {%- for key in keys -%}
             {%- if key == "more" -%}
               {%- set ids = extra_ids -%}
-              {%- set label = "Additional pages" -%}
             {%- else -%}
               {%- set group = groups | filter(attribute="id", value=key) | first -%}
               {%- set ids = group.pages -%}
-              {%- set label = group.label -%}
             {%- endif %}
-          <p class="nav-group" id="nav-group-{{ key }}" data-nav-group="{{ key }}" data-section="{{ key }}">{{ self::section(key=key, label=label) }}</p>
+          <p class="nav-group" id="nav-group-{{ key }}" data-nav-group="{{ key }}" data-section="{{ key }}">{{ self::section(key=key) }}</p>
           <ul aria-labelledby="nav-group-{{ key }}" data-nav-list="{{ key }}" data-section="{{ key }}">
             {%- for id in ids %}
               {%- set item = navigation | filter(attribute="id", value=id) | first -%}
@@ -157,11 +196,9 @@
               {%- elif not pager_found -%}
                 {%- set_global pager_previous = item -%}
                 {%- set_global pager_previous_key = key -%}
-                {%- set_global pager_previous_label = label -%}
               {%- elif not pager_next -%}
                 {%- set_global pager_next = item -%}
                 {%- set_global pager_next_key = key -%}
-                {%- set_global pager_next_label = label -%}
               {%- endif %}
             <li><a href="{{ item.path }}"{% if item.id == translation_id %} aria-current="page"{% endif %}>{% if item.id == "p00-index" %}Overview{% else %}{{ item.title }}{% endif %}</a></li>
             {%- endfor %}
@@ -177,13 +214,33 @@
       </details>
     </aside>
 
-    {%- if page.data.contents is defined and page.data.contents %}
+    {%- if page.data.contents is defined and page.data.contents | length > 0 %}
     <details class="page-contents" data-page-contents>
       <summary>On this page</summary>
       <nav aria-label="On this page">
         <ul>
+          {%- set core_values = ["integrity", "respect", "discernment", "balance"] %}
+          {%- set_global values_listed = false %}
           {%- for heading in page.data.contents %}
-          <li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+          {%- if translation_id == "p00a-culture" and heading.id in core_values and heading.level == 2 %}
+          {%- if not values_listed %}
+          <li aria-level="1" data-level="2">
+            <span class="toc-group">Core values</span>
+            <ul>
+              {%- for value in page.data.contents %}
+              {%- if value.id in core_values and value.level == 2 %}
+              <li aria-level="2" data-level="3"><a href="#{{ value.id }}">{{ value.title }}</a></li>
+              {%- endif %}
+              {%- endfor %}
+            </ul>
+          </li>
+          {%- set_global values_listed = true %}
+          {%- endif %}
+          {%- elif heading.level == 1 %}
+          <li aria-level="1" data-level="1"><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+          {%- else %}
+          <li aria-level="{{ heading.level - 1 }}" data-level="{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+          {%- endif %}
           {%- endfor %}
         </ul>
       </nav>
@@ -192,9 +249,30 @@
 
     <main id="content" class="guide-main" tabindex="-1"{% if page.data.terms is defined and page.data.terms %} data-regen-terms-glossary="{{ page.data.terms.glossary }}" data-regen-terms-exclude="{{ page.data.terms.exclude }}"{% endif %}>
       <nav class="page-tools" aria-label="Page tools">
-        <span class="group-badge">{{ self::section(key=active_group_key, label=active_group_label) }}</span>
-        <a class="tool-link" href="{{ page.data.source_url }}">{% if translation_id is starting_with("footer-notice-") %}Raw text{% else %}Original Markdown{% endif %}</a>
-        <a class="tool-link" href="{{ site_root }}agents/all.txt">Plain-text agent edition</a>
+        <a class="tool-link" href="{{ page.data.source_url }}">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 2v10m-4-4 4 4 4-4M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/>
+          </svg>
+          {% if translation_id is starting_with("footer-notice-") %}Raw text{% else %}Original Markdown{% endif %}
+        </a>
+        <a class="tool-link" href="{{ site_root }}agents/all.txt">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2h8l4 4v12H4zM12 2v4h4M7 10h6m-6 4h4"/>
+          </svg>
+          Plain-text agent edition
+        </a>
+        {%- if page.data.assurance is defined and page.data.assurance | length > 0 %}
+        <details class="doc-assurance-menu">
+          <summary>Assurance</summary>
+          <ul aria-label="Related assurance claims">
+            {%- for claim in page.data.assurance %}
+            {%- set claim_ref = claim %}
+            {%- if ":" not in claim %}{% set claim_ref = "guidelines:" ~ claim %}{% endif %}
+            <li><a class="doc-assurance-chip" data-assurance-claim="{{ claim_ref }}" href="https://critx.ai/assurance/#argument-map-node-{{ claim_ref }}">{{ claim }}</a></li>
+            {%- endfor %}
+          </ul>
+        </details>
+        {%- endif %}
       </nav>
 
       {%- if translation_id == "p06-platforms" %}
@@ -207,20 +285,30 @@
       {%- endif %}
 
       <article class="guide-article{% if translation_id == "p00-index" %} guide-index{% endif %}">
+        {%- if translation_id == "p00-index" %}
+        {{ self::guide_map(body=page.data.body) }}
+        {%- elif translation_id == "footer-notice-license" %}
+        {# Keep the title in a paragraph for ReGen's passage index. #}
+        {%- set heading = "<p>" ~ page.title ~ "</p>" %}
+        <h1>{{ page.title }}</h1>
+        <p class="verbatim-file-hint"><a href="{{ page.data.source_url }}">Read the {{ page.title }} as plain text</a>.</p>
+        {{ page.data.body | trim_start_matches(pat=heading) | safe }}
+        {%- else %}
         {{ page.data.body | safe }}
+        {%- endif %}
       </article>
 
       {%- if pager_found and (pager_previous or pager_next) %}
       <nav class="page-pager" aria-label="Chapter navigation">
         {%- if pager_previous %}
         <a class="page-pager-previous" data-section="{{ pager_previous_key }}" rel="prev" href="{{ pager_previous.path }}">
-          <span class="pager-label">Previous {{ self::section(key=pager_previous_key, label=pager_previous_label) }}</span>
+          <span class="pager-label">Previous {{ self::section(key=pager_previous_key) }}</span>
           <span>{% if pager_previous.id == "p00-index" %}Overview{% else %}{{ pager_previous.title }}{% endif %}</span>
         </a>
         {%- endif %}
         {%- if pager_next %}
         <a class="page-pager-next" data-section="{{ pager_next_key }}" rel="next" href="{{ pager_next.path }}">
-          <span class="pager-label">Next {{ self::section(key=pager_next_key, label=pager_next_label) }}</span>
+          <span class="pager-label">Next {{ self::section(key=pager_next_key) }}</span>
           <span>{{ pager_next.title }}</span>
         </a>
         {%- endif %}
@@ -241,17 +329,21 @@
     </main>
 
     <footer class="guide-footer">
-      <span>© 2026 Jan Toennemann (MIT)</span>
-      {%- if shared.footer_notices is defined and shared.footer_notices %}
-      {%- for notice in shared.footer_notices %}
-      {%- set target = navigation | filter(attribute="id", value=notice.id) | first %}
-      <a href="{{ target.path }}"{% if notice.id == translation_id %} aria-current="page"{% endif %}>{{ notice.title }}</a>
-      {%- endfor %}
-      {%- elif shared.footer_notices is not defined and libraries is defined and libraries["guidelines-shell"].notices is defined and libraries["guidelines-shell"].notices %}
-      {%- for notice in libraries["guidelines-shell"].notices %}
-      <a href="{{ notice }}">Notices</a>
-      {%- endfor %}
-      {%- endif %}
+      <span>© 2026 Jan Toennemann</span>
+      <nav class="guide-footer-links" aria-label="License and notices">
+        {%- set license = navigation | filter(attribute="id", value="footer-notice-license") | first %}
+        <a href="{{ license.path }}"{% if license.id == translation_id %} aria-current="page"{% endif %}>License (MIT)</a>
+        {%- if shared.footer_notices is defined %}
+        {%- for notice in shared.footer_notices %}
+        {%- set target = navigation | filter(attribute="id", value=notice.id) | first %}
+        <a href="{{ target.path }}"{% if notice.id == translation_id %} aria-current="page"{% endif %}>{{ notice.title }}</a>
+        {%- endfor %}
+        {%- elif libraries is defined and libraries["guidelines-shell"].notices is defined %}
+        {%- for notice in libraries["guidelines-shell"].notices %}
+        <a href="{{ notice }}">Notices</a>
+        {%- endfor %}
+        {%- endif %}
+      </nav>
     </footer>
   </div>
 </body>

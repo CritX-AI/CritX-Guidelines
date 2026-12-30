@@ -7,8 +7,8 @@ Run the same check definitions locally and in CI, scoped to the affected change 
 | Where | What to do |
 | --- | --- |
 | Local work | Run affected checks before handing off a change. Use the host validation guard where available (or platform resource and process limits) with a dedicated Cargo target directory per active validation; keep routine edit-test-fix loops free of manual gates. |
-| Local pre-commit | In the release repository layout, run `.githooks/pre-commit` for applicable local checks on `main`; other branches skip it. |
-| CI | Use the shared `ci/workflow-template.yml` (CX-TEST-CI-ENV), requesting targets via a CI branch or manual dispatch and comparing against trusted base rules. Select affected lint, test, proof, trace, and documentation checks; keep release trains and publication jobs out of routine CI. |
+| Local pre-commit | In the release repository layout, run `.githooks/pre-commit` for applicable local checks on `main` (or when `CRITX_PRE_COMMIT=1` is set), including offline `critx-cert` assurance-case verification when `critx-cert` is installed; routine feature branches skip it by default. |
+| CI | Use the shared `ci/workflow-template.yml` (CX-TEST-CI-ENV), requesting targets via a CI branch or manual dispatch and comparing against trusted base rules. Select affected lint, test, proof, trace, and documentation checks. Run `critx-cert` offline to compare `nextest` discovery with JUnit reports and examine `assurance-case.json` and staged `critx.add-bundle/2` handoffs. Keep release trains and publication jobs out of routine CI. |
 | Native and release checks | Run planned suites and feature sets across supported targets on enrolled runners, which accept sources and run catalog suites without prompting. Count every missing required cell as unexamined, never as a pass. |
 
 Verify check availability before relying on a result; [`GAPS.md`](../GAPS.md) lists checks current tools cannot yet perform. A recorded test observation can support its own claim while another required check remains unavailable, without ever counting as a pass for that unrun obligation.
@@ -21,7 +21,11 @@ Track existing violation sites by lint, crate, file, and item. New crates start 
 
 ## Deterministic checks
 
-Pin static checks to exact tool versions, configuration, selected inputs, and target, running offline so identical inputs always reproduce the same verdict. For empirical checks, record the environment, limits, and seeds as applicable. A failure followed by a pass on unchanged inputs leaves the obligation unmet; retain both attempts, treating a passing retry after a verified infrastructure interruption as a distinct case. Reserve human review for rules requiring judgment (`checked_by` entries of kind `review`).
+In a consumer repository, set `GUIDELINES_ROOT` to the guidelines checkout and [pin the policy](maintenance.md#pinning-and-updating) with `critx-workflow guidelines update --from "$GUIDELINES_ROOT"`. In CI, add `--check` to detect drift without changing the lock or lint settings. Follow every `checked_by` entry for each applicable rule. A tool result alone cannot settle a review finding.
+
+![Pin guidelines into critx-guidelines.lock, run automated tool checks and delivery review, verify any J-* deviation rationale, and examine the frozen inventory offline with critx-cert.](../docs/enforcement.svg)
+
+Pin static checks to the exact tools, configuration, inputs and target. Run them offline. For empirical checks, record the environment, limits and seeds as applicable. Retain every attempt. A pass after a failure on unchanged inputs leaves the obligation unmet. A verified infrastructure interruption permits a retry.
 
 ## Justification classes
 

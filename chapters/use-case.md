@@ -2,7 +2,7 @@
 
 You run CritX with your [[agent|agents]] inside your own account on machines you control, with no shared server or user directory to administer. Collaborators on the same team or across organizations share specifications, records, pins, and evidence through git so every participant's tools read identical bytes and reproduce the same checks.
 
-Every rule in this guide follows from the design goals and assumptions of use below.
+Use the design goals and [assumptions of use](#assumptions-of-use) to check whether the guidelines fit your project. Foundation defines the [assurance-driven design model](https://critx.ai/foundation/assurance-driven-design/). The [`CX-ADD-*` rules](assurance-driven-design.md) apply it to repository changes.
 
 ```regen-include
 goals

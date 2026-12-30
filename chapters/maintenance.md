@@ -27,7 +27,9 @@ The index records the policy version. Each rule retains the version that introdu
 
 ## Pinning and updating
 
-Record the full guidelines commit and the policy `version` from [`guidelines.json`](../guidelines.json) in every consuming repository so CI can check out that commit and compare lint tables against `lints/workspace-lints.toml` (allowing declared exceptions). The lock updater writes `version` and `commit` into `critx-guidelines.lock` alongside two SHA-256 digests, each hashing a canonical `critx.inventory/1` of committed files:
+Record the full guidelines commit and policy `version` from [`guidelines.json`](../guidelines.json) in the consuming project. In [overlay mode](work-modes.md#choose-a-project-engagement-mode), the [[external-overlay|external overlay]] holds the lock and lint settings. Run the updater there and keep all target-specific changes in the isolated build.
+
+CI checks out the pinned guidelines commit and compares Cargo lint tables against `lints/workspace-lints.toml` with any declared exceptions. The lock updater writes `version` and `commit` into `critx-guidelines.lock` alongside two SHA-256 digests. Each digest covers a canonical `critx.inventory/1` of committed files.
 
 - `policy_sha256` covers exactly the paths in `records.rules`, `records.justifications`, `records.verification`, `release_policy`, `profiles`, `lints`, `checks.policy`, `upstream.file`, and `upstream.decisions`, plus any tailoring records declared in the index.
 - `inventory_sha256` covers those same files, `guidelines.json` itself, and every remaining path in `records`, `chapters`, `checks`, `schemas`, and `upstream.licence_file` (including the CI template, nextest configuration, assurance case, and Microsoft notice). Do not follow links inside listed files; unlisted files such as `LICENSE`, `NOTICE.md`, rendering templates, `evidence/`, and `cert-input.json` belong to neither digest.

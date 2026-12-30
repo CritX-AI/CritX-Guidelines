@@ -1,6 +1,30 @@
 # Assurance and verification strategy
 
-A source file can match its pin and still be missing from a release archive. Tie each [[claim|claim]] to [[evidence|evidence]] about the artifact it names.
+Tie each [[claim|claim]] to [[evidence|evidence]] for the exact artifact, configuration and target it covers. For dependable tools, trace the specified behavior through the implementation to its checks. For safety-critical systems, also connect each safety requirement to the hazard it controls, the operating assumptions and the remaining system-level checks. A proof about a function covers only its part of that argument.
+
+## Bind evidence across projects
+
+The [project engagement mode](work-modes.md#choose-a-project-engagement-mode) determines where CritX Workflow reads the policy and records its work. The property, target and required method determine which results the claim needs.
+
+| Mode | Basis for the comparison | What to keep visible |
+| --- | --- | --- |
+| `greenfield` | The first committed policy lock, catalog mappings, proof pins and lint baselines | Expected tests and proof obligations for each build configuration |
+| `migrated` | The established CI suite, its discovery manifest and the SARIF baseline for each target | Differences in case IDs, outcomes and finding sites, plus activities still outside the migration |
+| `external_overlay` | The target revision and file digests paired with the policy, catalog and recipe in the [[external-overlay|external overlay]] | Which inputs came from the target and which came from the overlay, including external harnesses and stubs |
+
+Use `critx-workflow work` to select scope and `critx-workflow run` to dispatch the catalog checks. Keep the original reports alongside derived views in the frozen [[inventory|inventory]]. Link the result to the matching requirement and GSN goal. A [[verification-recipe|verification recipe]] describes how to repeat a check. Keep its [independent replay result](verification.md#offline-examination-and-independent-replay) separate from the offline examination of the first attempt.
+
+### Map existing reports
+
+Select the ReGen mapping for the producer's report format in the trusted catalog. Record its version, the original and mapped digests and any omitted fields (CX-ADD-TRANSFORM). The following mapping names identify the required conversion. Check the installed tools and [custom mappings](../GAPS.md) before relying on a conversion.
+
+| ReGen mapping | Compare | Unresolved evidence |
+| --- | --- | --- |
+| `ctest-xml` | Test IDs and outcomes in JUnit against `critx.test-discovery/1` for the same configuration | Missing, duplicate, skipped or unexpected cases |
+| `cppcheck-xml`, `clang-tidy` | Rule and site identities in SARIF against the matching `lint-ratchet` baseline | New sites, lost identities or findings absent only because the scan scope changed |
+| `cbmc-json`, `kani-json` | Harness and property IDs, reachability, unwinding and outcomes against the planned obligations | Unreachable properties, insufficient bounds, incomplete runs or omitted results |
+
+Use native nextest discovery and JUnit directly when available. Preserve original proof reports with the `critx-proof-receipt/1` record. A mapping that loses an outcome cannot support a claim about that outcome.
 
 ## Worked case: did the archive keep both files?
 
@@ -80,46 +104,39 @@ Suppose you package the [Microsoft Rust guidelines](#doc-diagram-1-view-sources-
 
 Use [[gsn-argument|Goal Structuring Notation (GSN)]] to organize shipped safety and security claims in [one central argument](use-case.md). Routine changes run the affected checks without requiring a new argument.
 
+When a claim changes, use Foundation's [assurance-driven design](https://critx.ai/foundation/assurance-driven-design/) model to challenge its assumptions and apply the [`CX-ADD-*` handoff rules](assurance-driven-design.md) to the affected scope.
+
 Give each product a module with one top goal per release: the product is acceptably safe and secure for its intended use under the stated [[assumption-of-use|assumptions of use]]. Keep cross-product claims at release level. Break each goal down by fault or threat, naming the asset, trust boundary, consequence, and control. For example, a runner controller that credits stale results could report untested code as verified. Check both the matching case and the controller's response to a changed input.
 
 Link each activity to the claim it checks. Each [[solution|solution]] cites typed evidence for the exact inputs, including source and dependency digests, tools, flags, features, and targets that affect the result. Show the method's [[verification-strength|verification strength]], freshness, and covered source digest. Record objections as counter-goals and leave goals without support undeveloped.
 
 Render the argument with ReGen. Pair the diagram with a [keyboard-navigable text view](documentation.md#documentation-guidelines) that exposes the same claims, relationships, status, and evidence on a phone or desktop. Use one plain sentence per claim and link domain terms to the shared glossary. ReGen rejects unknown explicit references; review unmarked terms separately.
 
-At release, bind the argument to the delivery and map shipped artifact digests to their build inputs and evidence. Examination checks case structure and the supplied bindings without running the checks or judging the claims. The owner judges reserved residual-risk criteria separately from [release authorization](../policies/release.md).
-
-## Methods by what they demonstrate
-
-| Demonstrates | Method | Runs in |
-| --- | --- | --- |
-| Behavior matches the specification | Specification-derived tests with nextest; ReGen round-trip measurements for transformations | When the relevant behavior changes |
-| No panic, overflow, or out-of-bounds access in a stated kernel domain | Kani assertions paired with lints flagging risky code | As selected by the activity table |
-| Undefined behavior detected on exercised paths | Miri on allowlisted crates (`unsafe` is forbidden by default; account for `unsafe` dependencies and foreign code as residual risk) | Changed allowlisted code in development; shipped allowlisted crates for a candidate or release |
-| Robustness against untrusted input | Tests at every configured limit, property-based tests, and fuzzing | Affected input checks; fuzz scope and budget follow the release column |
-| Protocol and refinement properties | Lean model paired with a separate mechanical agreement check against the Rust kernel | When the model, kernel, or agreement program changes; all shipped models for a candidate or release |
-| Platform behavior | [[platform-cell|Native cells]] on Linux, Windows, and macOS | Affected products in development; shipped configurations for a candidate or release |
-| Design conformance | Independent review of the exact delivered bytes, binding the reviewed digest, route, findings, and dispositions (a planning verdict does not count) | As required by profile, risk class, and release column |
+At release, bind the argument to the delivery and map shipped artifact digests to their build inputs and evidence. Offline examination verifies case structure and supplied bindings without rerunning producers or judging claims; the owner judges reserved residual-risk criteria separately from [release authorization](../policies/release.md).
 
 ## Verification strength
 
-Name the property, input domain, targets, and required method for each claim. Verification strengths distinguish methods rather than scores. A thorough example suite cannot satisfy a bounded proof requirement, and unknown coverage never closes a claim.
+Name the property, input domain, targets and required method for each claim. Each strength identifies a distinct method. A thorough example suite cannot satisfy a bounded proof requirement, and unknown coverage leaves the claim open.
 
 ```regen-include
 verification-levels
 ```
 
-## How methods work together
+### Complementary methods across tiers
 
-- Pair each [bounded or tied model proof](#verification-strength) with a complementary method. Native cells exercise platforms the proof abstracts away. Fuzzing can probe beyond a Kani [[bound|bound]].
-- Match assumptions to production scope. Derive a Kani harness's unwinding bound from its input domain and check that every production entry path respects that domain. A Lean proof earns Rust credit only where [mechanical agreement is exhaustive](verification.md#rules). A review covers only the scope and bytes it names.
-- Report [stale results](verification.md#rules) as stale. A stale proof earns no credit at a lower strength, and 100% line coverage does not turn example tests into systematic tests.
-- Reach for property-based tests whenever an invariant states the specification more directly than examples do, such as round trips, canonical forms, and ordering guarantees.
+The verification strength fixes the method for a claim. [Target measurements and instrumentation equivalence](platforms.md#check-the-execution-environment-and-probe-effects) establish which observations apply to the shipped binary in its operating environment.
+
+![V1 through V5 verification methods, target measurements, and instrumentation equivalence feed a sealed inventory examined offline by CritX CERT without granting Domain Acceptance.](../docs/bounded-evidence.svg)
+
+- Pair every `V4` or `V5` proof with [native platform cells](platforms.md) and parser fuzzing or property tests that probe beyond the proof domain.
+- Check production callers against Kani or CBMC harness bounds, contract preconditions and the [domain of model agreement](verification.md#check-the-limits-of-a-proof). Exercise rejection paths and cross-language calls on the target.
+- Report stale results at their original strength with their freshness status (CX-VERIFY-FRESH). Use property tests for round trips, canonical forms and ordering invariants.
 
 ## Coverage as a metric
 
 Report four coverages side by side and explain every gap directly in the argument:
 
-- Line and branch coverage via `cargo llvm-cov nextest`, [reported without a standalone gate or threshold](rollout.md#guideline-decisions)
+- Line and branch coverage from the target's instrumentation, such as gcov or LLVM coverage for C and C++ and `cargo llvm-cov nextest` for Rust, [reported without a standalone threshold](rollout.md#guideline-decisions)
 - Claim coverage: GSN goals backed by current, passing evidence
 - Platform coverage: green catalog cells per supported target
 - Transformation coverage: ReGen elements carried without loss
@@ -128,13 +145,15 @@ Fix each denominator before running when claiming completeness. Report skipped, 
 
 ## Activities by release type
 
-[[risk-class|Risk class]] governs plan criticism and independent delivered review. [[rigor|Rigor]] sets what completeness you can claim: `exploratory`, `scope_limited`, and `prototype` report observed cases; `engineered` requires a declared population and pass condition; `release_grade` and `critical` also reconcile every declared target and required output. [[release-type|Release type]] selects the obligations, scope, and freshness rules below. None of these settings substitutes for a claim's verification strength or authorizes a release.
+Use the [work mode settings](work-modes.md#select-a-work-profile) to identify the applicable scope. The table gives the required activities and freshness for `development`, `candidate` and `release`. Check IDs refer to entries in the trusted catalog. See [check gaps](../GAPS.md) for current availability.
 
-Check IDs below name entries in the trusted catalog rather than runnable commands or receipts; inspect [check gaps](../GAPS.md) for current availability. For `required` activities, missing, failed, or stale evidence stays unmet unless an authorized planning deferral moves the activity; `optional` activities run when available and report absence as unexamined without refusing work; `report_only` activities display results without gating.
+Keep language-specific checks distinct. For C and C++ claims, map the selected tests, analysis and proofs to their own catalog entries with the required targets and freshness. A CBMC result cannot satisfy a required `kani` check, and agreement with C++ cannot establish `lean-rust-agreement` for a Rust kernel.
 
-Report every missing required check by ID. An empty affected scope needs no run and earns no test claim. Editing a chapter or documentation page selects the affected documentation checks even under `quick`; by contrast, a spec-free `quick` edit requires no trace check because its `affected_requirements` scope is empty even if the trace graph links changed code to existing requirements. `change`, `mission`, and `release` select the trace check for their declared requirement scope. At candidate, record a planning deferral for any undeveloped goal; at release, every shipped claim requires current evidence at its stated strength.
+Missing, failed or stale results leave a `required` activity unmet. At `candidate`, a `J-DEFERRED` planning record can move an activity. Record its scope, reason, owner authorization reference, target release and reopening trigger. A [[deferral|deferral]] supplies no claim support. Every shipped claim needs current evidence at its stated strength for `release`.
 
-Apply the [fuzzing budgets](rollout.md#guideline-decisions): about 60 seconds per changed fuzz target in development and 3,600 seconds per parser target for a candidate or release. Record corpus digests, retain crash inputs, and treat any incomplete campaign as failing.
+Run `optional` activities when available and report absence as unexamined without refusing work. Show `report_only` results without gating the decision.
+
+Report every missing required check by ID. An empty affected scope needs no run and earns no test claim: editing a chapter selects the affected documentation checks even under `quick`, whereas a spec-free `quick` edit requires no trace check because `affected_requirements` is empty. `change`, `mission`, and `release` select trace verification for their declared requirement scope, and parser fuzzing follows the [recorded budgets](rollout.md#guideline-decisions) (roughly 60 seconds per changed target in development and 3,600 seconds per parser target for a candidate or release, retaining corpus digests and crash inputs).
 
 ```regen-include
 verification-activities
@@ -144,7 +163,7 @@ verification-activities
 
 Use [change impact](documentation.md#traceability) to select checks and the [verification rules](verification.md#rules) to decide which results you can reuse:
 
-- Scope local and CI runs with nextest filtersets for affected crates, Kani for affected harnesses, and catalog selection for affected product cells, counting any multi-unit cell once.
+- Select affected tests with CTest filters, Make targets or nextest filtersets. Include affected CBMC and Kani harnesses, contracts and model agreement checks. Count each selected product cell once.
 - Reuse a passing result only when the acceptance predicate, property, domain, targets, methods, and every verifier input match by logical key and digest, including transitive and generated sources, resolved dependencies and lockfiles, tool versions, features, flags, target, effective profile, and tailoring.
 - Compare the locked normative `policy_sha256` when checking policy drift: a chapter edit changes `inventory_sha256` without altering `policy_sha256`, so unrelated tests and proofs stay valid. Without a lock, treat any guidelines commit change as a policy change.
 - Rerun affected checks whenever inputs change, impact is unknown, or a row requires `fresh_on_release_commit`; an unchanged tree at a new commit does not satisfy `fresh_on_release_commit`, and a prior delivery result never covers late edits to reviewed bytes or bindings.

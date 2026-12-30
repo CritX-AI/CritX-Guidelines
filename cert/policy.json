@@ -10,7 +10,7 @@
     {"id": "pin-digest", "check": "binding_field_equals", "path": "guidelines.json", "pointer": "/upstream/sha256", "expected": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"},
     {"id": "pin-commit", "check": "binding_field_equals", "path": "guidelines.json", "pointer": "/upstream/commit", "expected": "9585e288d21d2da994a0550c926a09b62d79f8bd"},
     {"id": "pin-commit-decisions", "check": "binding_field_equals", "path": "upstream/decisions.json", "pointer": "/commit", "expected": "9585e288d21d2da994a0550c926a09b62d79f8bd"},
-    {"id": "version", "check": "binding_field_equals", "path": "guidelines.json", "pointer": "/version", "expected": "1.2.1"},
+    {"id": "version", "check": "binding_field_equals", "path": "guidelines.json", "pointer": "/version", "expected": "1.3.0"},
     {"id": "status", "check": "binding_field_equals", "path": "guidelines.json", "pointer": "/status", "expected": "release"},
     {"id": "release-risk", "check": "binding_field_equals", "path": "profiles/release.json", "pointer": "/defaults/risk_class", "expected": "severe"},
     {"id": "format-manifest", "check": "binding_field_equals", "path": "guidelines.json", "pointer": "/format", "expected": "critx.guidelines/2"},
@@ -31,6 +31,7 @@
     {"id": "prefix-platform", "check": "binding_field_equals", "path": "rules/platform.json", "pointer": "/prefix", "expected": "CX-PLAT-"},
     {"id": "prefix-test", "check": "binding_field_equals", "path": "rules/test.json", "pointer": "/prefix", "expected": "CX-TEST-"},
     {"id": "prefix-trace", "check": "binding_field_equals", "path": "rules/trace.json", "pointer": "/prefix", "expected": "CX-TRACE-"},
-    {"id": "prefix-doc", "check": "binding_field_equals", "path": "rules/doc.json", "pointer": "/prefix", "expected": "CX-DOC-"}
+    {"id": "prefix-doc", "check": "binding_field_equals", "path": "rules/doc.json", "pointer": "/prefix", "expected": "CX-DOC-"},
+    {"id": "prefix-add", "check": "binding_field_equals", "path": "rules/add.json", "pointer": "/prefix", "expected": "CX-ADD-"}
   ]
 }

@@ -6,42 +6,42 @@
       "state": "closed",
       "decision": "Strictness at release",
       "options": ["Ratchet everywhere", "Zero violations in kernel crates"],
-      "resolution": "Owner, 2026-11-20: At release `critx-wire`, `critx-protocol` and CERT kernels have no ratchet entries and no crate-level relaxation of the baseline; a site may be suppressed only with `#[expect]` and a justification class. Otherwise use a shrinking violation baseline."
+      "resolution": "At release, `critx-wire`, `critx-protocol` and CERT kernels allow no ratchet entries or crate-level relaxations of the lint baseline. Suppressing an individual site requires `#[expect]` and a justification class. In all other cases, use a shrinking violation baseline."
     },
     {
       "id": "D-OPEN-02",
       "state": "closed",
       "decision": "`clippy::pedantic`",
       "options": ["Warn everywhere", "Only in libraries"],
-      "resolution": "Owner, 2026-11-20: Set `pedantic` to `warn` for library packages and `allow` for binary-only packages until the binary rollout."
+      "resolution": "Set `pedantic` to `warn` for library packages. Keep it at `allow` for binary-only packages until the binary rollout."
     },
     {
       "id": "D-OPEN-03",
       "state": "closed",
       "decision": "Trace tag form",
       "options": ["Doc-comment tags", "A separate trace file per crate"],
-      "resolution": "Owner, 2026-11-20: Use `Implements:` and `Verifies:` doc-comment tags, collected by ReGen."
+      "resolution": "Use `Implements:` and `Verifies:` tags in doc comments. ReGen collects these tags for the trace graph."
     },
     {
       "id": "D-OPEN-04",
       "state": "closed",
       "decision": "Default bounds for untrusted input",
       "options": ["Conservative defaults raised per run", "Large-scale defaults lowered where exposure is higher"],
-      "resolution": "Owner, 2026-11-20: Size defaults for large local workloads. Raising a resource limit takes only a runtime parameter; fixed format bounds still apply."
+      "resolution": "Set default resource limits for large local workloads. A runtime parameter alone can raise a resource limit. Fixed format bounds still apply."
     },
     {
       "id": "D-OPEN-05",
       "state": "closed",
       "decision": "Line and branch coverage tool",
       "options": ["`cargo llvm-cov` with nextest", "None"],
-      "resolution": "Owner, 2026-11-20: Report line and branch coverage with `cargo llvm-cov nextest`; coverage numbers never gate work on their own."
+      "resolution": "Report line and branch coverage with `cargo llvm-cov nextest`. Coverage alone never determines whether a change or release proceeds."
     },
     {
       "id": "D-OPEN-06",
       "state": "closed",
       "decision": "Architecture model format",
       "options": ["ReGen-native model", "SysML v2 read by ReGen"],
-      "resolution": "Owner, 2026-11-20: ReGen-native first; SysML v2 import later."
+      "resolution": "Start with a ReGen-native architecture model. Add SysML v2 import later as needed."
     },
     {
       "id": "D-OPEN-07",
@@ -60,39 +60,45 @@
       "state": "closed",
       "decision": "MSRV for published crates",
       "options": ["Pinned toolchain", "N−2"],
-      "resolution": "Owner, 2026-11-20: Set MSRV two stable Rust releases behind the pinned toolchain for published libraries. Publish `critx-wire`, `critx-protocol` and `critx-review` on crates.io with the release. Applied as: each crate is published with the release of the repository that holds it."
+      "resolution": "For published libraries, set the MSRV two stable Rust releases behind the pinned toolchain. Publish `critx-wire`, `critx-protocol` and `critx-review` on crates.io, each with the release of its own repository."
     },
     {
       "id": "D-OPEN-10",
       "state": "closed",
       "decision": "Windows ARM64",
       "options": ["Add to the matrix", "Keep out of the required matrix"],
-      "resolution": "Owner, 2026-12-13: Defer testing `aarch64-pc-windows-msvc` until the owner explicitly reconsiders the target. Runner availability alone no longer adds it to the support matrix. This replaces the 2026-11-20 decision."
+      "resolution": "Defer testing `aarch64-pc-windows-msvc` until the target is explicitly reconsidered. Runner availability alone does not add it to the support matrix."
     },
     {
       "id": "D-OPEN-11",
       "state": "closed",
       "decision": "Fuzzing budgets",
       "options": ["Fixed time per target", "Per release type"],
-      "resolution": "Owner, 2026-11-20: Budget about 60 seconds per changed target per change and about 3,600 seconds per parser target for a candidate. Record corpus digests, retain crashes as regression inputs, and report incomplete campaigns without pass credit."
+      "resolution": "Budget about 60 seconds per changed target per change and about 3,600 seconds per parser target for a candidate. Record corpus digests, retain crashes as regression inputs, and report incomplete campaigns without pass credit."
     },
     {
       "id": "D-OPEN-12",
       "state": "closed",
       "decision": "Support and CI follow the tested environments",
-      "resolution": "Owner, 2026-11-20: make CI “match the tested environments as close as possible.” “Older Windows or macOS versions do not need to be supported.” Where no image matches, “add the closest matching environment.” While repositories are private, “limit CI use to intended CI testing for now.” Applied as: the tested versions are minimums, raised with runner upgrades and without backports; one template matches the native suites; where a hosted OS generation is missing, keep the target and architecture, including Windows x64, and document the nearest image's differences; only the enrolled native round supports a platform claim. Owner, 2026-11-24: public repositories keep CI on request for this release. Request targets through a CI branch or a manual dispatch and run every release-blocking target for each release candidate. The enrolled native round supplies platform evidence."
+      "resolution": "The tested versions are the minimum supported versions. Raise them with runner upgrades, without backports or support for older Windows or macOS releases. Use one CI template to match the native suites and tested environments. When no hosted image matches the tested OS generation, choose the nearest image for the same target and architecture, including Windows x64, and document each difference. For this release, private and public repositories run CI only for targets requested through a CI branch or manual dispatch. Run every release-blocking target for each release candidate. Only enrolled native runs support platform claims."
     },
     {
       "id": "D-OPEN-13",
       "state": "closed",
       "decision": "Public pushes",
-      "resolution": "Owner, 2026-11-27: The routine rule covers private remotes; a push to a public repository is a publication and needs an authorization for that operation, or goes through a named contribution flow (a pull request from a branch or a fork)."
+      "resolution": "Routine pushes are limited to private remotes. A push to a public repository counts as publication. It requires either authorization for that push or a named contribution flow covering the push to a non-default branch or fork and the pull request from it."
     },
     {
       "id": "D-OPEN-14",
       "state": "closed",
       "decision": "Authorization for a batch of release operations",
-      "resolution": "Owner, 2026-12-01: “consent shall definitely be deliverable in batches, requesting consent individually for multiple operations in succession is just bad UX that leads to circumvention rather than best practices.” One acknowledgment names the operations it covers. An operation outside that batch waits."
+      "resolution": "One acknowledgment can cover a batch of explicitly named release operations. Resume unfinished operations without a new acknowledgment, even in a later session, if the bytes and destinations still match and authorization has not been withdrawn. Operations outside the batch wait for separate authorization."
+    },
+    {
+      "id": "D-OPEN-15",
+      "state": "closed",
+      "decision": "Core values and the boundary between examination and execution",
+      "resolution": "These guidelines define the four core values alongside engineering culture in `chapters/culture.md`. Offline CERT examination never runs producers. Opt-in replay through `critx-cert repeat` preserves the saved evidence and is a listed CLI-only exclusion from MCP parity (CX-PLAT-NOSHELL, CX-RUST-PARITY)."
     }
   ],
   "history": [
@@ -432,6 +438,214 @@
         {"id": "evidence/double-build.json", "by": ["record the comparison of the updated guide with two clean builds"]},
         {"id": "assurance-case.json", "by": ["resolve challenges against the frozen baseline and local upstream evidence", "renew the assessment and guide comparison"]},
         {"id": "cert-input.json", "by": ["bind the reviewed sources, rank images and renewed evidence"]}
+      ]
+    },
+    {
+      "revision": 67,
+      "summary": "Policy 1.3.0 adds assurance-driven design. Challenge claims before implementation, select checks from graph impact and examine candidate and release handoffs offline.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["index the new family and chapter for policy 1.3.0"]},
+        {"id": "G13", "by": ["connect falsifiable design claims to current delivery evidence"]},
+        {"id": "goals.json", "by": ["add the assurance-driven design goal"]},
+        {"id": "CX-ADD-CLAIM-FIRST", "by": ["specify the falsifying observation before dispatch"]},
+        {"id": "CX-ADD-CHALLENGE", "by": ["challenge the plan and assurance delta independently"]},
+        {"id": "CX-ADD-GRAPH-IMPACT", "by": ["select affected checks and reject stale invariant bindings"]},
+        {"id": "CX-ADD-TRANSFORM", "by": ["trace derived views to source spans and record losses"]},
+        {"id": "CX-ADD-SEPARATION", "by": ["separate ReGen production, Workflow orchestration and CERT examination"]},
+        {"id": "CX-ADD-BUNDLE-GATE", "by": ["require offline examination and preserve human authority"]},
+        {"id": "rules/add.json", "by": ["define the six rules and their intended checks"]},
+        {"id": "schema/rules.schema.json", "by": ["admit the add family and CX-ADD rule IDs"]},
+        {"id": "add-bundle", "by": ["report affected goals in development and require current candidate and release handoffs"]},
+        {"id": "verification.json", "by": ["map the handoff activity to add-check by release type"]},
+        {"id": "assurance-driven-design", "by": ["define how observations feed back into the design"]},
+        {"id": "repository-graph", "by": ["distinguish the structural index from the trace graph"]},
+        {"id": "glossary.json", "by": ["link the new terms to assurance, lifecycle and traceability records"]},
+        {"id": "prefix-add", "by": ["check the rule prefix at the new family path"]},
+        {"id": "cert/policy.json", "by": ["expect policy 1.3.0 and append prefix-add"]},
+        {"id": "ci/verify_sources.py", "by": ["preserve the 30 baseline criteria and pin the added criterion and revised schema map"]},
+        {"id": "evidence/source-verification.json", "by": ["renew the offline source receipt for revision 67"]},
+        {"id": "decisions.json", "by": ["record the policy and guide changes for revision 67"]},
+        {"id": "chapters/assurance-driven-design.md", "by": ["work through a split read from counterexample to owner decision"]},
+        {"id": "chapters/index.md", "by": ["list the new verification chapter"]},
+        {"id": "chapters/use-case.md", "by": ["connect G13 to the reader example"]},
+        {"id": "chapters/assurance.md", "by": ["link a changed claim to its handoff"]},
+        {"id": "chapters/work-modes.md", "by": ["extend REQ-READER-1 to two reads"]},
+        {"id": "docs/guide-pages.json", "by": ["register the chapter, navigation and generated rule table"]},
+        {"id": "regen.project.json", "by": ["bind the new rule resource"]},
+        {"id": "regen/site/agents.txt", "by": ["render the new family in the agent edition"]},
+        {"id": "README.md", "by": ["introduce policy 1.3.0 and explain the baseline comparison"]},
+        {"id": "GAPS.md", "by": ["separate consumer graph and bundle checks from policy examination"]},
+        {"id": "skills/critx-guidelines/SKILL.md", "by": ["surface the pre-dispatch claim and update rule counts"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["index G13 and the new family for selective lookup"]},
+        {"id": "skills/critx-guidelines/references/checks.md", "by": ["identify the graph and handoff checks and update tool coverage counts"]},
+        {"id": "evidence/assessment.json", "by": ["renew the policy 1.3.0 assessment"]},
+        {"id": "evidence/double-build.json", "by": ["record the byte comparison of two clean policy 1.3.0 guide builds"]},
+        {"id": "assurance-case.json", "by": ["record policy 1.3.0 baseline comparison, index bindings and renewed examination"]},
+        {"id": "cert-input.json", "by": ["bind the reviewed policy 1.3.0 sources and renewed evidence"]}
+      ]
+    },
+    {
+      "revision": 68,
+      "summary": "Extend verification guidance to C, C++ and Rust for new projects, migrations and external overlays. Preserve the Rust kernel requirements and distinguish offline examination from independent replay.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["advance the source revision within the pinned 1.3.0 policy"]},
+        {"id": "V2", "by": ["reconcile specification-derived tests with discovery across languages"]},
+        {"id": "V3", "by": ["combine systematic tests with static and dynamic analysis"]},
+        {"id": "V4", "by": ["scope Kani and CBMC results to reachable checks and sufficient unwinding"]},
+        {"id": "V5", "by": ["distinguish proofs over code from proofs over separate models"]},
+        {"id": "verification.json", "by": ["extend evidence examples without changing release activities or their freshness"]},
+        {"id": "CX-VERIFY-INTENT", "by": ["include contracts and solver obligations in the intent review"]},
+        {"id": "CX-VERIFY-CLAIM", "by": ["identify reachable CBMC properties and trace deductive obligations"]},
+        {"id": "CX-VERIFY-ADJACENT", "by": ["bind external and native harnesses to production sources"]},
+        {"id": "CX-VERIFY-TIE", "by": ["apply exhaustive model agreement and the sampling limits to all three languages"]},
+        {"id": "CX-VERIFY-PIN", "by": ["capture C and C++ build semantics and proof tool pins"]},
+        {"id": "CX-VERIFY-CLEAN", "by": ["scope the axiom check to Lean theorems"]},
+        {"id": "CX-VERIFY-RUN", "by": ["apply bounded proof outcome checks to CBMC and retain Kani guard settings"]},
+        {"id": "CX-VERIFY-INCREMENTAL", "by": ["include headers, contracts and solver inputs in change impact"]},
+        {"id": "rules/verify.json", "by": ["extend proof methods while retaining the Kani scope for Rust kernels"]},
+        {"id": "verification-strength", "by": ["include direct deductive proofs at V5"]},
+        {"id": "verification-recipe", "by": ["define the inputs for independent replay"]},
+        {"id": "ratchet", "by": ["cover components outside Cargo workspaces"]},
+        {"id": "external-overlay", "by": ["define the boundary around an unchanged checkout"]},
+        {"id": "glossary.json", "by": ["link verification and project engagement terms"]},
+        {"id": "decisions.json", "by": ["record the scope and causes of revision 68"]},
+        {"id": "chapters/index.md", "by": ["link project modes and verification routes without changing CX-RUST-SHIP"]},
+        {"id": "chapters/verification.md", "by": ["compare methods by language, correct sampled agreement credit and separate replay from examination"]},
+        {"id": "chapters/work-modes.md", "by": ["locate policy and work records for each engagement mode under AoU-1 through AoU-6"]},
+        {"id": "chapters/assurance.md", "by": ["map existing reports and connect component evidence to system claims"]},
+        {"id": "chapters/maintenance.md", "by": ["keep lock and lint changes outside overlay targets"]},
+        {"id": "chapters/rollout.md", "by": ["adapt the pilot and lint baseline to existing C and C++ projects"]},
+        {"id": "GAPS.md", "by": ["identify consumer mapping and independent replay checks outside the pinned tools"]},
+        {"id": "skills/critx-guidelines/references/checks.md", "by": ["cover bounded and deductive proof checks in all three languages"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["route agent lookups to engagement modes and proof methods"]},
+        {"id": "README.md", "by": ["link the verification routes and record the ReGen 2.2.0 build pin"]},
+        {"id": ".github/workflows/ci.yml", "by": ["align the clean build checkout with the selected ReGen 2.2.0 executable"]},
+        {"id": "evidence/source-verification.json", "by": ["refresh the offline source and glossary bindings for revision 68"]},
+        {"id": "evidence/assessment.json", "by": ["examine the selection without the solutions under renewal"]},
+        {"id": "evidence/double-build.json", "by": ["compare fresh guide builds for source revision 68"]},
+        {"id": "assurance-case.json", "by": ["bind the revised index, definition counts and renewed evidence"]},
+        {"id": "cert-input.json", "by": ["bind the final reviewed sources, case and evidence"]}
+      ]
+    },
+    {
+      "revision": 69,
+      "summary": "Policy 1.3.0 adds evidence requirements for target measurements and instrumented runs. Connect the guide to the assurance case and illustrate how scope and evidence affect verification decisions.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["advance the source revision within policy 1.3.0"]},
+        {"id": "CX-VERIFY-TARGET", "by": ["bind samples and budgets to the measured environment and keep hardware obligations open after simulation"]},
+        {"id": "CX-VERIFY-EQUIV", "by": ["require binary identity or paired evidence of probe isolation, matching behavior and compliance with timing budgets"]},
+        {"id": "rules/verify.json", "by": ["identify the measurement and equivalence checks for tools and reviewers"]},
+        {"id": "target-measurement", "by": ["relate sampled observations to their clock and channel scale"]},
+        {"id": "instrumentation-equivalence", "by": ["scope agreement to the shared stimuli and applicable timing budgets"]},
+        {"id": "glossary.json", "by": ["link both execution evidence terms to the assurance vocabulary"]},
+        {"id": "decisions.json", "by": ["record the scope and causes of revision 69"]},
+        {"id": "docs/guide-pages.json", "by": ["associate chapters with local case nodes and joint release claims"]},
+        {"id": "regen/shell-library/templates/page.html", "by": ["render the selected assurance links in the page header"]},
+        {"id": "regen/shell-library/scss/guide.scss", "by": ["keep assurance links legible as the page width changes"]},
+        {"id": "chapters/index.md", "by": ["include measured behavior in the verification overview"]},
+        {"id": "chapters/use-case.md", "by": ["distinguish the design model from its repository rules"]},
+        {"id": "chapters/work-modes.md", "by": ["show profile selection, promotion and the AoU-5 authorization boundary"]},
+        {"id": "chapters/assurance.md", "by": ["distinguish verification strengths from execution checks and human Domain Acceptance"]},
+        {"id": "chapters/assurance-driven-design.md", "by": ["trace six stages through review and offline examination independently of the worked example"]},
+        {"id": "chapters/verification.md", "by": ["relate proofs to hardware measurements and paired runs", "align replay guidance with the opt-in CERT command"]},
+        {"id": "chapters/enforcement.md", "by": ["connect the consumer lock to automated checks, reviews, justification classes and examination"]},
+        {"id": "GAPS.md", "by": ["identify unexamined consumer campaigns and the intended CERT readers"]},
+        {"id": "skills/critx-guidelines/SKILL.md", "by": ["update the rule and tool counts"]},
+        {"id": "skills/critx-guidelines/references/checks.md", "by": ["update the counts and identify the checks for measured and instrumented runs"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["route measurement and equivalence questions to the verification family"]},
+        {"id": "README.md", "by": ["link the new rules and identify source revision 69"]},
+        {"id": "evidence/source-verification.json", "by": ["refresh the offline source receipt for revision 69"]}
+      ]
+    },
+    {
+      "revision": 70,
+      "summary": "Consolidate the four core values and engineering culture in Guidelines. Separate opt-in CLI replay from offline examination and distinguish a standalone design challenge from candidate and release reviews. Repair joint-case links and archive CI evidence for the selected sibling commits.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["advance the source revision within policy 1.3.0"]},
+        {"id": "D-OPEN-15", "by": ["record the home of the core values and the offline-examination versus CLI-replay execution boundary"]},
+        {"id": "decisions.json", "by": ["record the decision and the causes of revision 70"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["index D-OPEN-15"]},
+        {"id": "chapters/culture.md", "by": ["D-OPEN-15"]},
+        {"id": "chapters/index.md", "by": ["link directly to the four core values"]},
+        {"id": "NOTICE.md", "by": ["credit Jan Toennemann and identify the MIT license for the adapted values"]},
+        {"id": "README.md", "by": ["link the values and revised rules", "match the case and revision of the ReGen build source"]},
+        {"id": "CX-PLAT-NOSHELL", "by": ["D-OPEN-15"]},
+        {"id": "rules/platform.json", "by": ["confine producer execution to isolated opt-in CLI replay in CERT"]},
+        {"id": "CX-RUST-PARITY", "by": ["D-OPEN-15"]},
+        {"id": "rules/rust.json", "by": ["align the parity requirement with the operation inventory and listed CLI-only exclusions"]},
+        {"id": "CX-ADD-BUNDLE-GATE", "by": ["distinguish design-only challenges from witnessed reviews for each unit"]},
+        {"id": "rules/add.json", "by": ["require plan and delivery review coverage without open blockers for candidates and releases"]},
+        {"id": "chapters/assurance-driven-design.md", "by": ["link the core values", "explain the scope of each review under CX-ADD-BUNDLE-GATE"]},
+        {"id": "docs/guide-pages.json", "by": ["name the combined culture chapter", "link the use case to G1 and release policy to AddPolicy in the joint case"]},
+        {"id": ".github/workflows/ci.yml", "by": ["use the case-sensitive ReGen path and verify sibling commits before installation", "archive the policy, inventory, evidence and offline CERT reports per hosted target"]},
+        {"id": "GAPS.md", "by": ["distinguish the hosted workflow's archived outputs from observed CI results"]}
+      ]
+    },
+    {
+      "revision": 71,
+      "summary": "Align the ADD handoff with critx-wire 0.4.0. Separate observed graph data from architectural notes, scope incremental reuse by cell and extend the Kani requirement to selected ReGen and Workflow kernels.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["advance the source revision within policy 1.3.0"]},
+        {"id": "CX-ADD-CLAIM-FIRST", "by": ["examine plan criteria with the version 2 bundle reader"]},
+        {"id": "CX-ADD-GRAPH-IMPACT", "by": ["scope checks and parallel write fences by target and block handoff on stale overlay notes"]},
+        {"id": "CX-ADD-BUNDLE-GATE", "by": ["bind the observed graph and optional architectural overlay in the version 2 handoff"]},
+        {"id": "rules/add.json", "by": ["align handoff checks with critx.add-bundle/2"]},
+        {"id": "CX-TRACE-IMPACT", "by": ["limit incremental reuse to matching cell inputs and keep release runs unfiltered"]},
+        {"id": "rules/trace.json", "by": ["identify Workflow impact and incremental checks alongside the ReGen trace graph"]},
+        {"id": "CX-VERIFY-SCOPE", "by": ["cover ReGen route and table kernels and Workflow tier, reuse and fence decisions"]},
+        {"id": "rules/verify.json", "by": ["name the additional shipped kernels that require Kani harnesses"]},
+        {"id": "repository-graph", "by": ["distinguish the observed graph, architectural overlay and session brief"]},
+        {"id": "glossary.json", "by": ["identify all three repository graph formats in one entry"]},
+        {"id": "chapters/assurance-driven-design.md", "by": ["show session orientation, overlay note review and offline bundle examination"]},
+        {"id": "chapters/enforcement.md", "by": ["identify the staged handoff format for CI"]},
+        {"id": "ci/cert_gate.py", "by": ["select the version 2 ADD reader in the offline gate"]},
+        {"id": "ci/workflow-template.yml", "by": ["match the consumer CI reader to the gate"]},
+        {"id": "skills/critx-guidelines/SKILL.md", "by": ["point agents to graph and incremental verification commands"]},
+        {"id": "skills/critx-guidelines/references/checks.md", "by": ["connect target selection, overlay freshness and cell reuse to the affected checks"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["route graph, handoff and incremental verification lookups"]},
+        {"id": "GAPS.md", "by": ["scope outstanding consumer handoff checks to target impact and overlay freshness"]},
+        {"id": "README.md", "by": ["summarize the changes in source revision 71"]},
+        {"id": "decisions.json", "by": ["record the causes of revision 71"]},
+        {"id": "evidence/source-verification.json", "by": ["bind the revised index and policy records"]},
+        {"id": "evidence/assessment.json", "by": ["assess the sources with the solutions under renewal detached"]},
+        {"id": "evidence/double-build.json", "by": ["record the comparison of two clean guide builds"]},
+        {"id": "assurance-case.json", "by": ["link revision 127 to its predecessor and the renewed evidence"]},
+        {"id": "cert-input.json", "by": ["bind the reviewed sources including the CI gate, case and evidence"]}
+      ]
+    },
+    {
+      "revision": 72,
+      "summary": "Explain how the four core values guide collaboration. Clarify the scope of the guidelines for safety-related systems and leave domain-specific standards outside that scope. State guideline decisions directly, show built-in work profiles by name and clarify navigation in the rendered guide. Policy obligations and profile versions remain unchanged.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["advance the source revision within policy 1.3.0"]},
+        {"id": "D-OPEN-01", "by": ["distinguish release kernel restrictions from the shrinking lint baseline"]},
+        {"id": "D-OPEN-02", "by": ["state the pedantic lint setting for each package type"]},
+        {"id": "D-OPEN-03", "by": ["identify the doc-comment tags ReGen collects"]},
+        {"id": "D-OPEN-04", "by": ["distinguish adjustable resource limits from fixed format bounds"]},
+        {"id": "D-OPEN-05", "by": ["clarify the role of coverage in release decisions"]},
+        {"id": "D-OPEN-06", "by": ["state the order of native modeling and SysML v2 import"]},
+        {"id": "D-OPEN-09", "by": ["tie each crate publication to its repository release"]},
+        {"id": "D-OPEN-10", "by": ["state the current Windows ARM64 deferral"]},
+        {"id": "D-OPEN-11", "by": ["state the fuzzing budgets without dated attribution"]},
+        {"id": "D-OPEN-12", "by": ["consolidate support minimums, CI requests and native evidence requirements"]},
+        {"id": "D-OPEN-13", "by": ["identify both permitted routes for public pushes"]},
+        {"id": "D-OPEN-14", "by": ["state which operations a batch covers and when it can resume"]},
+        {"id": "decisions.json", "by": ["record the causes of revision 72"]},
+        {"id": "chapters/culture.md", "by": ["owner", "clarify the role of explicit assumptions in the core value of integrity", "lead the practice sections with collaborative practice and intellectual honesty"]},
+        {"id": "chapters/index.md", "by": ["owner", "state the guide's opinionated approach to dependable tools and C, C++ and Rust components for safety-related systems", "exclude domain-specific rules and compliance with domain standards"]},
+        {"id": "chapters/work-modes.md", "by": ["identify the default profile by name"]},
+        {"id": "docs/profile-selection.svg", "by": ["preserve profile label size and weight in the inline figure"]},
+        {"id": "regen/site/agents.txt", "by": ["render profile names without version suffixes"]},
+        {"id": "skills/critx-guidelines/SKILL.md", "by": ["use the same four profile names as the guide"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["index resolutions as guideline decisions"]},
+        {"id": "regen/shell-library/templates/page.html", "by": ["group the core values, expose heading levels and illustrate page tools"]},
+        {"id": "regen/shell-library/scss/guide.scss", "by": ["indent subheadings, space navigation and figures, and keep embedded diagrams legible"]},
+        {"id": "README.md", "by": ["identify source revision 72 and link policy decisions to their history"]},
+        {"id": "evidence/source-verification.json", "by": ["bind the revision 72 index and policy records"]},
+        {"id": "evidence/assessment.json", "by": ["assess the sources with the solutions under renewal detached"]},
+        {"id": "evidence/double-build.json", "by": ["record the comparison of two clean guide builds"]},
+        {"id": "assurance-case.json", "by": ["link the case to its predecessor and the renewed evidence for source revision 72"]},
+        {"id": "cert-input.json", "by": ["bind the reviewed sources, case and evidence"]}
       ]
     }
   ]

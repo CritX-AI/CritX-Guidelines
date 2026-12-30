@@ -3,11 +3,11 @@
   "case": {
     "id": "critx-guidelines",
     "title": "CritX development guidelines assurance case",
-    "subject": "The CritX development guidelines, version 1.2.1, as bound by cert-input.json",
+    "subject": "The CritX development guidelines, version 1.3.0, as bound by cert-input.json",
     "root_goal": "G1",
     "revision": {
-      "number": 93,
-      "predecessor_sha256": "sha256:8d87a50dd061e435064ec0d865a0c455b7d1c8e5963d61f9a3f52d7a113f1e27"
+      "number": 143,
+      "predecessor_sha256": "sha256:eb5c5b4dcef6a6beb903677dfd290e9f9ef5cdd30e0b53ccd8981a2afa5ba5b6"
     },
     "modules": []
   },
@@ -15,7 +15,7 @@
     {
       "id": "G1",
       "kind": "goal",
-      "statement": "The selected guidelines match the frozen Microsoft pins and notice, preserve the governing criteria with the planned release expectations, pass the schema, ID and reference checks and yield identical guide trees in two local builds.",
+      "statement": "The selected guidelines match the frozen Microsoft pins and notice, preserve the governing criteria with the planned changes and pass the schema, ID and reference checks. They require the assurance-driven design handoff for candidates and releases and yield identical guide trees in two local builds.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -32,7 +32,7 @@
     {
       "id": "A1",
       "kind": "assumption",
-      "statement": "The pinned examiner, source verifier and ReGen ran as documented. The final inventory and the assessment selection bind the same originals by key, length and SHA-256 except for this case and the assessment and double-build records under renewal.",
+      "statement": "The pinned tools run as documented. The assessment and final inventories bind the same originals by key, length and SHA-256 except for the case and the two records under renewal. Outside this case, critx-cert assess and critx-cert assurance-case-check verify final closure against cert-input.json.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false
@@ -40,7 +40,7 @@
     {
       "id": "S1",
       "kind": "strategy",
-      "statement": "Compare the selected policy and schema roles with the frozen 1.2.0 baseline, allowing only the planned version and status changes. Check the local Microsoft sources against those pins, examine the records and compare two clean guide builds.",
+      "statement": "Compare the local Microsoft sources and the policy changes with their frozen baselines. Examine the indexed records, the handoff requirements and the detached case, then compare two clean guide builds.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false
@@ -48,7 +48,7 @@
     {
       "id": "C2",
       "kind": "context",
-      "statement": "The build comparison covers the complete local output, including agent text and assets. Semantic fidelity and comparison with published bytes are outside its scope (GAPS.md, row 5).",
+      "statement": "The build comparison covers the complete local output, including agent text and assets. Semantic fidelity, published bytes, consumer catalog coverage and consumer target verification campaigns remain outside this examination (GAPS.md, rows 2, 11 and 12).",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false
@@ -95,13 +95,13 @@
     {
       "id": "Sn6",
       "kind": "solution",
-      "statement": "The policy index names the Microsoft commit, the text digest and the paths to the text and notice.",
+      "statement": "The revision 72 index identifies the Microsoft commit, text digest, source and notice and lists the policy records and chapters.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "guidelines.json",
-        "sha256": "sha256:15458755315fe16f42ef2640ca0dda06f85dd72babfed7fa34636837e3fa812d",
+        "sha256": "sha256:135dda57cae55374780e9c655e6833ee8e3161cda2ec39bcc7f16d99b67d3840",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -110,7 +110,7 @@
     {
       "id": "CG1",
       "kind": "goal",
-      "statement": "CG1 addressed by limiting G2 to local integrity. The text and notice match the pinned bytes and the cited anchors resolve. An independent retrieval from the Microsoft commit remains outside the claim.",
+      "statement": "G2 covers the local Microsoft pins, notice and cited anchors against frozen digests. Live retrieval from Microsoft lies outside its scope.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -119,7 +119,7 @@
     {
       "id": "CG2",
       "kind": "goal",
-      "statement": "CG2 addressed by comparing the proposed policy and schemas with the frozen 1.2.0 baseline independently of the self-assessment. All criteria and schema bindings remain intact except for the planned version and status expectations.",
+      "statement": "Independent comparison with the frozen 1.2.0 policy and schema map confirms that only the version and status expectations, the addition of prefix-add and schema/rules.schema.json distinguish the two versions.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -128,7 +128,7 @@
     {
       "id": "G3",
       "kind": "goal",
-      "statement": "The records in the indexed schema roles conform to their selected schemas.",
+      "statement": "The indexed records in each schema role conform to their selected schemas. With Sn3 through Sn5 detached from the intermediate case, the selection satisfies all 31 criteria in cert/policy.json, including prefix-add.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -137,7 +137,7 @@
     {
       "id": "G4",
       "kind": "goal",
-      "statement": "The selected definition IDs are unique across the policy and glossary. The examined goal references, chapter rule IDs and upstream anchors resolve.",
+      "statement": "The 140 policy IDs that CERT examines are unique. The examined goal references, chapter rule IDs, upstream anchors and headings resolve.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -155,82 +155,91 @@
     {
       "id": "Sn7",
       "kind": "solution",
-      "statement": "The offline check matches the Microsoft text and commit pins to policy 1.2.0, resolves all 25 cited anchors and matches the Microsoft MIT license bytes. G2 concerns only these local checks. The same receipt reports 171 distinct definition IDs across the policy and glossary.",
+      "statement": "ci/verify_sources.py finds 188 distinct IDs across goals, assumptions of use, justification classes, verification levels, activities, decisions, glossary domains and entries, and all rules. It checks the three release type IDs for uniqueness separately.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:de988749c9983d821822b162a4204795202aeddb294c32af8de2283aca6847ec",
+        "sha256": "sha256:1d89e7a7e933ff393e8fbf1b72b85a06894b18252a46d82553753ba8618e8bad",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
-        "property": "The local Microsoft text matches the frozen digest, the index and adoption record agree on the pinned commit, every cited rule anchor resolves and the Microsoft MIT notice is intact. The selected definition IDs are unique across the policy and glossary."
+        "property": "The commit pins agree, the Microsoft text and MIT notice match their digests and all 25 cited anchors resolve. Each ID population is internally unique."
       }
     },
     {
       "id": "Sn8",
       "kind": "solution",
-      "statement": "The verifier compares all 30 criteria with the frozen policy and all eight schema roles, paths and digests with their baseline. Only the expected version and status change to 1.2.1 and release.",
+      "statement": "The verifier compares all 30 baseline criteria and eight schema bindings. It checks the six rule IDs in order and requires each rule to cite G13 and supply a statement, rationale and verification method.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:de988749c9983d821822b162a4204795202aeddb294c32af8de2283aca6847ec",
+        "sha256": "sha256:1d89e7a7e933ff393e8fbf1b72b85a06894b18252a46d82553753ba8618e8bad",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
-        "property": "The selected criteria and schemas preserve the 1.2.0 baseline except for the planned version and status expectations."
+        "property": "The comparison matches the planned changes. The add-bundle activity includes add-check and is required for candidates and releases."
       }
     },
     {
       "id": "Sn3",
       "kind": "solution",
-      "statement": "The schema rows pair each examined record with its schema. The case checks refer to the revision before Sn3, Sn4 and Sn5 were attached.",
+      "statement": "evidence/assessment.json reports 19 schema checks across eight roles and validates the structure and evidence bindings of the intermediate case with Sn3 through Sn5 detached.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:7a7f192525ace5725e32ab9e1d9fdf34592dd9bd548fcf92216be8e2fe5ef15f",
+        "sha256": "sha256:0b6171a17243d5a84fce50993be6cdc42d3c9573e91d53aad2c64abd3f9e9659",
         "kind": "observed",
         "dimension": "schema_validated",
         "class": "technical_check",
-        "property": "The records in the indexed schema roles conform to their selected schemas."
+        "property": "The detached selection passes the schema checks and all 31 policy criteria, including prefix-add."
       }
     },
     {
       "id": "Sn4",
       "kind": "solution",
-      "statement": "The same assessment reports ID uniqueness and checks goal references, chapter rule IDs, upstream anchors and headings.",
+      "statement": "CERT's 140 unique-id rows cover goals, assumptions of use, justification classes, rules, verification levels, activities, release types and decisions.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:7a7f192525ace5725e32ab9e1d9fdf34592dd9bd548fcf92216be8e2fe5ef15f",
+        "sha256": "sha256:0b6171a17243d5a84fce50993be6cdc42d3c9573e91d53aad2c64abd3f9e9659",
         "kind": "observed",
         "dimension": "evidence_linked",
         "class": "technical_check",
-        "property": "The examined IDs are unique and the examined goal references, chapter rule IDs and upstream anchors resolve."
+        "property": "CERT found no duplicate in this population and resolved the examined goal references, chapter rule IDs, upstream anchors and headings."
       }
     },
     {
       "id": "Sn5",
       "kind": "solution",
-      "statement": "The comparison cites the source assessment by digest and reports identical paths and file bytes for both fresh builds.",
+      "statement": "The comparison links both fresh builds to the source assessment by SHA-256.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/double-build.json",
-        "sha256": "sha256:3523f4eee72c3998cd3ae5838d8958a811b36aa65658ac84e5c73f63358c7ebb",
+        "sha256": "sha256:2021b968c61fedbfbb777e379b56a2186d16125c03b1e5f8e4197d5cf801badd",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
-        "property": "Two fresh local builds from the same rendering inputs produce byte-identical guide trees."
+        "property": "Both guide trees contain the same paths and file bytes."
       }
+    },
+    {
+      "id": "G6",
+      "kind": "goal",
+      "statement": "Source revision 72 indexes the 1.3.0 goals, rules, verification levels, activities, glossary and chapters. The offline check confirms that the SHA-256-bound records define G13 and its six CX-ADD-* rules and require add-bundle with add-check for candidates and releases.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "claim_kind": "design_goal"
     }
   ],
   "links": [
@@ -345,8 +354,26 @@
     {
       "id": "L-19",
       "kind": "supported_by",
-      "from": "G4",
+      "from": "G6",
       "to": "Sn7"
+    },
+    {
+      "id": "L-20",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G6"
+    },
+    {
+      "id": "L-21",
+      "kind": "supported_by",
+      "from": "G6",
+      "to": "Sn6"
+    },
+    {
+      "id": "L-22",
+      "kind": "supported_by",
+      "from": "G6",
+      "to": "Sn8"
     }
   ],
   "authority_boundary": {

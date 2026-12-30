@@ -219,12 +219,12 @@
       "id": "CX-RUST-PARITY",
       "title": "CLI and MCP parity",
       "level": "must",
-      "statement": "Return the same record over MCP for every CLI operation, and include a concrete `next` action in every refusal.",
+      "statement": "Map every CLI operation to an MCP tool or list it as a CLI-only exclusion in the operation inventory. Exclusions include opt-in producer execution under CX-PLAT-NOSHELL and live host changes with `--apply`. For each mapped operation, return identical records over CLI and MCP on success and refusal. Include a concrete `next` action in every refusal.",
       "checked_by": [
         {"kind": "tool", "by": "Parity tests per mapped operation, on success and refusal"},
         {"kind": "tool", "by": "Inventory check that every CLI operation maps to an MCP tool or a listed exclusion"}
       ],
-      "rationale": "Agents are first-class users: every CLI operation has the same record over MCP, and every refusal says what to do next.",
+      "rationale": "Agents can rely on the same results and recovery instructions across interfaces. The inventory makes deliberate limits on MCP execution explicit.",
       "serves": ["G3"],
       "since": "1.0.0"
     }

@@ -32,9 +32,9 @@
       "id": "CX-TRACE-IMPACT",
       "title": "The trace graph drives incremental verification",
       "level": "must",
-      "statement": "Combine the trace graph with bound discovery and changed-input selection to identify affected requirements, modules, tests, proof targets, runner cells, and claims. Rerun the affected scope plus any subject whose impact cannot be resolved; reuse current evidence only under CX-VERIFY-INCREMENTAL and the release-type freshness rule.",
+      "statement": "Combine the trace graph with bound discovery and changed-input selection to identify affected requirements, modules, tests, proof targets, runner cells, and claims. Rerun the affected scope and any subject whose impact is unknown. In incremental runs, reuse results only for cells with matching input digests, subject to CX-VERIFY-INCREMENTAL and the release-type freshness rule. Keep release runs unfiltered.",
       "checked_by": [
-        {"kind": "tool", "by": "ReGen trace graph"}
+        {"kind": "tool", "by": "critx-workflow repo-graph impact, critx-workflow verify --incremental, and ReGen trace graph"}
       ],
       "rationale": "Changing a guide without changing a proof's verifier inputs need not trigger that proof again.",
       "serves": ["G4"],

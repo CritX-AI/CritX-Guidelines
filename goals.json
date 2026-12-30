@@ -60,6 +60,11 @@
       "id": "G12",
       "title": "Any scale",
       "statement": "Start from one command and a shipped default profile at any scale, from spec-free quick work to a combined release, extending the profile without weakening its risk floors. ReGen imports requirements and renders evidence; evidence examination verifies the bound work."
+    },
+    {
+      "id": "G13",
+      "title": "Assurance-driven design",
+      "statement": "State falsifiable claims, explicit system and assumption bounds, and discriminating checks alongside architecture before consequential or severe implementation. Select blast-radius checks from SHA-256-bound repository and trace graphs, and route multi-format specifications, models, and runner topologies through deterministic ReGen transformations. Orchestrate isolated worker and cross-family critic attempts in CritX Workflow, and gate candidate and release decisions on producer-free offline CritX CERT examination while keeping Domain Acceptance and release authorization human-owned."
     }
   ],
   "assumptions_of_use": [

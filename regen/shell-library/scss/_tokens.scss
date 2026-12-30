@@ -39,9 +39,9 @@
   --identity-second: var(--oxide);
   --seam-mid: var(--line-strong);
 
-  // Translucent chrome plates
+  // Header and menu surfaces
   --plate: rgba(245, 247, 250, 0.86);
-  --plate-sheet: rgba(238, 242, 250, 0.96);
+  --plate-sheet: var(--surface);
   --plate-shadow: rgba(18, 28, 45, 0.12);
 
   // Callout tones
@@ -130,9 +130,9 @@
   --identity-second: var(--oxide);
   --seam-mid: var(--line-strong);
 
-  // Translucent chrome plates
+  // Header and menu surfaces
   --plate: rgba(24, 28, 35, 0.84);
-  --plate-sheet: rgba(30, 36, 48, 0.96);
+  --plate-sheet: var(--surface);
   --plate-shadow: rgba(0, 0, 0, 0.45);
 
   // Callout tones
@@ -194,8 +194,9 @@
   --radius-control: 6px;
   --radius-panel: 10px;
   --header-height: 4rem;
-  --page-max: 90rem;
+  --page-max: 88rem;
   --page-gutter: clamp(1rem, 3vw, 2.25rem);
+  --shell-gap: clamp(1.75rem, 3.5vw, 3.25rem);
   --nav-width: 16.5rem;
   --toc-width: 12.5rem;
   --article-max: 54rem;

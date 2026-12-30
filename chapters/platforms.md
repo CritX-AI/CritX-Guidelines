@@ -28,4 +28,16 @@ The [activity table](assurance.md#activities-by-release-type) requires native `p
 
 Run suites unattended on [[enrolled-runner|enrolled runners]]. The controller verifies collection before accepting a result for the original cell, attempt, and input digests. Missing or unstarted cells stay in the required population, and late or duplicate replies never replace the selected attempt. Retain every attempt: a passing retry may recover a settled infrastructure interruption, whereas a failed test on identical inputs stays on record.
 
-Select suites for the code you actually ship. A fixture exercising Clippy does not establish product lint coverage; report any target or feature set without a bound result as unexamined (GAPS.md row 15).
+Select suites for the code you actually ship. A fixture exercising Clippy does not establish product lint coverage; report any target or feature set without a bound result as unexamined (GAPS.md row 5).
+
+## Check the execution environment and probe effects
+
+Production harnesses (CX-VERIFY-ADJACENT) and exhaustive model agreement (CX-VERIFY-TIE) connect a proof to the implementation. A proof that a controller selects the correct output can still leave the physical response time open.
+
+For a [[target-measurement|target measurement]], compare the observed environment with the one the claim requires (CX-VERIFY-TARGET). Software-in-the-loop (SIL) simulation can exercise the control logic while omitting interrupt latency. If the claim requires a hardware-in-the-loop (HIL) bench or an embedded target, a SIL result leaves that obligation open. Check the sample count, clock domain and channel scale before interpreting a timing margin.
+
+For [[instrumentation-equivalence|instrumentation equivalence]], first compare the measured and shipped binary digests (CX-VERIFY-EQUIV). If they differ, align the paired traces by stimulus and initial state. Matching final outputs can hide a fault latch that tripped and cleared between samples. Check the deadline and probe overhead separately whenever the claim limits timing.
+
+![Shared stimulus corpus drives uninstrumented and instrumented builds into paired trace comparison in SIL simulation, followed by new paired runs on HIL benches and embedded targets.](../docs/execution-environments.svg)
+
+The claim determines which environments need measurements. Keep the original samples and traces with the [bound evidence](assurance.md#bind-evidence-across-projects). Use `critx-cert capabilities` to check for readers of `critx.target-measurement/1` and `critx.instrumentation-equivalence/1` before crediting offline examination.

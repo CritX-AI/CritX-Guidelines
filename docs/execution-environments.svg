@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="212" viewBox="0 0 880 212" role="img" aria-labelledby="title desc">
+  <title id="title">Paired runs across execution environments</title>
+  <desc id="desc">Run the uninstrumented and instrumented binaries with the same stimuli and initial state. Compare paired traces in SIL simulation. Repeat the pair on the HIL bench and embedded target when required, collecting fresh samples and checking device budgets.</desc>
+  <style>
+    svg { color: #181c23; font: 16px "IBM Plex Sans", system-ui, sans-serif; }
+    text { text-anchor: middle; fill: currentColor; }
+    rect, path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    rect { stroke: #8a97a6; stroke-width: 1.3; }
+    .label { font-weight: 600; }
+    .flow { color: #355da8; }
+    .rerun { color: #a44933; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f5f7fa; }
+      rect { stroke: #556272; }
+      .flow { color: #7ca5f4; }
+      .rerun { color: #e78f78; }
+    }
+  </style>
+  <text class="label" x="52" y="88">Shared<tspan x="52" dy="24">stimulus</tspan><tspan x="52" dy="24">corpus</tspan></text>
+  <path class="flow" d="M98 106h18V49q0-8 8-8h14m-6-6 6 6-6 6 M116 106v57q0 8 8 8h14m-6-6 6 6-6 6"/>
+  <rect x="142" y="6" width="166" height="70" rx="8"/>
+  <rect x="142" y="136" width="166" height="70" rx="8"/>
+  <text x="225" y="35">Uninstrumented<tspan x="225" dy="23">binary</tspan></text>
+  <text x="225" y="165">Instrumented<tspan x="225" dy="23">binary</tspan></text>
+  <path class="flow" d="M308 41h15q8 0 8 8v114q0 8-8 8h-15 M331 106h20m-6-6 6 6-6 6"/>
+  <rect x="355" y="64" width="138" height="84" rx="8"/>
+  <text class="flow label" x="424" y="98">SIL simulation</text>
+  <text x="424" y="126">Paired traces</text>
+  <g class="rerun">
+    <path d="M493 106h25m-6-6 6 6-6 6 M678 106h25m-6-6 6 6-6 6"/>
+    <path d="M522 49v-9h352v9"/>
+    <text class="label" x="698" y="26">New paired runs</text>
+  </g>
+  <rect x="522" y="64" width="156" height="84" rx="8"/>
+  <text class="rerun label" x="600" y="98">HIL bench</text>
+  <text x="600" y="126">Bench samples</text>
+  <rect x="707" y="64" width="167" height="84" rx="8"/>
+  <text class="rerun label" x="790" y="98">Embedded target</text>
+  <text x="790" y="126">Device budgets</text>
+</svg>

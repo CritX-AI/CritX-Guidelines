@@ -98,6 +98,14 @@ svg {
 
 // 2. Sticky glass header ------------------------------------------------------
 
+.site-header-inner,
+.site-header::after,
+.guide-shell {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -117,27 +125,27 @@ svg {
     inset: auto 0 0;
     height: 1px;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, var(--identity-first) 14%, var(--seam-mid) 50%, var(--identity-second) 86%, transparent);
+    clip-path: inset(0 var(--page-gutter));
+    background: linear-gradient(90deg, var(--identity-first), var(--seam-mid) 50%, var(--identity-second));
   }
 }
 
 .site-header-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr) auto;
+  column-gap: var(--shell-gap);
   align-items: center;
-  gap: 0.75rem 1rem;
-  max-width: var(--page-max);
   min-height: var(--header-height);
-  margin: 0 auto;
-  padding: 0.5rem var(--page-gutter);
+  padding-block: 0.5rem;
 }
 
 .brand-link {
+  grid-column: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   min-height: var(--target-min);
   min-width: 0;
-  margin-inline-end: auto;
   color: var(--ink);
   text-decoration: none;
 
@@ -184,25 +192,33 @@ svg {
   text-overflow: ellipsis;
 }
 
-.brand-subtitle {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--muted-ink);
-  white-space: nowrap;
+// ReGen loads the passage index on the first search.
+.guide-search {
+  grid-column: 2;
+  position: relative;
+  width: 100%;
+  max-width: var(--article-max);
+  min-width: 0;
+  margin: 0;
 }
 
-// Header search filter
-.guide-search {
+.search-field {
   position: relative;
-  flex: 0 1 15rem;
-  min-width: 9rem;
-  margin: 0;
 
-  &[hidden] {
-    display: none;
+  label {
+    position: absolute;
+    inset: 0 auto 0 0.75rem;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    color: var(--muted-ink);
   }
 
-  &::after {
+  svg {
+    width: 1.125rem;
+  }
+
+  &:has(:placeholder-shown):not(:focus-within)::after {
     content: "/";
     position: absolute;
     top: 50%;
@@ -215,22 +231,18 @@ svg {
     font: 500 0.75rem/1.35 var(--font-mono);
     pointer-events: none;
   }
-
-  &:focus-within::after {
-    display: none;
-  }
 }
 
 .guide-search-input {
   display: block;
   width: 100%;
-  min-height: 2.375rem;
-  padding: 0.375rem 2rem 0.375rem 0.75rem;
+  min-height: var(--target-min);
+  padding: 0.375rem 0.75rem 0.375rem 2.375rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: color-mix(in srgb, var(--void) 70%, transparent);
   color: var(--ink);
-  font: 400 0.9375rem/1.4 var(--font-sans);
+  font: 400 1rem/1.4 var(--font-sans);
 
   &::placeholder {
     color: var(--muted-ink);
@@ -243,28 +255,102 @@ svg {
   }
 }
 
-.guide-search-status {
+#search-results {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
+  inset: calc(100% + 0.5rem) 0 auto auto;
   z-index: 25;
-  margin: 0;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-control);
+  width: 40rem;
+  max-height: min(38rem, calc(100dvh - var(--header-height) - 1rem));
+  border-radius: var(--radius-panel);
   background: var(--plate-sheet);
   color: var(--ink);
-  font-size: 0.8125rem;
-  white-space: nowrap;
-  box-shadow: 0 0.75rem 1.75rem -0.75rem var(--plate-shadow);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  box-shadow: 0 0.75rem 1.75rem var(--plate-shadow);
+  overflow: hidden;
 
-  &:empty {
-    display: none;
+  &:not([hidden]) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
   }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  a {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    color: var(--context-ink);
+  }
+
+  :is(a, button:enabled):is(:hover, :focus-visible) {
+    background: var(--raised);
+    outline-offset: -3px;
+  }
+
+  mark {
+    background: var(--context-bright);
+    color: var(--on-bright);
+  }
+}
+
+.search-tools {
+  display: flex;
+  align-items: center;
+  padding-inline: 1rem 0.25rem;
+  color: var(--half-ink);
+  font-variant-numeric: tabular-nums;
+
+  span {
+    flex: 1;
+    padding-block: 0.5rem;
+  }
+
+  button {
+    width: var(--target-min);
+    height: var(--target-min);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+
+    &:disabled {
+      color: var(--line-strong);
+      cursor: default;
+    }
+  }
+
+  svg {
+    width: 1.25rem;
+    vertical-align: middle;
+  }
+}
+
+::highlight(guide-match) {
+  background-color: var(--context-bright);
+  color: var(--on-bright);
+  text-decoration: underline;
 }
 
 // Header action buttons and reading options
 .header-controls {
+  grid-column: 3 / -1;
+  justify-self: end;
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -281,8 +367,8 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  min-height: 2.375rem;
-  min-width: 2.375rem;
+  min-height: var(--target-min);
+  min-width: var(--target-min);
   padding: 0.4rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
@@ -298,17 +384,25 @@ svg {
     color: var(--context-ink);
     background: var(--surface);
   }
+}
+
+.icon-btn svg,
+.tool-link svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.repository-link {
+  padding: 0;
 
   svg {
-    flex: none;
-    width: 1.05rem;
-    height: 1.05rem;
+    width: 1.375rem;
+    height: 1.375rem;
   }
 }
 
 .reading-options {
-  position: relative;
-
   > summary {
     list-style: none;
 
@@ -330,11 +424,8 @@ svg {
   z-index: 30;
   width: min(24rem, calc(100vw - 2rem));
   padding: 1.125rem 1.25rem;
-  border: 1px solid var(--line-strong);
   border-radius: var(--radius-panel);
   background: var(--plate-sheet);
-  -webkit-backdrop-filter: blur(14px) saturate(1.35);
-  backdrop-filter: blur(14px) saturate(1.35);
   box-shadow: 0 1.25rem 2.5rem -1rem var(--plate-shadow);
   display: grid;
   gap: 0.875rem;
@@ -406,11 +497,9 @@ svg {
 .guide-shell {
   display: grid;
   grid-template-columns: var(--nav-width) minmax(0, var(--article-max));
-  gap: 0 clamp(1.75rem, 3.5vw, 3.25rem);
+  gap: 0 var(--shell-gap);
   align-items: start;
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 0 var(--page-gutter) 3rem;
+  padding-bottom: 3rem;
 }
 
 .guide-sidebar {
@@ -484,7 +573,6 @@ svg {
 }
 
 .nav-group,
-.guide-index h3[data-section],
 .page-pager .pager-label {
   display: flex;
   align-items: center;
@@ -493,7 +581,7 @@ svg {
 }
 
 .nav-group {
-  margin: 1.5rem 0 0.375rem;
+  margin: 1.5rem 0 0;
   padding-inline: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 650;
@@ -501,11 +589,10 @@ svg {
   &:first-of-type {
     margin-top: 0;
   }
-}
 
-.nav-group[hidden],
-.docs-navigation li[hidden] {
-  display: none;
+  & + ul {
+    margin-block-start: .4rem;
+  }
 }
 
 .nav-divider {
@@ -559,19 +646,39 @@ svg {
   }
 
   ul {
-    margin: 0 0 0.875rem;
+    margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  nav > ul {
+    margin-block-end: 0.875rem;
   }
 
   li {
     margin: 0;
   }
 
+  .toc-group,
   a {
     display: block;
     padding: 0.3125rem 0.5rem 0.3125rem 0.875rem;
     color: var(--half-ink);
+  }
+
+  .toc-group {
+    font-weight: 600;
+  }
+
+  [data-level="3"] > a {
+    padding-inline-start: 1.75rem;
+  }
+
+  [data-level="4"] > a {
+    padding-inline-start: 2.625rem;
+  }
+
+  a {
     text-decoration: none;
     background: linear-gradient(var(--signal) 0 0) 0 50% / 0 6px no-repeat;
 
@@ -609,7 +716,19 @@ svg {
   line-height: 1.5;
 }
 
+.guide-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-inline-start: auto;
+
+  a {
+    padding-block: 0.5rem;
+  }
+}
+
 @media (min-width: 80rem) {
+  .site-header-inner,
   .guide-shell {
     grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--toc-width);
   }
@@ -643,7 +762,6 @@ svg {
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--muted-ink);
-      pointer-events: none;
       list-style: none;
 
       &::-webkit-details-marker {
@@ -651,20 +769,25 @@ svg {
       }
     }
 
-    ul {
+    nav > ul {
       margin: 0;
       border-inline-start: 1px solid var(--line);
     }
 
+    .toc-group,
     a {
       margin-inline-start: -1px;
-      padding-inline-start: 0.875rem;
     }
   }
 }
 
 // Focus reading mode (hides sidebar navigation)
 :root[data-reading-focus="true"] {
+  // Balance the space on either side of search within the article column.
+  .site-header-inner {
+    grid-template-columns: var(--toc-width) minmax(0, var(--article-max)) var(--toc-width);
+  }
+
   .guide-sidebar {
     display: none;
   }
@@ -688,6 +811,11 @@ svg {
   }
 
   @media (min-width: 80rem) {
+    // Reserve the same trailing column as the page contents below.
+    .site-header-inner {
+      grid-template-columns: var(--toc-width) minmax(0, var(--article-max)) repeat(2, var(--toc-width));
+    }
+
     .guide-shell {
       grid-template-columns: minmax(0, 1fr) var(--toc-width);
     }
@@ -709,7 +837,7 @@ svg {
     letter-spacing: 0.015em;
   }
 
-  .guide-article p {
+  .guide-article p:not(:has(> :is(img, svg):only-child)) {
     margin-bottom: 1.5rem;
   }
 
@@ -747,13 +875,104 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
   color: var(--muted-ink);
   text-decoration: none;
   font-weight: 500;
 
-  &:hover {
+  &:is(:hover, :focus-visible) {
+    border-color: var(--context-ink);
+    background: var(--context-hover);
     color: var(--context-ink);
-    text-decoration: underline;
+    text-decoration: none;
+  }
+}
+
+.doc-assurance-menu {
+  position: relative;
+  margin-inline-start: auto;
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.375rem;
+    color: var(--half-ink);
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      margin: 0 0.25rem 0.2rem 0;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+    }
+  }
+
+  &[open] summary,
+  summary:is(:hover, :focus-visible) {
+    color: var(--section-ink);
+  }
+
+  &[open] summary::after {
+    margin-block: 0.2rem 0;
+    transform: rotate(225deg);
+  }
+
+  ul {
+    position: absolute;
+    z-index: 5;
+    inset: calc(100% + 0.25rem) 0 auto auto;
+    margin: 0;
+    padding: 0.375rem;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--page-gutter));
+    max-height: 50dvh;
+    overflow-y: auto;
+    list-style: none;
+    border-radius: var(--radius-panel);
+    background: var(--plate-sheet);
+    box-shadow: 0 0.75rem 1.75rem var(--plate-shadow);
+  }
+}
+
+.doc-assurance-chip {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font: 500 0.8125rem/1.4 var(--font-mono);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:is(:hover, :focus-visible) {
+    background: var(--raised);
+    color: var(--section-ink);
+  }
+}
+
+#content .guide-article :is(p, li, td, dd) a[href]:not(.cx-guide-map *, nav *, .rgd-book *) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--section-ink, var(--signal)) 78%, transparent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+
+  &:is(:hover, :focus-visible) {
+    text-decoration-color: var(--section-ink, var(--signal));
+    background-color: color-mix(in srgb, var(--section-ink, var(--signal)) 10%, transparent);
   }
 }
 
@@ -780,22 +999,53 @@ svg {
     letter-spacing: -0.022em;
   }
 
-  > p:has(> img:only-child) {
-    width: 100%;
-    margin-block: 1.5rem;
-  }
-
-  > p > img:only-child {
-    display: block;
-    margin-inline: auto;
-  }
-
   > h1 + p:not(.verbatim-file-hint) {
     color: var(--half-ink);
     font-size: 1.15rem;
     font-weight: 400;
     line-height: 1.55;
     margin-bottom: 1.5rem;
+  }
+
+  > svg,
+  > figure,
+  > p:has(> :is(img, svg):only-child) {
+    margin-block-start: 1.65rem;
+    margin-block-end: 2.35rem;
+  }
+
+  > figure {
+    margin-inline: 0;
+  }
+
+  > svg,
+  > figure > svg,
+  > p > :is(img, svg):only-child {
+    display: block;
+    margin-inline: auto;
+  }
+
+  // ReGen omits embedded styles. Keep explicit alignment in mixed layouts.
+  > .guide-svg-embed > svg {
+    fill: currentColor;
+
+    &:not([text-anchor], :has([text-anchor])) {
+      text-anchor: middle;
+    }
+
+    path:not([fill], [stroke]) {
+      fill: none;
+      stroke: var(--cobalt);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    rect:not([fill], [stroke]) {
+      fill: none;
+      stroke: var(--line-strong);
+      stroke-width: 1.3;
+    }
   }
 
   > h2 {
@@ -877,26 +1127,86 @@ svg {
   }
 }
 
-.guide-index > h3#overview { color: var(--note-ink); }
-.guide-index > h3#implementation { color: var(--warning-ink); }
-.guide-index > h3#verification { color: var(--tip-ink); }
-.guide-index > h3#lifecycle { color: var(--important-ink); }
-
-.guide-index h3[data-section] + ul {
-  padding-inline-start: 1.7rem; // 1.25rem icon plus 0.45rem gap
+.guide-index > p {
+  max-width: 65ch;
 }
 
-.guide-index h3 + ul {
-  padding: 0;
-  list-style: none;
-  color: var(--half-ink);
+// Fit two groups between the rails, including when both rails first appear.
+#content .cx-guide-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr));
+  gap: 1.25rem;
+}
+
+:is(.cx-nobr, .nobr, [data-nobr]) {
+  white-space: nowrap;
+}
+
+:is(.docs-navigation, .page-contents, .page-pager) a {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: pretty;
+}
+
+.cx-guide-map__group {
+  min-width: 0;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--section-line);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--section-plane) 75%, var(--surface)), var(--surface));
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+
+  &:has(> h3:target) {
+    border-color: var(--section-ink);
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    color: var(--section-ink);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
   li {
-    margin-bottom: 0.875rem;
+    margin: 0;
+    color: var(--half-ink);
+    font-size: 0.875rem;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--section-ink);
+    text-decoration-color: color-mix(in srgb, var(--section-ink) 55%, transparent);
+
+    &:is(:hover, :focus-visible) {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--section-ink) 14%, var(--raised));
+      text-decoration-color: currentColor;
+    }
   }
 
   li > a:first-child {
+    display: block;
+    width: fit-content;
+    font-size: 0.98rem;
     font-weight: 600;
+
+    // The block title replaces the hard break used in the Markdown list.
+    + br {
+      display: none;
+    }
   }
 }
 
@@ -1039,62 +1349,94 @@ pre {
   }
 }
 
-.code-block {
-  margin: 1.5rem 0;
-  max-width: 100%;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  background: var(--surface);
-  overflow: hidden;
+// Keep the control above the code, including on wrapped and linked lines.
+.guide-article pre[data-code-tools] {
+  isolation: isolate;
+  margin-block: 2rem 1.5rem;
+  padding-top: 1.625rem;
+  overflow: visible;
+  white-space: pre-wrap;
 
-  &:has(> pre.verbatim-file-box) {
-    border-color: var(--line-strong, var(--line));
-  }
-
-  > pre,
-  > pre.verbatim-file-box {
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
+  > code {
+    overflow-wrap: anywhere;
   }
 }
 
-.code-block-bar {
-  display: flex;
+pre[data-code-mark]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: var(--mark-top, 0);
+  block-size: var(--mark-size, 100%);
+  background: color-mix(in srgb, var(--section-ink) 15%, var(--surface));
+  pointer-events: none;
+}
+
+pre[data-code-mark="copied"]::before {
+  border-radius: inherit;
+}
+
+.code-tools {
+  position: absolute;
+  inset: 0 0.75rem auto auto;
+  transform: translateY(-50%);
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.4rem 0.75rem 0.4rem 1.25rem;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--void) 45%, var(--surface));
-}
-
-.code-block-bar [role="status"] {
-  color: var(--ink);
-  font: 400 0.875rem/1.35 var(--font-sans);
-}
-
-.code-block-lang {
-  font: 600 0.75rem/1.3 var(--font-mono);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  gap: 0.625rem;
+  max-width: calc(100% - 1.5rem);
+  padding-inline-start: 0.5rem;
   color: var(--muted-ink);
+  background: var(--void);
+  font: 500 0.75rem/1.4 var(--font-mono);
+  white-space: nowrap;
+  user-select: none;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  [role="status"]:not([data-error]) {
+    @extend .sr-only;
+  }
+
+  [data-error] {
+    position: absolute;
+    inset: auto 0 100% auto;
+    width: max-content;
+    max-width: calc(100vw - 5rem);
+    padding: 0.5rem;
+    white-space: normal;
+    background: var(--caution-plane);
+    color: var(--caution-ink);
+    font: 500 0.875rem/1.4 var(--font-sans);
+  }
 }
 
-.code-copy-btn {
-  margin-inline-start: auto;
-  padding: 0.25rem 0.65rem;
+.code-tools > button {
+  position: relative;
+  flex: none;
+  min-width: 9em;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
   background: var(--void);
-  color: var(--half-ink);
-  font: 500 0.75rem/1.3 var(--font-sans);
+  color: var(--ink);
+  font: 600 0.8125rem/1.3 var(--font-sans);
   cursor: pointer;
 
-  &:hover {
-    border-color: var(--cobalt);
-    color: var(--ink);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.4375rem -0.25rem;
+  }
+
+  &:is(:hover, :focus-visible) {
+    border-color: var(--section-ink);
+    background: var(--section-plane);
+    color: var(--section-ink);
   }
 }
 
@@ -1225,13 +1567,28 @@ pre .tk-prompt {
   fill: currentColor;
 }
 
+.guide-article :is(th, td):first-child {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 .guide-article tbody td:first-child {
   font-weight: 550;
   color: var(--ink);
 }
 
+// ReGen wraps defined IDs in anchors. Other tables mix prose and code.
+.guide-article table:has(td:first-child > a[id^="ID-"]) {
+  td:first-child:has(> code:only-child, > a:only-child > code:only-child) {
+    white-space: nowrap;
+    min-width: 7.25rem;
+  }
+}
+
 .guide-article tbody td:first-child code {
   white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
   font-weight: 600;
   color: var(--context-ink);
 }
@@ -1397,20 +1754,21 @@ pre .tk-prompt {
 // 10. Narrow and mobile screens (<= 58rem) ------------------------------------
 
 @media (max-width: 58rem) {
-  // The chapter filter occupies a second row in the sticky header.
+  // Search occupies a second row in the sticky header.
   html {
     scroll-padding-top: calc(var(--header-height) + 4.5rem);
   }
 
   .site-header-inner {
+    display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 0.75rem;
-    padding-block: 0.5rem;
   }
 
   .brand-link {
     flex: 1 1 0;
     gap: 0.5rem;
+    margin-inline-end: auto;
   }
 
   .brand-title {
@@ -1419,14 +1777,15 @@ pre .tk-prompt {
     text-wrap: balance;
   }
 
-  .brand-subtitle {
-    display: none;
-  }
-
   .guide-search {
     order: 3;
     flex: 1 1 100%;
-    min-width: 0;
+    max-width: none;
+  }
+
+  #search-results {
+    width: 100%;
+    max-height: min(38rem, calc(100dvh - var(--header-height) - 5rem));
   }
 
   .guide-shell {
@@ -1483,11 +1842,6 @@ pre .tk-prompt {
     grid-column: 1;
     grid-row: 4;
   }
-
-  .guide-article tbody td:first-child code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
 }
 
 // Keep each rule or verification method together on a phone.
@@ -1535,11 +1889,6 @@ pre .tk-prompt {
 }
 
 @media (max-width: 30rem) {
-  .header-controls .icon-btn {
-    min-width: var(--target-min);
-    min-height: var(--target-min);
-  }
-
   .icon-btn-label {
     position: absolute;
     width: 1px;
@@ -1554,6 +1903,32 @@ pre .tk-prompt {
 
   .brand-title {
     font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 26rem) {
+  .page-tools:has(.doc-assurance-menu) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    .tool-link {
+      width: fit-content;
+      min-height: 2rem;
+    }
+
+    .doc-assurance-menu {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: start;
+    }
+  }
+}
+
+@media (max-width: 22rem) {
+  .guide-footer,
+  .guide-footer-links {
+    column-gap: 0.75rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -1581,17 +1956,31 @@ pre .tk-prompt {
   }
 
   .site-header,
+  #search-results,
   .reading-sheet,
+  .doc-assurance-menu ul,
   .docs-navigation,
   .guide-article blockquote,
-  .code-block,
-  .code-block-bar,
+  .code-tools,
   .table-scroll,
   .page-pager a,
   .source-note {
     background: Canvas;
     color: CanvasText;
     border-color: CanvasText;
+  }
+
+  #search-results,
+  .reading-sheet,
+  .doc-assurance-menu ul,
+  pre[data-code-mark]::before {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  ::highlight(guide-match) {
+    background-color: Highlight;
+    color: HighlightText;
   }
 
   pre :is(.tk-key, .tk-kw, .tk-tag, .tk-flag, .tk-section, .tk-type, .tk-attr, .tk-num, .tk-lit, .tk-esc, .tk-var, .tk-err, .tk-str, .tk-fn, .tk-op, .tk-path, .tk-out, .tk-punct, .tk-comment, .tk-prompt) {
@@ -1618,8 +2007,8 @@ pre .tk-prompt {
   .page-tools,
   .page-pager,
   .source-note,
-  .code-block-bar,
-  .code-copy-btn {
+  .code-tools,
+  pre[data-code-mark]::before {
     display: none !important;
   }
 
