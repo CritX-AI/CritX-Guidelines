@@ -2,13 +2,13 @@
   "source_revision": {
     "policy_version": "1.3.0",
     "policy_revision": 71,
-    "assessment_sha256": "c05f7bd969360aea351795f68907591772819c4051acf451b8e2f51f564116d3"
+    "assessment_sha256": "bab77a9e62b0739d16f9489fbe49b137080a8b1b4c969703c9ebe537629c96dc"
   },
   "tool": {
     "name": "regen",
     "version": "2.2.0",
-    "commit": "dbe5da3b3c73914f2664f4674ed40d87b8db3c91",
-    "executable_sha256": "dedfad2b4678a7b4516fd289dd1c9619137264117a5587259ec8477eed1b555d"
+    "commit": "9a4d31ced9a2f2b5f162d23135123437059ceda0",
+    "executable_sha256": "656ee13399ba8aefdea3551a17178264ec5cc10a667eacd5f922c1722c4cb70f"
   },
   "target": "x86_64-unknown-linux-gnu",
   "builds": [
@@ -28,9 +28,9 @@
     }
   ],
   "comparison": {
-    "command": "diff -r ../../public first/public && diff -r ../../public second/public",
+    "command": "critx-guidelines-evidence (recursive byte comparison)",
     "exit": 0,
-    "scope": "public and two fresh local builds from the assessed inputs"
+    "scope": "two local trees only"
   },
   "tree_digest_recipe": "SHA-256 of the UTF-8 compact JSON array below, sorted by key with object fields in lexical order, without a final newline.",
   "entries": [
