@@ -30,7 +30,7 @@
   <text x="232" y="179">With spec</text>
   <text x="389" y="179">Plan review</text>
   <text x="574" y="179">Candidate</text>
-  <g class="label flow" font-family="monospace">
+  <g class="flow" font-family="monospace" font-size="17" font-weight="600">
     <text x="76" y="207">quick</text>
     <text x="232" y="207">change</text>
     <text x="389" y="207">mission</text>

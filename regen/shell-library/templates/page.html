@@ -220,8 +220,28 @@
       <summary>On this page</summary>
       <nav aria-label="On this page">
         <ul>
+          {%- set core_values = ["integrity", "respect", "discernment", "balance"] %}
+          {%- set_global values_listed = false %}
           {%- for heading in page.data.contents %}
-          <li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+          {%- if translation_id == "p00a-culture" and heading.id in core_values %}
+          {%- if not values_listed %}
+          <li aria-level="1" data-level="2">
+            <span class="toc-group">Core values</span>
+            <ul>
+              {%- for value in page.data.contents %}
+              {%- if value.id in core_values %}
+              <li aria-level="2" data-level="3"><a href="#{{ value.id }}">{{ value.title }}</a></li>
+              {%- endif %}
+              {%- endfor %}
+            </ul>
+          </li>
+          {%- set_global values_listed = true %}
+          {%- endif %}
+          {%- elif heading.level == 1 %}
+          <li aria-level="1" data-level="1"><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+          {%- else %}
+          <li aria-level="{{ heading.level - 1 }}" data-level="{{ heading.level }}"><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+          {%- endif %}
           {%- endfor %}
         </ul>
       </nav>
@@ -230,8 +250,18 @@
 
     <main id="content" class="guide-main" tabindex="-1"{% if page.data.terms is defined and page.data.terms %} data-regen-terms-glossary="{{ page.data.terms.glossary }}" data-regen-terms-exclude="{{ page.data.terms.exclude }}"{% endif %}>
       <nav class="page-tools" aria-label="Page tools">
-        <a class="tool-link" href="{{ page.data.source_url }}">{% if translation_id is starting_with("footer-notice-") %}Raw text{% else %}Original Markdown{% endif %}</a>
-        <a class="tool-link" href="{{ site_root }}agents/all.txt">Plain-text agent edition</a>
+        <a class="tool-link" href="{{ page.data.source_url }}">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 2v10m-4-4 4 4 4-4M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/>
+          </svg>
+          {% if translation_id is starting_with("footer-notice-") %}Raw text{% else %}Original Markdown{% endif %}
+        </a>
+        <a class="tool-link" href="{{ site_root }}agents/all.txt">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2h8l4 4v12H4zM12 2v4h4M7 10h6m-6 4h4"/>
+          </svg>
+          Plain-text agent edition
+        </a>
         {%- if page.data.assurance is defined and page.data.assurance | length > 0 %}
         <details class="doc-assurance-menu">
           <summary>Assurance</summary>
