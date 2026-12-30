@@ -33,7 +33,7 @@ Use the [strength records](verification.json) to select evidence for each claim.
 | <img src="docs/ranks/v1.svg" alt="" width="28" height="14"> `V1` | Reviewed | Plausibility and design conformance, as judged | [Independent review](chapters/enforcement.md#review-and-acceptance) |
 | <img src="docs/ranks/v2.svg" alt="" width="28" height="14"> `V2` | Example-tested | Correct behavior on the tested cases | [Discovery and reports from CTest, Unity, GoogleTest, or nextest](chapters/assurance.md#map-existing-reports) |
 | <img src="docs/ranks/v3.svg" alt="" width="28" height="14"> `V3` | Systematically tested | Behavior across input classes and platforms, with stated residual risk | [Systematic tests, analysis, and native cells](chapters/assurance.md#complementary-methods-across-tiers) |
-| <img src="docs/ranks/v4.svg" alt="" width="28" height="14"> `V4` | Bounded proof | Every input within the stated bounds and assumptions satisfies the checked assertions, including checks for panics, overflow, and out-of-bounds access | [CBMC and Kani harnesses](chapters/verification.md#check-the-limits-of-a-proof) |
+| <img src="docs/ranks/v4.svg" alt="" width="28" height="14"> `V4` | Bounded proof | Every input within the stated bounds and assumptions satisfies the checked assertions, including any checks for panics, overflow, and out-of-bounds access | [CBMC and Kani harnesses](chapters/verification.md#check-the-limits-of-a-proof) |
 | <img src="docs/ranks/v5.svg" alt="" width="28" height="14"> `V5` | Tied model or deductive proof | The property under the proved contract's preconditions or over the domain where the implementation exhaustively agrees with the proved model | [Frama-C WP, SMT obligations, and Lean agreement](chapters/verification.md#check-the-limits-of-a-proof) (`CX-VERIFY-TIE`) |
 
 ![Bounded evidence and offline examination](docs/bounded-evidence.svg)
@@ -85,9 +85,9 @@ A `critx-guidelines.lock` file binds the full commit and policy version to separ
 
 To give coding agents selective progressive-disclosure access to the threat model, work profiles, rule records, and check boundaries without loading `public/agents/all.txt` upfront, install [`skills/critx-guidelines`](skills/critx-guidelines/SKILL.md) with `critx-workflow host install --host claude-code|agy --root <project> --tools <bin-dir> --source-root workflow=<path> --source-root guidelines=<path>`, or copy `skills/critx-guidelines/` into your agent skills directory and set `CRITX_GUIDELINES=<path>`.
 
-For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest configuration](ci/nextest.toml). Trigger targets via a CI branch or manual dispatch, requesting every release-blocking target for each release candidate. The template tests consumer workspaces with the toolchain in `rust-toolchain.toml` (Rust 1.100.1), and its header documents how the hosted images differ from the tested native systems (`CX-TEST-CI-ENV`).
+For Rust CI, copy the [workflow template](ci/workflow-template.yml), [nextest configuration](ci/nextest.toml), and [`ci/cert_gate.py`](ci/cert_gate.py). Trigger targets via a CI branch or manual dispatch, requesting every release-blocking target for each release candidate. The template tests consumer workspaces with the toolchain in `rust-toolchain.toml` (Rust 1.100.1), and its header documents how the hosted images differ from the tested native systems (`CX-TEST-CI-ENV`).
 
-The template runs `critx-cert` (`0.3.0`) offline to compare `nextest` discovery with JUnit reports and check `assurance-case.json` for completeness through `ci/cert_gate.py`. When you stage `.critx/handoff/add-bundle.json` alongside `inventory.json`, CERT also examines the handoff with the `critx.add-bundle/2` reader.
+The template runs `critx-cert` (`0.3.0`) offline to compare `nextest` discovery with JUnit reports. When both `ci/cert_gate.py` and `assurance-case.json` are present, it checks `assurance-case.json` for completeness via `ci/cert_gate.py`; when `.critx/handoff/add-bundle.json` and `.critx/handoff/inventory.json` are staged, CERT also examines the handoff with the `critx.add-bundle/2` reader.
 
 ## Policy revision
 
@@ -168,7 +168,7 @@ Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) ch
 cargo build --locked --offline -p critx-workflow --no-default-features --features guidelines-evidence --bin critx-guidelines-evidence
 ```
 
-Add the directory containing the built command to `PATH`, and from the Guidelines checkout set `REVISION` to the reviewed commit while leaving the preceding case, inventory, assessment, and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to absolute executable paths alongside their expected SHA-256 digests from the trusted build records. Set `REGEN_COMMIT` to the full [ReGen build](#build-from-source) commit or the exact tag (`v2.2.0`) for a tagged build.
+Add the directory containing the built command to `PATH`, and from the Guidelines checkout set `REVISION` to the reviewed commit while leaving the preceding case, inventory, assessment, and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to resolved absolute paths to regular executable files outside the export (for example via `readlink -f`, not symlinks), because `critx-guidelines-evidence` rejects symlinks for `--examiner` and `--regen`. Set `EXAMINER_SHA256` and `REGEN_SHA256` to their expected SHA-256 digests from the trusted build records, and set `REGEN_COMMIT` to the full [ReGen build](#build-from-source) commit or the exact tag (`v2.2.0`) for a tagged build.
 
 ```bash
 set -eo pipefail
