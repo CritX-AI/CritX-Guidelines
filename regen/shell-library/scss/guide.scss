@@ -131,20 +131,21 @@ svg {
 }
 
 .site-header-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr) auto;
+  column-gap: var(--shell-gap);
   align-items: center;
-  gap: 0.75rem 1rem;
   min-height: var(--header-height);
   padding-block: 0.5rem;
 }
 
 .brand-link {
+  grid-column: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   min-height: var(--target-min);
   min-width: 0;
-  margin-inline-end: auto;
   color: var(--ink);
   text-decoration: none;
 
@@ -191,18 +192,13 @@ svg {
   text-overflow: ellipsis;
 }
 
-.brand-subtitle {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--muted-ink);
-  white-space: nowrap;
-}
-
 // ReGen loads the passage index on the first search.
 .guide-search {
+  grid-column: 2;
   position: relative;
-  flex: 0 1 19rem;
-  min-width: 12rem;
+  width: 100%;
+  max-width: var(--article-max);
+  min-width: 0;
   margin: 0;
 }
 
@@ -352,6 +348,8 @@ svg {
 
 // Header action buttons and reading options
 .header-controls {
+  grid-column: 3 / -1;
+  justify-self: end;
   position: relative;
   display: flex;
   align-items: center;
@@ -730,6 +728,7 @@ svg {
 }
 
 @media (min-width: 80rem) {
+  .site-header-inner,
   .guide-shell {
     grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--toc-width);
   }
@@ -784,6 +783,11 @@ svg {
 
 // Focus reading mode (hides sidebar navigation)
 :root[data-reading-focus="true"] {
+  // Balance the space on either side of search within the article column.
+  .site-header-inner {
+    grid-template-columns: var(--toc-width) minmax(0, var(--article-max)) var(--toc-width);
+  }
+
   .guide-sidebar {
     display: none;
   }
@@ -807,6 +811,11 @@ svg {
   }
 
   @media (min-width: 80rem) {
+    // Reserve the same trailing column as the page contents below.
+    .site-header-inner {
+      grid-template-columns: var(--toc-width) minmax(0, var(--article-max)) repeat(2, var(--toc-width));
+    }
+
     .guide-shell {
       grid-template-columns: minmax(0, 1fr) var(--toc-width);
     }
@@ -1751,14 +1760,15 @@ pre .tk-prompt {
   }
 
   .site-header-inner {
+    display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 0.75rem;
-    padding-block: 0.5rem;
   }
 
   .brand-link {
     flex: 1 1 0;
     gap: 0.5rem;
+    margin-inline-end: auto;
   }
 
   .brand-title {
@@ -1767,14 +1777,10 @@ pre .tk-prompt {
     text-wrap: balance;
   }
 
-  .brand-subtitle {
-    display: none;
-  }
-
   .guide-search {
     order: 3;
     flex: 1 1 100%;
-    min-width: 0;
+    max-width: none;
   }
 
   #search-results {
