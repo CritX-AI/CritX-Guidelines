@@ -93,7 +93,7 @@ The template runs `critx-cert` (`0.3.0`) offline to compare `nextest` discovery 
 
 ## Policy revision
 
-Policy `1.3.0` (source revision 71) aligns the [ADD handoff](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) with version `0.4.0` of `critx-wire` (CX-ADD-GRAPH-IMPACT, CX-ADD-BUNDLE-GATE). The `critx.add-bundle/2` format separates the observed repository graph (`critx.repo-graph/2`) from its optional architectural overlay (`critx.repo-graph-overlay/1`). CritX Workflow summarizes the graph in a session brief (`critx.repo-brief/1`). The policy clarifies [when incremental checks can reuse results](rules/trace.json) and extends the [Kani harness requirement](rules/verify.json) to selected ReGen and Workflow kernels (CX-TRACE-IMPACT, CX-VERIFY-SCOPE).
+Policy `1.3.0` (source revision 72) aligns the [ADD handoff](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) with version `0.4.0` of `critx-wire` (CX-ADD-GRAPH-IMPACT, CX-ADD-BUNDLE-GATE). The `critx.add-bundle/2` format separates the observed repository graph (`critx.repo-graph/2`) from its optional architectural overlay (`critx.repo-graph-overlay/1`). CritX Workflow summarizes the graph in a session brief (`critx.repo-brief/1`). The policy clarifies [when incremental checks can reuse results](rules/trace.json) and extends the [Kani harness requirement](rules/verify.json) to selected ReGen and Workflow kernels (CX-TRACE-IMPACT, CX-VERIFY-SCOPE).
 
 A [verification recipe](chapters/verification.md#offline-examination-and-independent-replay) (`critx.verification-recipe/1`) specifies the inputs, tool pins, steps and expected results for independent replay. For [cross-platform and target execution checks](chapters/platforms.md#check-the-execution-environment-and-probe-effects), CX-VERIFY-TARGET limits measurement claims to the environment recorded in `critx.target-measurement/1`. CX-VERIFY-EQUIV requires evidence of binary identity or behavioral equivalence in `critx.instrumentation-equivalence/1` before an instrumented run can support a claim about the shipped binary.
 
@@ -111,7 +111,7 @@ The [release policy](policies/release.md) still limits routine pushes to private
 
 The tested Rust toolchain is Rust 1.100.1, and the workflow template expects consumer workspaces pinned to that version.
 
-Owner resolutions live in [decision records](decisions.json); every new policy revision appends a `history` entry listing each changed record and its cause. Verification strengths and release-type activities in the [Assurance chapter](chapters/assurance.md) render from [verification records](verification.json). Check IDs identify catalog checks a runner must resolve; consult [check gaps and targets](GAPS.md) before assuming a named check is implemented or has run.
+The [decision records](decisions.json) state how the policy resolves each issue. Each policy revision adds a `history` entry listing every changed record and the reason for the change. Verification strengths and release-type activities in the [Assurance chapter](chapters/assurance.md) render from [verification records](verification.json). Check IDs identify catalog checks a runner must resolve. Consult [check gaps and targets](GAPS.md) before assuming a named check is implemented or has run.
 
 ## Build from source
 
