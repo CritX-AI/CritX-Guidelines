@@ -48,7 +48,7 @@
     {
       "byte_len": 12766,
       "key": "assurance-case.json",
-      "sha256": "7d74287ae2ee943f2e1c87335eb46dce53d07e8e6f19df6afbbe4b6ae56839d2"
+      "sha256": "947d5024068ba63def299162f53c050d8047d007507b2a2722a48966f14f8d4e"
     },
     {
       "byte_len": 4368,
@@ -146,9 +146,19 @@
       "sha256": "f7b2fdaacd317cc4a25ab6f250034f3a53037342232c0e137de28a1de2cf3013"
     },
     {
+      "byte_len": 10089,
+      "key": "ci/cert_gate.py",
+      "sha256": "57f9c61d5544d336a9c4f41d110374c9f43894abf02277e442443f04b4f539c2"
+    },
+    {
       "byte_len": 433,
       "key": "ci/nextest.toml",
       "sha256": "c10483edfed81b1ca2264414f5bfe76ce20ace1fbb9a61b7ce23d107810ac46c"
+    },
+    {
+      "byte_len": 3786,
+      "key": "ci/test_verify_sources.py",
+      "sha256": "69b9370dc1336ffb2b3e010ef201f0bcc99b9b796a770772e2c2584280c7b5d7"
     },
     {
       "byte_len": 13753,
@@ -231,14 +241,14 @@
       "sha256": "5d18674c039b824dd4c67c8dc3bce7f430a2386fd81ee2842795eea328d07059"
     },
     {
-      "byte_len": 168326,
+      "byte_len": 169164,
       "key": "evidence/assessment.json",
-      "sha256": "08eb89a30665289072c3d4c7162545056d2be119b4c55cf80557b2751495bbcf"
+      "sha256": "c05f7bd969360aea351795f68907591772819c4051acf451b8e2f51f564116d3"
     },
     {
-      "byte_len": 14553,
+      "byte_len": 14609,
       "key": "evidence/double-build.json",
-      "sha256": "aa23014a6c2335bfb684c983f34e43ff0a3943f721c787b7e06112c08510a892"
+      "sha256": "6568d7bfa639061b75068de65b2f3ffbcd2b7006c1885c81cd2de5192f73f0d4"
     },
     {
       "byte_len": 6262,
