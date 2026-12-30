@@ -2,7 +2,7 @@
   "source_revision": {
     "policy_version": "1.3.0",
     "policy_revision": 71,
-    "assessment_sha256": "bab77a9e62b0739d16f9489fbe49b137080a8b1b4c969703c9ebe537629c96dc"
+    "assessment_sha256": "ce3119a330841c5775b851a308a2f01a4bcaf1ad260f608d2c297f4fdeacfd29"
   },
   "tool": {
     "name": "regen",
