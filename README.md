@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="regen/shell-library/assets/r1.svg">
+  <img src="regen/shell-library/assets/r1-paper.svg" alt="CritX Guidelines" width="72" height="72">
+</picture>
+
 # CritX development guidelines
 
 **Choose the right checks for every change and tie every release claim to current evidence.**
@@ -33,6 +38,10 @@ Use the [strength records](verification.json) to select evidence for each claim.
 | <img src="docs/ranks/v4.svg" alt="" width="28" height="14"> `V4` | Can a checked assertion fail within the modeled bounds? | [CBMC and Kani harnesses](chapters/verification.md#check-the-limits-of-a-proof) |
 | <img src="docs/ranks/v5.svg" alt="" width="28" height="14"> `V5` | Under which assumptions does the proof apply to the shipped code? | [Frama-C WP, SMT obligations and Lean agreement](chapters/verification.md#check-the-limits-of-a-proof) (CX-VERIFY-TIE) |
 
+![Bounded evidence and offline examination](docs/bounded-evidence.svg)
+
+*CritX CERT checks evidence against obligations offline. Human reviewers decide domain acceptance.*
+
 ### Overview
 
 - [Overview](chapters/index.md). Find the policy sources and see how ReGen and CritX CERT use them.
@@ -40,6 +49,10 @@ Use the [strength records](verification.json) to select evidence for each claim.
 - [Use case and design goals](chapters/use-case.md). Check whether the guidelines fit your software. They assume a trusted local account and toolchain and exclude shared multi-user services, concurrent writers to one working tree, live cross-device sync, and local adversaries.
 - [Work modes and default tailoring](chapters/work-modes.md). Pick the right profile, checks, and planning rigor for anything from a typo to a combined release.
 - [Glossary](chapters/glossary.md). Look up definitions from the [glossary records](glossary.json).
+
+![Work profile selection and owner release boundary](docs/profile-selection.svg)
+
+*The `quick`, `change`, `mission` and `release` profiles tailor checks. Only the owner can authorize a release (AoU-5).*
 
 ### Implementation
 
@@ -74,15 +87,21 @@ A `critx-guidelines.lock` file binds the full commit and policy version to separ
 
 To give coding agents selective progressive-disclosure access to the threat model, work profiles, rule records, and check boundaries without loading `public/agents/all.txt` upfront, install [`skills/critx-guidelines`](skills/critx-guidelines/SKILL.md) with `critx-workflow host install --host claude-code|agy --root <project> --tools <bin-dir> --source-root workflow=<path> --source-root guidelines=<path>`, or copy `skills/critx-guidelines/` into your agent skills directory and set `CRITX_GUIDELINES=<path>`.
 
-For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest configuration](ci/nextest.toml). Trigger targets via a CI branch or manual dispatch, requesting every release-blocking target for each release candidate. The template tests consumer workspaces with the toolchain in `rust-toolchain.toml` (Rust 1.100.1), documents hosted image differences from the tested native systems in its header (CX-TEST-CI-ENV), and runs offline `critx-cert` (`0.3.0`) examination over `nextest` discovery vs. JUnit reports, `assurance-case.json` completeness (`ci/cert_gate.py`), and any staged `.critx/handoff/add-bundle.json`.
+For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest configuration](ci/nextest.toml). Trigger targets via a CI branch or manual dispatch, requesting every release-blocking target for each release candidate. The template tests consumer workspaces with the toolchain in `rust-toolchain.toml` (Rust 1.100.1). Its header documents how the hosted images differ from the tested native systems (CX-TEST-CI-ENV).
+
+The template runs `critx-cert` (`0.3.0`) offline to compare `nextest` discovery with JUnit reports and check `assurance-case.json` for completeness through `ci/cert_gate.py`. When you stage `.critx/handoff/add-bundle.json` alongside `inventory.json`, CERT also examines the handoff with the `critx.add-bundle/2` reader.
 
 ## Policy revision
 
-Policy `1.3.0` (source revision 71) separates the observed repository graph from its optional architectural overlay in the [ADD handoff](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) (CX-ADD-GRAPH-IMPACT, CX-ADD-BUNDLE-GATE). It clarifies [when incremental checks can reuse results](rules/trace.json) and extends the [Kani harness requirement](rules/verify.json) to selected ReGen and Workflow kernels (CX-TRACE-IMPACT, CX-VERIFY-SCOPE).
+Policy `1.3.0` (source revision 71) aligns the [ADD handoff](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) with version `0.4.0` of `critx-wire` (CX-ADD-GRAPH-IMPACT, CX-ADD-BUNDLE-GATE). The `critx.add-bundle/2` format separates the observed repository graph (`critx.repo-graph/2`) from its optional architectural overlay (`critx.repo-graph-overlay/1`). CritX Workflow summarizes the graph in a session brief (`critx.repo-brief/1`). The policy clarifies [when incremental checks can reuse results](rules/trace.json) and extends the [Kani harness requirement](rules/verify.json) to selected ReGen and Workflow kernels (CX-TRACE-IMPACT, CX-VERIFY-SCOPE).
 
-The [cross-platform and target execution checks](chapters/platforms.md#check-the-execution-environment-and-probe-effects) cover target measurement and instrumentation equivalence. CX-VERIFY-TARGET limits measurement claims to the observed environment. CX-VERIFY-EQUIV governs when an instrumented run can support a claim about the shipped binary.
+A [verification recipe](chapters/verification.md#offline-examination-and-independent-replay) (`critx.verification-recipe/1`) specifies the inputs, tool pins, steps and expected results for independent replay. For [cross-platform and target execution checks](chapters/platforms.md#check-the-execution-environment-and-probe-effects), CX-VERIFY-TARGET limits measurement claims to the environment recorded in `critx.target-measurement/1`. CX-VERIFY-EQUIV requires evidence of binary identity or behavioral equivalence in `critx.instrumentation-equivalence/1` before an instrumented run can support a claim about the shipped binary.
 
 Under [assurance-driven design](chapters/assurance-driven-design.md) (G13), identify an observation that would overturn the design before consequential or severe implementation. Use ReGen to keep projections tied to their sources, CritX Workflow to coordinate checks and CritX CERT to examine frozen evidence offline.
+
+![Assurance-driven design cycle and gates](docs/add-cycle.svg)
+
+*At any of the six `CX-ADD-*` gates, a failed assumption reopens the affected claim in the central GSN argument.*
 
 The policy applies to existing and new implementations, including how they read, resolve, validate and write configuration.
 
@@ -128,12 +147,14 @@ Examiner: CritX CERT 0.3.0 (compatible with `0.2.x` and `0.3.x` contract readers
 
 ```sh
 "$EVIDENCE_EXAMINER" assess guidelines.json --input cert-input.json --reader critx.guidelines/2 --policy cert/policy.json --view baseline:guidelines.json=cert-input.json --format json
-"$EVIDENCE_EXAMINER" analyze assurance-case.json --input cert-input.json --reader critx.assurance-case/2 --format json
+"$EVIDENCE_EXAMINER" assurance-case-check assurance-case.json --input cert-input.json --format json
 ```
 
-`assess` checks the bound bytes, schemas, IDs, cross-references, upstream pins and policy criteria. `analyze` asks whether the [argument](assurance-case.json) is complete. An open challenge can leave `completeness` unknown (exit `1`) even when structure and evidence bindings pass. Read the objection and follow the challenged inference before using the result. For example, two local builds can agree without establishing that the delivered guide matches either build.
+`assess` checks the bound bytes, schemas, IDs, cross-references, upstream pins and policy criteria. `assurance-case-check` exits `0` only for a complete, passing [argument](assurance-case.json). An open challenge can leave `completeness` unknown (exit `1`) even when structure and evidence bindings pass. To trace a specific open or disputed goal, run `critx-cert analyze assurance-case.json --input cert-input.json --reader critx.assurance-case/2 --gsn <ID>` with that goal's ID.
 
-Neither command runs the checks in a consuming repository or grants acceptance or release authority.
+Read the objection and follow the challenged inference before using the result. For example, two local builds can agree without establishing that the delivered guide matches either build.
+
+These examinations neither run the checks in a consuming repository nor grant acceptance or release authority.
 
 ## Rebind after a reviewed change
 
