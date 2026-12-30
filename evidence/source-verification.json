@@ -20,24 +20,24 @@
       "verification.json#/levels": 5
     },
     "source_sha256": {
-      "decisions.json": "86666fe1b0b22c2a18dd59e9043e430562884714d36dbebc06a2f615628e8f7c",
-      "glossary.json": "829451e3fa708b359ba113fd440af5fd5ea58c30a093844f395ee53d6c7e3764",
+      "decisions.json": "e83c2f5c48c33fb5737074ea5b368e9a11a4deb467143b36e676be23cac57451",
+      "glossary.json": "5c77609159710d807cb0a72b0227ca76280864b34ca0414c4b4e96a8520dee4c",
       "goals.json": "4ded0128eb2d690c16d23d1932385ec057e2684c3579e20dd5e52ff8fe16445a",
       "justifications.json": "337696ec5170b827ded6b2af5911d0d745b62a2abf1d24cf6fa98908dc0a0b2c",
-      "rules/add.json": "affcf86e6b2fa9b9fa45ac14f40ca0ca1facc2643c779ec0c198bd0d87a01338",
+      "rules/add.json": "c52c930de044d388608a95e56a9282d39396ab09764ab28a18f09d50c2fdf122",
       "rules/configuration.json": "11da8c1368cd11fb4d537bc16d81291e1f990598c339a7f69213feb754ffaf29",
       "rules/doc.json": "2a30544dd53f7bbd413da378d3fd4b79a8c3f1ef851ea7371bd3785a4e1d0147",
       "rules/platform.json": "cee3d5f9a33f389ecac3a8ec978036bcbcb6f3215855d86b53df85eb30638a1d",
       "rules/rust.json": "fbc8580785ca64179562df2a59b6892bf231f6d0a31eb28f01c931a9cec0d393",
       "rules/scripting.json": "30ead31b11d681100bb49c2dc2bea71865053d4e439bde76a37f050832b6f018",
       "rules/test.json": "541154fd4a856a4468a45c32c8f6c5cd2a49ea43374a67a80e13200a2cec7bb0",
-      "rules/trace.json": "0e297e8ab4ea21021e36f0bd632bf5818e1470416a05b92be96138f45728879a",
-      "rules/verify.json": "66a325407c54c822932a02ce9573e25e30d66db7d3d5a586a4b67186ef3725c8",
+      "rules/trace.json": "c5b58ff41fef1ddc2aca92c0f9a1ffc0b9b0ffaaa4c6eee11cd5d7efef55ac1a",
+      "rules/verify.json": "9b3208d24d674ce3f828e8bcd11c2fe286d0c075f11dfec490842cd286d3fee3",
       "verification.json": "4d835e603ff9c8b2b9b08f11147fdf00c4d9d5506d306caf91a021b202fc7acd"
     },
     "unique": 188
   },
-  "index_sha256": "619205c544ed727bae2c5692b80a483343b170b4ae159aab0bdfe9d994e5b3b5",
+  "index_sha256": "5e6bbb66d4aadde8af3eb73d5e217076087880bcce0d1ea85640a53f48773ed1",
   "policy": {
     "added_criteria": [
       "prefix-add"

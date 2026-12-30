@@ -10,7 +10,7 @@
       "level": "must",
       "statement": "Before dispatching `consequential` or `severe` implementation, use `critx-workflow gsn` to write or update the governing goal, system context and assumption bounds. Specify discriminating acceptance checks in the `critx.plan/1` criteria and name the observation that would falsify the claim or force a design revision.",
       "checked_by": [
-        {"kind": "tool", "by": "critx-workflow add check and critx-cert examination of critx.add-bundle/1 and critx.plan/1"},
+        {"kind": "tool", "by": "critx-workflow add check and critx-cert examination of critx.add-bundle/2 and critx.plan/1"},
         {"kind": "review", "by": "Independent plan criticism of claim falsifiability and boundary completeness"}
       ],
       "rationale": "A test chosen after implementation can reproduce the same mistaken assumption as the code.",
@@ -33,9 +33,9 @@
       "id": "CX-ADD-GRAPH-IMPACT",
       "title": "Select checks from a fresh repository graph",
       "level": "must",
-      "statement": "Maintain a SHA-256-bound repository and trace graph with `critx-workflow repo-graph`. Pair it with architectural invariants that humans and agents co-forge in `.critx/repo-graph.forge.json`. Use graph impact queries to select checks across the change's blast radius. Fail the delivery handoff if any forged note is stale against changed source bytes.",
+      "statement": "Use `critx-workflow repo-graph` to bind the observed repository and trace graph (`critx.repo-graph/2`) to source bytes by SHA-256. Pair it with an optional architectural overlay (`critx.repo-graph-overlay/1`) in `.critx/repo-graph.overlay.json`. Use target-scoped impact queries to select checks and set disjoint write fences for parallel worktrees (AoU-4). Fail the delivery handoff if any bound overlay note is stale.",
       "checked_by": [
-        {"kind": "tool", "by": "critx-workflow repo-graph check, critx-workflow add check, and critx-cert critx.add-bundle/1 graph-freshness check"}
+        {"kind": "tool", "by": "critx-workflow repo-graph check, critx-workflow add check, and critx-cert graph freshness check for critx.add-bundle/2"}
       ],
       "rationale": "A stale invariant can exclude a dependent caller or claim from the checks selected for a change.",
       "serves": ["G4", "G10", "G13"],
@@ -70,9 +70,9 @@
       "id": "CX-ADD-BUNDLE-GATE",
       "title": "Gate candidates and releases on the examined handoff",
       "level": "must",
-      "statement": "A resolved GSN counter-goal can satisfy the standalone design challenge (`design_only`) with zero review records. For each candidate and release, bind the `critx.add-bundle/1` handoff in a flat `critx.inventory/1` with `critx-guidelines.lock`, the GSN argument, the fresh repository graph, requirement trace counts, transformation and infrastructure bindings, and review records. Require witnessed, unit-bound records of independent pre-dispatch plan criticism and independent review of the delivered bytes for every unit in scope, with no open blockers. Require offline CritX CERT validation before the decision. Keep `domain_acceptance` and `release_authorized` false pending human Domain Acceptance and separate owner authorization under AoU-5, respectively.",
+      "statement": "A resolved GSN counter-goal can satisfy the standalone design challenge (`design_only`) with zero review records. For each candidate and release, bind the `critx.add-bundle/2` handoff in a flat `critx.inventory/1` with `critx-guidelines.lock`, the GSN argument, the fresh observed graph (`critx.repo-graph/2`), its optional architectural overlay (`critx.repo-graph-overlay/1`), requirement trace counts, transformation and infrastructure bindings, and review records. Require witnessed, unit-bound records of independent pre-dispatch plan criticism and independent review of the delivered bytes for every unit in scope, with no open blockers. Require offline CritX CERT validation before the decision. Keep `domain_acceptance` and `release_authorized` false pending human Domain Acceptance and separate owner authorization under AoU-5, respectively.",
       "checked_by": [
-        {"kind": "tool", "by": "critx-workflow add bundle and critx-cert verify --reader critx.add-bundle/1"}
+        {"kind": "tool", "by": "critx-workflow add bundle and critx-cert verify --reader critx.add-bundle/2"}
       ],
       "rationale": "A shared inventory ties every finding to the same delivery while preserving the owner's control over residual risk and publication.",
       "serves": ["G8", "G9", "G11", "G13"],

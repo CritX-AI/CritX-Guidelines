@@ -78,7 +78,7 @@ For Rust CI, copy the [workflow template](ci/workflow-template.yml) and [nextest
 
 ## Policy revision
 
-Policy `1.3.0` (source revision 70) brings the [four core values and engineering culture](chapters/culture.md) together. It clarifies when [CLI-only replay](chapters/verification.md#offline-examination-and-independent-replay) can run producers (CX-PLAT-NOSHELL, CX-RUST-PARITY) and which [reviews a candidate or release requires](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) (CX-ADD-BUNDLE-GATE).
+Policy `1.3.0` (source revision 71) separates the observed repository graph from its optional architectural overlay in the [ADD handoff](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) (CX-ADD-GRAPH-IMPACT, CX-ADD-BUNDLE-GATE). It clarifies [when incremental checks can reuse results](rules/trace.json) and extends the [Kani harness requirement](rules/verify.json) to selected ReGen and Workflow kernels (CX-TRACE-IMPACT, CX-VERIFY-SCOPE).
 
 The [cross-platform and target execution checks](chapters/platforms.md#check-the-execution-environment-and-probe-effects) cover target measurement and instrumentation equivalence. CX-VERIFY-TARGET limits measurement claims to the observed environment. CX-VERIFY-EQUIV governs when an instrumented run can support a claim about the shipped binary.
 

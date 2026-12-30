@@ -116,7 +116,7 @@
       "id": "CX-VERIFY-SCOPE",
       "title": "Kernels come with harnesses",
       "level": "must",
-      "statement": "Add a Kani harness for every new shipped total kernel function or bound helper in `critx-wire`, `critx-protocol`, and CERT's kernels. Use tests for other code unless its property specifically warrants a proof.",
+      "statement": "Add a Kani harness for every new shipped total kernel function or bound helper in `critx-wire`, `critx-protocol`, ReGen's route and table kernels, Workflow's tier, reuse, and fence decision kernels, and CERT's kernels. Use tests for other code unless its property specifically warrants a proof.",
       "checked_by": [
         {"kind": "review", "by": "Review"}
       ],
