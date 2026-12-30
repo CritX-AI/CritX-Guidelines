@@ -1,6 +1,8 @@
 # CritX development guidelines
 
-These guidelines provide a strongly opinionated approach to develop dependable tools as well as C, C++ and Rust components for safety-related systems. Choose the [project engagement mode](work-modes.md#choose-a-project-engagement-mode) that fits the repository and the [verification method](verification.md#verification-routes-by-language) each claim requires; domain-specific rules or standard compliance is deliberately kept out of these guidelines.
+These guidelines provide a strongly opinionated approach to develop dependable Rust-based, Linux-first tooling as well as C, C++ and Rust components for safety-related systems.
+
+Choose the [project engagement mode](work-modes.md#choose-a-project-engagement-mode) that fits the repository and the [verification method](verification.md#verification-routes-by-language) each claim requires; domain-specific rules and standards compliance mappings are deliberately kept out of these guidelines.
 
 ![Policy sources feed two processes. ReGen builds the HTML guide and agent text. CritX CERT examines the bound records and assurance case.](../docs/guide-build.svg)
 

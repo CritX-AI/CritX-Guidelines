@@ -1001,8 +1001,8 @@ svg {
   > svg,
   > figure,
   > p:has(> :is(img, svg):only-child) {
-    margin-block-start: 1.5rem;
-    margin-block-end: 2rem;
+    margin-block-start: 1.65rem;
+    margin-block-end: 2.35rem;
   }
 
   > figure {

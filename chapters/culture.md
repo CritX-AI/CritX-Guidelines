@@ -1,6 +1,8 @@
 # Core values and engineering culture
 
-These guidelines define the values and engineering practices we use across CritX repositories. [CritX Foundation](https://critx.ai/foundation/) defines the underlying philosophy, [assurance-driven design](https://critx.ai/foundation/assurance-driven-design/), wire inventories, and protocol schemas.
+Our engineering practices are shaped by a culture based upon our core values. These are consistently applied across CritX repositories and are a key element for contributors and users.
+
+[CritX Foundation](https://critx.ai/foundation/) defines the underlying philosophy, [assurance-driven design](https://critx.ai/foundation/assurance-driven-design/), wire inventories, and protocol schemas.
 
 Four core values shape how we design systems, weigh evidence, and collaborate.
 
