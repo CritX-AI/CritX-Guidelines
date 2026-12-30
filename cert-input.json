@@ -46,9 +46,9 @@
       "sha256": "370f806ba603bf9e7f573b74ceecb32af78db1e7195b3b5c5d7c3fa6910a0f2f"
     },
     {
-      "byte_len": 13920,
+      "byte_len": 12766,
       "key": "assurance-case.json",
-      "sha256": "3dfe7e0c365399c9e1340c56f112a3ff02de5827f50f34af3043ec5da7307c44"
+      "sha256": "7d74287ae2ee943f2e1c87335eb46dce53d07e8e6f19df6afbbe4b6ae56839d2"
     },
     {
       "byte_len": 4368,
@@ -146,19 +146,14 @@
       "sha256": "f7b2fdaacd317cc4a25ab6f250034f3a53037342232c0e137de28a1de2cf3013"
     },
     {
-      "byte_len": 9974,
-      "key": "ci/cert_gate.py",
-      "sha256": "b91be080c5339dd2ca2932bd9485fe6386bf08db411e91f4c4536dd48591c927"
-    },
-    {
       "byte_len": 433,
       "key": "ci/nextest.toml",
       "sha256": "c10483edfed81b1ca2264414f5bfe76ce20ace1fbb9a61b7ce23d107810ac46c"
     },
     {
-      "byte_len": 10154,
+      "byte_len": 13753,
       "key": "ci/verify_sources.py",
-      "sha256": "f093e1012c6d6ee89a7582f814897a5ad67d62198ac7ea00c178612000aa2fe2"
+      "sha256": "e8bcc0d07076147db0311e6f3c452d3bade6f10fcdff58d946cea759b50ac90d"
     },
     {
       "byte_len": 11867,
@@ -236,19 +231,19 @@
       "sha256": "5d18674c039b824dd4c67c8dc3bce7f430a2386fd81ee2842795eea328d07059"
     },
     {
-      "byte_len": 168724,
+      "byte_len": 168326,
       "key": "evidence/assessment.json",
-      "sha256": "567522e7b9238c1b3a254774d9cad88345c34078578edf1b38feac37dbf22c8f"
+      "sha256": "08eb89a30665289072c3d4c7162545056d2be119b4c55cf80557b2751495bbcf"
     },
     {
-      "byte_len": 14518,
+      "byte_len": 14553,
       "key": "evidence/double-build.json",
-      "sha256": "2a3d0448c896adfe5da19231ce055ca47760d1777ce766d6d104cfe37da73f84"
+      "sha256": "aa23014a6c2335bfb684c983f34e43ff0a3943f721c787b7e06112c08510a892"
     },
     {
-      "byte_len": 5332,
+      "byte_len": 6262,
       "key": "evidence/source-verification.json",
-      "sha256": "d3d6a07635e72e0a32aa1b442ca3071829d1dfb67f3db04e767f5f50694c310e"
+      "sha256": "177b14aea61056cd55f00adb187047d9adc632530f815068524c4315f326b1f3"
     },
     {
       "byte_len": 22077,

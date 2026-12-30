@@ -6,8 +6,8 @@
     "subject": "The CritX development guidelines, version 1.3.0, as bound by cert-input.json",
     "root_goal": "G1",
     "revision": {
-      "number": 127,
-      "predecessor_sha256": "sha256:e6ef182c517d33f9842244363b94dd954c919cacb97e6930f73a125214d5fa7c"
+      "number": 130,
+      "predecessor_sha256": "sha256:cef78917b98c0355b1a8d0de99239de0a89ad1af265930cec21eb081040121de"
     },
     "modules": []
   },
@@ -15,7 +15,7 @@
     {
       "id": "G1",
       "kind": "goal",
-      "statement": "The selected guidelines match the frozen Microsoft pins and notice, preserve the governing criteria with the planned release expectations, pass the schema, ID and reference checks and yield identical guide trees in two local builds.",
+      "statement": "The selected guidelines match the frozen Microsoft pins and notice, preserve the governing criteria with the planned changes and pass the schema, ID and reference checks. They require the assurance-driven design handoff for candidates and releases and yield identical guide trees in two local builds.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -32,7 +32,7 @@
     {
       "id": "A1",
       "kind": "assumption",
-      "statement": "The pinned examiner, source verifier and ReGen ran as documented. The final inventory and the assessment selection bind the same originals by key, length and SHA-256 except for this case and the assessment and double-build records under renewal.",
+      "statement": "The pinned tools run as documented. The assessment and final inventories bind the same originals by key, length and SHA-256 except for the case and the two records under renewal. Outside this case, critx-cert assess and critx-cert assurance-case-check verify final closure against cert-input.json.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false
@@ -40,7 +40,7 @@
     {
       "id": "S1",
       "kind": "strategy",
-      "statement": "Compare policy 1.3.0 with the frozen 1.2.0 criteria and schema bindings. Allow only the planned version and status expectations, the added prefix-add criterion and the rules schema extension. Check the Microsoft pins, examine the indexed records including G13 and its handoff activity, and compare two clean guide builds.",
+      "statement": "Compare the local Microsoft sources and the policy changes with their frozen baselines. Examine the indexed records, the handoff requirements and the detached case, then compare two clean guide builds.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false
@@ -95,7 +95,7 @@
     {
       "id": "Sn6",
       "kind": "solution",
-      "statement": "The policy 1.3.0 index at source revision 71 names the Microsoft commit, text digest, source and notice. It lists goals.json, rules/add.json, rules/verify.json, verification.json, glossary.json and the chapters on culture, work modes, assurance, assurance-driven design and verification.",
+      "statement": "The revision 71 index identifies the Microsoft commit, text digest, source and notice and lists the policy records and chapters.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -110,7 +110,7 @@
     {
       "id": "CG1",
       "kind": "goal",
-      "statement": "CG1 addressed by limiting G2 to local integrity. The text and notice match the pinned bytes and the cited anchors resolve. An independent retrieval from the Microsoft commit remains outside the claim.",
+      "statement": "G2 covers the local Microsoft pins, notice and cited anchors against frozen digests. Live retrieval from Microsoft lies outside its scope.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -119,7 +119,7 @@
     {
       "id": "CG2",
       "kind": "goal",
-      "statement": "CG2 addressed by comparing the proposal with the frozen 1.2.0 baseline independently of the self-assessment. Policy 1.3.0 retains all 30 criteria with updated version and status expectations and adds only prefix-add. All eight schema roles and paths remain fixed, and substituting the 1.2.0 rules schema digest reproduces the frozen 1.2.0 schema map digest, confirming only schema/rules.schema.json has a new digest.",
+      "statement": "Independent comparison with the frozen 1.2.0 policy and schema map confirms that only the version and status expectations, the addition of prefix-add and schema/rules.schema.json distinguish the two versions.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -128,7 +128,7 @@
     {
       "id": "G3",
       "kind": "goal",
-      "statement": "The records in the indexed schema roles conform to their selected schemas and satisfy all 31 criteria in cert/policy.json, including prefix-add.",
+      "statement": "The indexed records in each schema role conform to their selected schemas. With Sn3 through Sn5 detached from the intermediate case, the selection satisfies all 31 criteria in cert/policy.json, including prefix-add.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -137,7 +137,7 @@
     {
       "id": "G4",
       "kind": "goal",
-      "statement": "The examined policy IDs are unique, and the examined goal references, chapter rule IDs, upstream anchors and headings resolve.",
+      "statement": "The 140 policy IDs that CERT examines are unique. The examined goal references, chapter rule IDs, upstream anchors and headings resolve.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
@@ -155,87 +155,87 @@
     {
       "id": "Sn7",
       "kind": "solution",
-      "statement": "The offline check for policy 1.3.0 matches the local Microsoft text and commit to the frozen 1.2.0 pins, resolves all 25 cited anchors and matches the Microsoft MIT license bytes. G2 covers only these local checks. The receipt reports 188 distinct definition IDs across the policy and glossary.",
+      "statement": "ci/verify_sources.py finds 188 distinct IDs across goals, assumptions of use, justification classes, verification levels, activities, decisions, glossary domains and entries, and all rules. It checks the three release type IDs for uniqueness separately.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:d3d6a07635e72e0a32aa1b442ca3071829d1dfb67f3db04e767f5f50694c310e",
+        "sha256": "sha256:177b14aea61056cd55f00adb187047d9adc632530f815068524c4315f326b1f3",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
-        "property": "The local Microsoft text matches the frozen digest, the index and adoption record agree on the pinned commit, every cited rule anchor resolves and the Microsoft MIT notice is intact. The selected definition IDs are unique across the policy and glossary."
+        "property": "The commit pins agree, the Microsoft text and MIT notice match their digests and all 25 cited anchors resolve. Each ID population is internally unique."
       }
     },
     {
       "id": "Sn8",
       "kind": "solution",
-      "statement": "The 1.3.0 receipt preserves all 30 baseline criteria with version 1.3.0 and status release and records one added criterion, prefix-add. Substituting the 1.2.0 rules schema digest reproduces the frozen 1.2.0 schema map digest, proving only schema/rules.schema.json changed (sha256:3c9629c8c730a3c167efeb252368cc00a53d01ff01f96218a5a4440195784221). The receipt binds the index and the record files containing 13 goals, 6 add-family rules, 12 verification rules, 5 strength levels, 16 verification activities and 45 glossary entries.",
+      "statement": "The verifier compares all 30 baseline criteria and eight schema bindings. It checks the six rule IDs in order and requires each rule to cite G13 and supply a statement, rationale and verification method.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:d3d6a07635e72e0a32aa1b442ca3071829d1dfb67f3db04e767f5f50694c310e",
+        "sha256": "sha256:177b14aea61056cd55f00adb187047d9adc632530f815068524c4315f326b1f3",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
-        "property": "Policy 1.3.0 preserves the 1.2.0 criteria and seven unchanged schema role digests while updating version, status, prefix-add and schema/rules.schema.json. The receipt binds the index and the goal, rule and activity record files by SHA-256."
+        "property": "The comparison matches the planned changes. The add-bundle activity includes add-check and is required for candidates and releases."
       }
     },
     {
       "id": "Sn3",
       "kind": "solution",
-      "statement": "The schema rows pair each examined record with its schema, and the policy rows verify all 31 criteria in cert/policy.json including prefix-add. CERT checked a working copy with Sn3, Sn4 and Sn5 detached.",
+      "statement": "evidence/assessment.json reports 19 schema checks across eight roles and validates the structure and evidence bindings of the intermediate case with Sn3 through Sn5 detached.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:567522e7b9238c1b3a254774d9cad88345c34078578edf1b38feac37dbf22c8f",
+        "sha256": "sha256:08eb89a30665289072c3d4c7162545056d2be119b4c55cf80557b2751495bbcf",
         "kind": "observed",
         "dimension": "schema_validated",
         "class": "technical_check",
-        "property": "The records in the indexed schema roles conform to their selected schemas and satisfy all 31 criteria in cert/policy.json, including prefix-add."
+        "property": "The detached selection passes the schema checks and all 31 policy criteria, including prefix-add."
       }
     },
     {
       "id": "Sn4",
       "kind": "solution",
-      "statement": "The same assessment reports ID uniqueness and checks goal references, chapter rule IDs, upstream anchors and headings.",
+      "statement": "CERT's 140 unique-id rows cover goals, assumptions of use, justification classes, rules, verification levels, activities, release types and decisions.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:567522e7b9238c1b3a254774d9cad88345c34078578edf1b38feac37dbf22c8f",
+        "sha256": "sha256:08eb89a30665289072c3d4c7162545056d2be119b4c55cf80557b2751495bbcf",
         "kind": "observed",
         "dimension": "evidence_linked",
         "class": "technical_check",
-        "property": "The examined IDs are unique and the examined goal references, chapter rule IDs and upstream anchors resolve."
+        "property": "CERT found no duplicate in this population and resolved the examined goal references, chapter rule IDs, upstream anchors and headings."
       }
     },
     {
       "id": "Sn5",
       "kind": "solution",
-      "statement": "The comparison cites the source assessment by digest and reports identical paths and file bytes for both fresh builds.",
+      "statement": "The comparison links both fresh builds to the source assessment by SHA-256.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/double-build.json",
-        "sha256": "sha256:2a3d0448c896adfe5da19231ce055ca47760d1777ce766d6d104cfe37da73f84",
+        "sha256": "sha256:aa23014a6c2335bfb684c983f34e43ff0a3943f721c787b7e06112c08510a892",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
-        "property": "Two fresh local builds from the same rendering inputs produce byte-identical guide trees."
+        "property": "Both guide trees contain the same paths and file bytes."
       }
     },
     {
       "id": "G6",
       "kind": "goal",
-      "statement": "Source revision 71 indexes the design goals, assurance-driven design and verification rules, verification levels, activities, glossary and related chapters. The offline source receipt binds the index and record files by SHA-256 and reports 188 distinct definition IDs, including 13 goals, 6 add-family rules, 12 verification rules, 5 strength levels, 16 verification activities and 45 glossary entries.",
+      "statement": "Source revision 71 indexes the 1.3.0 goals, rules, verification levels, activities, glossary and chapters. The offline check confirms that the SHA-256-bound records define G13 and its six CX-ADD-* rules and require add-bundle with add-check for candidates and releases.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
