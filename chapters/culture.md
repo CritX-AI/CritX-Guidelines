@@ -1,12 +1,12 @@
 # Core values and engineering culture
 
-These guidelines define the values and engineering practices we use across CritX repositories. [CritX Foundation](https://critx.ai/foundation/) defines the design philosophy, [assurance-driven design](https://critx.ai/foundation/assurance-driven-design/), wire inventories, and protocol schemas.
+These guidelines define the values and engineering practices we use across CritX repositories. [CritX Foundation](https://critx.ai/foundation/) defines the underlying philosophy, [assurance-driven design](https://critx.ai/foundation/assurance-driven-design/), wire inventories, and protocol schemas.
 
 Four core values shape how we design systems, weigh evidence, and collaborate.
 
 ## Integrity
 
-Dependable work begins with unmodified facts. We preserve raw inputs as they are, keep missing or failed checks distinct from verified ones, and refuse to hide unresolved gaps behind reassuring summaries.
+Dependable work begins with facts. We resolve uncertainties up front, make assumptions explicit, preserve raw inputs as they are, keep missing or failed checks distinct from verified ones, and refuse to hide unresolved gaps behind reassuring summaries.
 
 ## Respect
 
@@ -21,6 +21,12 @@ Sound judgment requires knowing where observation ends and inference begins. We 
 Rigor endures only when it scales with consequence. We bound complexity and resource use up front so capabilities grow only as fast as people can understand, verify, and maintain them.
 
 These core values are adapted from [jan.toennemann.net/about](https://jan.toennemann.net/about).
+
+## Collaborative practice and intellectual honesty
+
+Sound verification requires a team culture where people report defects early and examine hard tradeoffs without manufactured urgency. Integrity, respect, and balance apply to daily engineering habits as strictly as to software architecture.
+
+Engineers and owners surface uncertainties, residual risks, and failures openly while errors remain contained. Teams protect uninterrupted deep-work blocks and keep review queues sustainable; overloaded review loads turn independent inspection into ceremony. Verify claims against original bytes rather than automated consensus, move high-stakes or ambiguous disagreements from terse asynchronous threads to direct human conversation, and recognize sustained stewardship — maintenance, documentation, and thorough review — alongside shipped features.
 
 ## Attention and interface restraint
 
@@ -46,9 +52,3 @@ Automated checks earn reliance only when a reader can inspect the exact inputs, 
 - Keep source records, schemas, session folds, and rendered guides under local, offline custody without remote telemetry or engagement scoring.
 - Enforce an explicit AI boundary across all [roles](use-case.md#roles): models assist drafting, exploration, repository-graph indexing, and isolated cross-family technical criticism, while named human owners hold judgment, Domain Acceptance, and [release authorization](../policies/release.md).
 - Keep objections visible through handoff: when a [[critic|critic]] or [[reviewer|reviewer]] disputes a claim or transformation, retain the challenge alongside the exact bound records it concerns until evidence resolves it ([assurance-driven design](assurance-driven-design.md)).
-
-## Collaborative practice and intellectual honesty
-
-Sound verification requires a team culture where people report defects early and examine hard tradeoffs without manufactured urgency. Integrity, respect, and balance apply to daily engineering habits as strictly as to software architecture.
-
-Engineers and owners surface uncertainties, residual risks, and failures openly while errors remain contained. Teams protect uninterrupted deep-work blocks and keep review queues sustainable; overloaded review loads turn independent inspection into ceremony. Verify claims against original bytes rather than automated consensus, move high-stakes or ambiguous disagreements from terse asynchronous threads to direct human conversation, and recognize sustained stewardship — maintenance, documentation, and thorough review — alongside shipped features.
