@@ -2,13 +2,13 @@
   "source_revision": {
     "policy_version": "1.3.0",
     "policy_revision": 72,
-    "assessment_sha256": "20f584bbecc770e8da5e4ed2b06dbcbf2d1db764919128e4e3ccb10c980b091d"
+    "assessment_sha256": "0b6171a17243d5a84fce50993be6cdc42d3c9573e91d53aad2c64abd3f9e9659"
   },
   "tool": {
     "name": "regen",
     "version": "2.2.0",
-    "commit": "bd1556248fb3743eb893d3191899a5d8cd92bbd9",
-    "executable_sha256": "7b48892ecd870e374ac7d3f5a3077ce45035be47b34fa0a1cc3099d0c1d2f533"
+    "commit": "5d8b94552a00115aeb5f64e76d50c9cbbfb8c756",
+    "executable_sha256": "c7965bd749c7d2f74f56028bce9d8753aa0a52f71740f548efb53338e79eddbb"
   },
   "target": "x86_64-unknown-linux-gnu",
   "builds": [

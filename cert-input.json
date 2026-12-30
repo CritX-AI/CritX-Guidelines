@@ -41,14 +41,14 @@
       "sha256": "7c94689fcca698ee7e78e7d8c5494cf2165eb8fc1b21ecc1cb06cefa4a4cfee5"
     },
     {
-      "byte_len": 22429,
+      "byte_len": 24277,
       "key": "README.md",
-      "sha256": "b5fc24a614715c7704948cb36c73d173d0e761fff1c29d42ff832f7849595ce0"
+      "sha256": "ed6aac5fa14d5064a82f05a984ed6daefa02a630f167dacd388eb88a8005f4fe"
     },
     {
       "byte_len": 12766,
       "key": "assurance-case.json",
-      "sha256": "8840baef9c3870eb78aeafb6537c4bf5f104b2dbc71c0d5687f422a9598951be"
+      "sha256": "b9f4f14f743180cf517bb3977bee1607fcaa2cf1f973e6bf83b8c4da54b4d929"
     },
     {
       "byte_len": 4368,
@@ -243,12 +243,12 @@
     {
       "byte_len": 169164,
       "key": "evidence/assessment.json",
-      "sha256": "20f584bbecc770e8da5e4ed2b06dbcbf2d1db764919128e4e3ccb10c980b091d"
+      "sha256": "0b6171a17243d5a84fce50993be6cdc42d3c9573e91d53aad2c64abd3f9e9659"
     },
     {
       "byte_len": 14553,
       "key": "evidence/double-build.json",
-      "sha256": "f5ae4198ecd8032cfba20477e1010ccdbba719c819ff8f3f2091ca5f5e1d147c"
+      "sha256": "2021b968c61fedbfbb777e379b56a2186d16125c03b1e5f8e4197d5cf801badd"
     },
     {
       "byte_len": 6262,
