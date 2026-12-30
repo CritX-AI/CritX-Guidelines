@@ -28,7 +28,7 @@ AoU-6 excludes a local adversary. Treat supplied files as bounded data and refus
 
 ## Select a work profile
 
-The [policy index](../guidelines.json) defines four profiles in `critx.profile/1` format. Select one by `name@version`. The default is `quick@1.0.0`. Apply the highest risk floor even when you select a profile explicitly.
+The [policy index](../guidelines.json) defines four profiles in `critx.profile/1` format. The default is `quick`. Apply the highest risk floor even when you select a profile explicitly.
 
 ![Select a work profile from the highest risk floor and scope: routine edits choose quick or change, planned work uses mission, and release preparation promotes a candidate to AoU-5 owner authorization.](../docs/profile-selection.svg)
 

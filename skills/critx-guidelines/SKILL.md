@@ -23,10 +23,10 @@ Apply the highest floor (G11). Changes to parser limits, refusals, secrets, priv
 
 Before dispatch at either floor, name the claim, bounds and falsifying observation (G13, `CX-ADD-CLAIM-FIRST`).
 
-- `quick@1.0.0`: spec-free routine edits with affected checks only.
-- `change@1.0.0`: requirement-backed changes with trace and boundary checks.
-- `mission@1.0.0`: planned, independently reviewed work.
-- `release@1.0.0`: prepares a `candidate` by default with a checked assurance argument and explicit residual risks; promotion satisfies the `release`-column activities before requesting publication authorization.
+- `quick` covers routine edits without a spec. Run only affected checks.
+- `change` ties work to requirements with trace and boundary checks.
+- `mission` covers planned work with independent review.
+- `release` defaults to a `candidate` with a checked assurance argument and explicit residual risks. At promotion, satisfy the `release`-column activities before requesting publication authorization.
 
 Cite governing rule IDs (`CX-*`, `AoU-*`, `M-*`) in reviews, commits, and refusals. Start every `#[expect(lint, reason = "J-CLASS: specific rationale")]`, crate exception, tailoring, or deferral reason with one class from `justifications.json`: `J-FALSE-POSITIVE`, `J-GENERATED`, `J-PLATFORM`, `J-INTERFACE`, `J-TEST`, `J-PERFORMANCE`, or `J-DEFERRED`.
 
