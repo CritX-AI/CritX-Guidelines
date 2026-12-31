@@ -2,13 +2,13 @@
   "source_revision": {
     "policy_version": "1.3.0",
     "policy_revision": 72,
-    "assessment_sha256": "b13b8cbc779fbdaaccceed8566a3127ee0eeaabe29ec67a70bf80b48ada54720"
+    "assessment_sha256": "d9910bf9432d62a13185437c10face0e2ddc3008a470c588f62e0943f99c7130"
   },
   "tool": {
     "name": "regen",
     "version": "2.2.0",
     "commit": "e80ec33638412bd2a05073bd4dd2df4f10025290",
-    "executable_sha256": "5267b7b6eca08130bf528031342ca04e82c6f3e1247e0b620c4038b90bbca69a"
+    "executable_sha256": "18f6fc9ec7adf8d3f19c592aef46cb47ed52f3d6f2e22c85c22fea3688649cc2"
   },
   "target": "x86_64-unknown-linux-gnu",
   "builds": [
@@ -17,14 +17,14 @@
       "command": "regen run --root .",
       "exit": 0,
       "files": 78,
-      "tree_sha256": "3724af394fd063c4c5e734347597ae02c6d52e1624664c7462a562914fe1de8c"
+      "tree_sha256": "5eac94de3319708199ac5fcec09c1ab10a0936225286b88813bf61705549ab4f"
     },
     {
       "source": "fresh copy of the originals bound in evidence/assessment.json",
       "command": "regen run --root .",
       "exit": 0,
       "files": 78,
-      "tree_sha256": "3724af394fd063c4c5e734347597ae02c6d52e1624664c7462a562914fe1de8c"
+      "tree_sha256": "5eac94de3319708199ac5fcec09c1ab10a0936225286b88813bf61705549ab4f"
     }
   ],
   "comparison": {
@@ -70,9 +70,9 @@
       "sha256": "5fdf4ba5acb32fe086d77bd84cd4686f8173db0ada49d095f1537aff4b080b29"
     },
     {
-      "byte_len": 52146,
+      "byte_len": 53052,
       "key": "assets/libraries/guidelines-shell/scss/guide.css",
-      "sha256": "dee5d854ee8a0f9cefb1058661df5609778948dd34faf111519bd42f07bcf6c8"
+      "sha256": "17e6a0c067ccd7553d311e7d7bcc64f4b1fee33f9133f04bd2c18f52ecdf5360"
     },
     {
       "byte_len": 51360,
