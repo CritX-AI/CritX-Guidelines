@@ -20,13 +20,13 @@ on:
         options: [all, linux, windows, macos]
         default: all
       regen_commit:
-        description: "ReGen full commit SHA (defaults to review/white-rabbit)"
+        description: "ReGen full commit SHA (defaults to v2.2.0 commit)"
         type: string
       foundation_commit:
-        description: "Foundation full commit SHA (defaults to review/white-rabbit)"
+        description: "Foundation full commit SHA (defaults to v0.4.0 commit)"
         type: string
       cert_commit:
-        description: "CERT full commit SHA (defaults to review/white-rabbit)"
+        description: "CERT full commit SHA (defaults to v0.3.0 commit)"
         type: string
 permissions:
   contents: read
@@ -34,9 +34,9 @@ concurrency:
   group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.head.sha || inputs.targets || github.event_name }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 env:
-  REGEN_REF: ${{ inputs.regen_commit || 'review/white-rabbit' }}
-  FOUNDATION_REF: ${{ inputs.foundation_commit || 'review/white-rabbit' }}
-  CERT_REF: ${{ inputs.cert_commit || 'review/white-rabbit' }}
+  REGEN_REF: ${{ inputs.regen_commit || 'e80ec33638412bd2a05073bd4dd2df4f10025290' }}
+  FOUNDATION_REF: ${{ inputs.foundation_commit || 'b86812301dac7b67175e3c04f76fd519bd34865d' }}
+  CERT_REF: ${{ inputs.cert_commit || '150f8b9e64521c27abe82c7b76f0840565685bc1' }}
   GIT_CONFIG_COUNT: '1'
   GIT_CONFIG_KEY_0: core.autocrlf
   GIT_CONFIG_VALUE_0: 'false'
@@ -115,11 +115,8 @@ jobs:
             local repo=$1 expected=$2 actual
             actual=$(git -C "$repo" rev-parse --verify 'HEAD^{commit}')
             printf '%s HEAD %s\n' "$repo" "$actual"
-            if [[ $expected == review/white-rabbit ]]; then
-              expected=$(git -C "$repo" rev-parse --verify 'refs/remotes/origin/review/white-rabbit^{commit}')
-            fi
             if [[ $actual != "$expected" ]]; then
-              echo "::error::$repo HEAD differs from the requested revision. Use a full lowercase commit SHA or the default review branch."
+              echo "::error::$repo HEAD differs from the requested revision. Use a full lowercase commit SHA or leave the input blank for the pinned release."
               exit 1
             fi
           }

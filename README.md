@@ -109,15 +109,27 @@ The [decision records](decisions.json) state how the policy resolves each issue,
 
 ## Build from source
 
-Use a [ReGen](https://github.com/CritX-AI/ReGen) 2.2.0 source checkout at `../ReGen`. The build accepts a full reviewed commit in `REGEN_COMMIT` for pre-publication builds and defaults to the tag `v2.2.0`. It requires Rust 1.100.1 and Cargo's bin directory on `PATH`.
+Install [ReGen](https://regen.critx.ai/) 2.2.0 from [crates.io](https://crates.io/crates/regen-cli/2.2.0) with Rust 1.100.1 and Cargo's bin directory on `PATH`.
 
 ```sh
 rustup toolchain install 1.100.1 --profile minimal
-git -C ../ReGen checkout --detach "${REGEN_COMMIT:-v2.2.0}"
-cargo +1.100.1 install --locked --path ../ReGen/crates/regen-cli
+cargo +1.100.1 install regen-cli --version "=2.2.0" --locked
 ```
 
-Build the guide from the repository root:
+To build the guide with the [Linux container](https://regen.critx.ai/guide/start/#run-the-container), run Docker from the repository root.
+
+```sh
+docker run --rm --network=none --user "$(id -u):$(id -g)" -v "$PWD:/work" ghcr.io/critx-ai/regen:v2.2.0 run --root .
+```
+
+For an offline installation, use a [ReGen checkout](https://github.com/CritX-AI/ReGen) at `../ReGen` with the locked dependencies cached locally. The checkout defaults to `v2.2.0`. Set `REGEN_COMMIT` to the full SHA when testing a reviewed commit.
+
+```sh
+git -C ../ReGen checkout --detach "${REGEN_COMMIT:-v2.2.0}"
+cargo +1.100.1 install --locked --offline --path ../ReGen/crates/regen-cli
+```
+
+With either Cargo installation, build the guide from the repository root.
 
 ```sh
 regen run --root .
@@ -135,9 +147,14 @@ Use `python3 ci/verify_sources.py --guide public` to compare every file with two
 
 ## Examine the bound sources
 
-Reading the [assessment](evidence/assessment.json) or building the guide requires no examiner. To run the examination commands below, install `critx-cert` from [CritX CERT](https://critx.ai/cert) and point `EVIDENCE_EXAMINER` to it. Without the pinned CLI, report the bound sources as unexamined.
+Install [CritX CERT](https://critx.ai/cert) 0.3.0 from [crates.io](https://crates.io/crates/critx-cert/0.3.0) with the features used for the [assessment](evidence/assessment.json). This version supports `0.2.x` and `0.3.x` contract readers.
 
-Examiner: CritX CERT 0.3.0 (compatible with `0.2.x` and `0.3.x` contract readers), built with `cli,mcp,review-graph,archive,db-snapshots,transformation-receipts`.
+```sh
+cargo +1.100.1 install critx-cert --version "=0.3.0" --locked --features cli,mcp,review-graph,archive,db-snapshots,transformation-receipts
+EVIDENCE_EXAMINER="$(command -v critx-cert)"
+```
+
+Run both checks from the repository root.
 
 ```sh
 "$EVIDENCE_EXAMINER" assess guidelines.json --input cert-input.json --reader critx.guidelines/2 --policy cert/policy.json --view baseline:guidelines.json=cert-input.json --format json
@@ -148,7 +165,7 @@ Examiner: CritX CERT 0.3.0 (compatible with `0.2.x` and `0.3.x` contract readers
 
 Read the objection and follow the challenged inference before using the result. For example, two local builds can agree without establishing that the delivered guide matches either build.
 
-These examinations neither run the checks in a consuming repository nor grant acceptance or release authority.
+Reading the assessment or building the guide requires no examiner. Without the pinned CLI, report the bound sources as unexamined. These examinations neither run the checks in a consuming repository nor grant acceptance or release authority.
 
 ## Rebind after a reviewed change
 
@@ -162,7 +179,7 @@ After reviewing changes to the offline checks or their inputs, regenerate the so
 
 To renew directly with the pinned examiner, use the same order as the maintainer command below. Keep Sn6, Sn7 and Sn8 attached to G2, G6, CG1 and CG2 while detaching Sn3 through Sn5, then reattach Sn3 through Sn5 in the final case. Recompute each selected file's byte length and SHA-256, excluding the assessment and double-build comparison under renewal. Save the passing `assess` JSON as `evidence/assessment.json`, then compare the guide with the two exports. Record the compared paths, sizes, digests, tool identity and assessment digest in `evidence/double-build.json`. Attach the solutions, advance the case revision, restore both evidence entries, rebind the final inventory and repeat both examinations.
 
-Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) checkout with its locked dependencies.
+Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) 0.2.0 checkout with the `guidelines-evidence` feature and locked dependencies.
 
 ```sh
 cargo build --locked --offline -p critx-workflow --no-default-features --features guidelines-evidence --bin critx-guidelines-evidence
