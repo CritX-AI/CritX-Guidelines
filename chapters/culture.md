@@ -50,7 +50,7 @@ Interactive dependency graphs and [[gsn-argument|GSN diagrams]] pair directly wi
 
 Automated checks earn reliance only when a reader can inspect the exact inputs, rules, and ceilings behind each outcome. Every tool verdict traces back to original bytes rather than black-box authority.
 
-- Expose the bound inputs, active limits, and remaining [check gaps](../GAPS.md) behind every automated verdict so readers distinguish verified facts from unexamined scope.
+- Show the bound inputs and active limits for each automated verdict. Identify which claims the result supports and which remain unexamined.
 - Keep source records, schemas, session folds, and rendered guides under local, offline custody without remote telemetry or engagement scoring.
 - Enforce an explicit AI boundary across all [roles](use-case.md#roles): models assist drafting, exploration, repository-graph indexing, and isolated cross-family technical criticism, while named human owners hold judgment, Domain Acceptance, and [release authorization](../policies/release.md).
 - Keep objections visible through handoff: when a [[critic|critic]] or [[reviewer|reviewer]] disputes a claim or transformation, retain the challenge alongside the exact bound records it concerns until evidence resolves it ([assurance-driven design](assurance-driven-design.md)).

@@ -23,7 +23,7 @@ For a standalone design argument (`design_only`), check how the argument answers
 
 For a candidate, trace the required units from the candidate goals and any deferrals. For a release, cover all shipped claims. Each unit needs witnessed records of independent criticism of the exact plan revision before dispatch and independent review of the delivered bytes. A counter-goal cannot replace either record. Missing coverage or an open blocker prevents handoff (CX-ADD-BUNDLE-GATE).
 
-Check that the required tools and readers are installed and [test the handoff](../GAPS.md) in the consuming repository. Keep production, orchestration and examination separate (CX-ADD-SEPARATION).
+Verify that the installed tools and readers support the handoff formats, then test the handoff in the consuming repository. Keep production, orchestration and examination separate (CX-ADD-SEPARATION).
 
 1. Update the [[gsn-argument|GSN argument]] with `critx-workflow gsn`. Record the assumption bounds and a falsifying observation in the `critx.plan/1` criteria (CX-ADD-CLAIM-FIRST).
 2. Record counter-goals with `critx-workflow gsn challenge`. For consequential or severe changes, obtain an approving `critx.critic-verdict/1` for the exact plan revision with `critx-workflow work --work-id WORK --critic` before dispatch (CX-ADD-CHALLENGE, AoU-4). Use `critx-workflow delegate run` for supplementary read-only criticism across provider families.

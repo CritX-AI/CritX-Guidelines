@@ -28,7 +28,7 @@ The [activity table](assurance.md#activities-by-release-type) requires native `p
 
 Run suites unattended on [[enrolled-runner|enrolled runners]]. The controller verifies collection before accepting a result for the original cell, attempt, and input digests. Missing or unstarted cells stay in the required population, and late or duplicate replies never replace the selected attempt. Retain every attempt: a passing retry may recover a settled infrastructure interruption, whereas a failed test on identical inputs stays on record.
 
-Select suites for the code you actually ship. A fixture exercising Clippy does not establish product lint coverage; report any target or feature set without a bound result as unexamined (GAPS.md row 5).
+Select suites for the code you actually ship. A Clippy run on a fixture covers only that fixture. Report any product target or feature set without a bound result as unexamined.
 
 ## Separate UI and browser diagnostics in CI
 

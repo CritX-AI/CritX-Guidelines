@@ -11,7 +11,7 @@ Run the same check definitions locally and in CI, scoped to the affected change 
 | CI | Use the shared `ci/workflow-template.yml` (CX-TEST-CI-ENV), requesting targets via a CI branch or manual dispatch and comparing against trusted base rules. Select affected lint, test, proof, trace, and documentation checks. Run `critx-cert` offline to compare `nextest` discovery with JUnit reports and examine `assurance-case.json` and staged `critx.add-bundle/2` handoffs. Keep release trains and publication jobs out of routine CI. |
 | Native and release checks | Run planned suites and feature sets across supported targets on enrolled runners, which accept sources and run catalog suites without prompting. Count every missing required cell as unexamined, never as a pass. |
 
-Verify check availability before relying on a result; [`GAPS.md`](../GAPS.md) lists checks current tools cannot yet perform. A recorded test observation can support its own claim while another required check remains unavailable, without ever counting as a pass for that unrun obligation.
+Verify that the installed tools and readers support each required check. Credit a result only for the inputs and targets it covers (CX-VERIFY-FRESH). Report unavailable or unrun checks as unexamined.
 
 For commands, hooks and services, [exercise the diagnostic contract](diagnostics.md#check-the-boundary) in the host that receives the result. A successful build alone says nothing about a tool's error output.
 

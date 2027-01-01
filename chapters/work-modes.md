@@ -70,7 +70,7 @@ Write each requirement as an observable, checkable statement. This spec changes 
 
 Declare `Domain` and `Targets` whenever the claim depends on them, and leave unspecified scope unknown instead of inferring platform coverage from the host running the test. Tag the implementation with `Implements: REQ-READER-1` in module docs and the check with `Verifies: REQ-READER-1` (CX-TRACE-TAG). This example proves one boundary observation; a claim over all oversized inputs requires a stronger method and explicit domain.
 
-Keep the [[requirement-set|requirement set]] source and trace tags in git. Test below, at and above the limit, and report unexamined links as gaps (see [`GAPS.md`](../GAPS.md) for current trace-check coverage). Have the [[critic|critic]] examine the plan and the [[reviewer|reviewer]] check the delivered parser and tests against `REQ-READER-1`. If routine work expands to either higher class, reuse the existing requirement IDs in the plan.
+Keep the [[requirement-set|requirement set]] source and trace tags in git. Test below, at and above the limit. Report any links the trace check did not inspect as unexamined. Have the [[critic|critic]] examine the plan and the [[reviewer|reviewer]] check the delivered parser and tests against `REQ-READER-1`. If routine work expands to either higher class, reuse the existing requirement IDs in the plan.
 
 The [assurance-driven design example](assurance-driven-design.md) splits the same document across two reads to catch a counter that resets between chunks.
 

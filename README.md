@@ -66,7 +66,6 @@ Use the [strength records](verification.json) to select evidence for each claim.
 - [Assurance-driven design](chapters/assurance-driven-design.md). Apply [Foundation's design model](https://critx.ai/foundation/assurance-driven-design/) and the `CX-ADD-*` rules to state falsifiable claims, challenge assumptions, and examine the repository handoff offline.
 - [Formal verification](chapters/verification.md). Select a proof method by language, check its bounds and assumptions, and separate offline receipt examination from independent replay.
 - [Cross-platform code and testing](chapters/platforms.md). Plan native suites for each supported target and verify execution environments, target measurements, and instrumentation equivalence.
-- [Check gaps](GAPS.md). Review checks that still need implementation, execution, or human review.
 
 ### Lifecycle
 
@@ -91,9 +90,11 @@ The template runs `critx-cert` (`0.3.0`) offline to compare `nextest` discovery 
 
 ## Policy revision
 
-Policy `1.3.0` (source revision 73) aligns the [ADD handoff](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) with version `0.4.0` of `critx-wire` (`CX-ADD-GRAPH-IMPACT`, `CX-ADD-BUNDLE-GATE`). The `critx.add-bundle/2` format separates the observed repository graph (`critx.repo-graph/2`) from its optional architectural overlay (`critx.repo-graph-overlay/1`), and CritX Workflow summarizes the graph in a session brief (`critx.repo-brief/1`). The policy clarifies [when incremental checks can reuse results](rules/trace.json) and extends the [Kani harness requirement](rules/verify.json) to selected ReGen and Workflow kernels (`CX-TRACE-IMPACT`, `CX-VERIFY-SCOPE`).
+Source revision 74 expands the [offline source checks](#verify-sources-and-guide-output) and records the [examination boundary](evidence/gaps.md) alongside the evidence. The normative policy digest remains unchanged.
 
-A [verification recipe](chapters/verification.md#offline-examination-and-independent-replay) (`critx.verification-recipe/1`) specifies the inputs, tool pins, steps, and expected results for independent replay. For [cross-platform and target execution checks](chapters/platforms.md#check-the-execution-environment-and-probe-effects), `CX-VERIFY-TARGET` limits measurement claims to the environment recorded in `critx.target-measurement/1`, and `CX-VERIFY-EQUIV` requires evidence of binary identity or behavioral equivalence in `critx.instrumentation-equivalence/1` before an instrumented run can support a claim about the shipped binary. Source revision 73 clarifies how `CX-TEST-CI-ENV`'s native-suite boundary keeps deterministic build, rendering, link, and script checks gating in CI while [live UI and browser diagnostics](chapters/platforms.md#separate-ui-and-browser-diagnostics-in-ci) run in a separate, informational job rather than inside native target suite jobs.
+Policy `1.3.0` aligns the [ADD handoff](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) with version `0.4.0` of `critx-wire` (`CX-ADD-GRAPH-IMPACT`, `CX-ADD-BUNDLE-GATE`). The `critx.add-bundle/2` format separates the observed repository graph (`critx.repo-graph/2`) from its optional architectural overlay (`critx.repo-graph-overlay/1`), and CritX Workflow summarizes the graph in a session brief (`critx.repo-brief/1`). The policy clarifies [when incremental checks can reuse results](rules/trace.json) and extends the [Kani harness requirement](rules/verify.json) to selected ReGen and Workflow kernels (`CX-TRACE-IMPACT`, `CX-VERIFY-SCOPE`).
+
+A [verification recipe](chapters/verification.md#offline-examination-and-independent-replay) (`critx.verification-recipe/1`) specifies the inputs, tool pins, steps, and expected results for independent replay. For [cross-platform and target execution checks](chapters/platforms.md#check-the-execution-environment-and-probe-effects), `CX-VERIFY-TARGET` limits measurement claims to the environment recorded in `critx.target-measurement/1`, and `CX-VERIFY-EQUIV` requires evidence of binary identity or behavioral equivalence in `critx.instrumentation-equivalence/1` before an instrumented run can support a claim about the shipped binary. Under `CX-TEST-CI-ENV`, deterministic build, rendering, link, and script checks remain gating in CI while [live UI and browser diagnostics](chapters/platforms.md#separate-ui-and-browser-diagnostics-in-ci) run in a separate, informational job.
 
 Under [assurance-driven design](chapters/assurance-driven-design.md) (`G13`), identify an observation that would overturn the design before consequential or severe implementation. Use ReGen to keep projections tied to their sources, CritX Workflow to coordinate checks, and CritX CERT to examine frozen evidence offline.
 
@@ -105,7 +106,7 @@ The policy applies to both existing and new implementations, including how they 
 
 The [release policy](policies/release.md) limits routine pushes to private remotes. A named public contribution flow covers only its branch or fork push and pull request, never a default-branch landing. The owner may acknowledge release operations individually or in a named batch, either in the conversation driving the work or in a recorded release authorization; an unfinished batch resumes in a later session while its bytes and destinations still match and the owner has not withdrawn permission.
 
-The [decision records](decisions.json) state how the policy resolves each issue, and each policy revision appends a `history` entry listing every changed record and the reason for the change. Verification strengths and release-type activities in the [Assurance chapter](chapters/assurance.md) render from [verification records](verification.json); check IDs identify catalog checks a runner must resolve, so consult [check gaps and targets](GAPS.md) before assuming a named check is implemented or has run.
+The [decision records](decisions.json) state how the policy resolves each issue, and each policy revision appends a `history` entry listing every changed record and the reason for the change. Verification strengths and release-type activities in the [Assurance chapter](chapters/assurance.md) render from [verification records](verification.json). Resolve check IDs in the runner's trusted catalog and verify the results for the selected inputs and targets before crediting a check.
 
 ## Build from source
 
@@ -139,7 +140,9 @@ ReGen reads the current records and renders the guide offline with the [componen
 
 ## Verify sources and guide output
 
-Run `python3 ci/verify_sources.py` from the repository root with Python 3.10 or later. It checks the [offline receipt](evidence/source-verification.json) against the local Microsoft text, cited heading anchors, MIT notice, definition IDs, and [frozen 1.2.0 criteria](cert/baseline-1.2.0-policy.json). The verifier uses the governing policy's Microsoft commit identifier and runs offline.
+Run `python3 ci/verify_sources.py` from the repository root with Python 3.11 or later. The verifier recomputes the [offline receipt](evidence/source-verification.json) from local sources. It checks the Microsoft commit and text digest against the [frozen 1.2.0 criteria](cert/baseline-1.2.0-policy.json), verifies the MIT notice and resolves each rule to its [group or individual decision](upstream/decisions.json). Of the 90 pinned rules, 23 have individual entries and 67 inherit their group's decision by heading.
+
+The verifier checks definition IDs, citations, explicit glossary links and rule verification methods. It parses the workspace lint tables and resolves profile checks to activities. Each activity must name at least one catalog check and specify a valid obligation, scope and freshness for each release type. The [examination boundary](evidence/gaps.md) identifies the results that require hosted jobs, consumer runs or human review.
 
 Policy `1.3.0` preserves all 30 criteria with updated version and status expectations, then adds `prefix-add` for [the new rule family](rules/add.json). The schema digest covers the sorted, compact JSON map from role to path and file SHA-256; only the [rules schema](schema/rules.schema.json) changed.
 
@@ -169,7 +172,7 @@ Reading the assessment or building the guide requires no examiner. Without the p
 
 ## Rebind after a reviewed change
 
-Without the pinned examiner, never renew `evidence/` or rebind `cert-input.json`; report the change as unexamined.
+Without the pinned examiner, leave the assessment, double-build comparison and `cert-input.json` unchanged. Report the bound sources as unexamined.
 
 The two commands above evaluate a proposed policy on its own terms rather than proving it preserves the governing policy. When reviewing a policy change, bind the governing base inventory via `--view baseline:guidelines.json=BASE_INVENTORY` and the governing policy bytes as a separate key via `--policy BASE_POLICY_KEY`. Supply planned version or upstream-pin expectations independently instead of copying them from the proposal, and inspect obligation changes before adoption; a proposal cannot clear a base obligation by deleting it.
 

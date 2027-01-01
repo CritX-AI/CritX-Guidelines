@@ -30,7 +30,7 @@ Read only the smallest record file matching your task domain. Do not load `publi
 | Verification strengths, release activities, and freshness | `verification.json` | `V1` to `V5`, activity obligations by release type, and deferral rules |
 | Deviations and justification classes | `justifications.json` | `J-FALSE-POSITIVE` through `J-DEFERRED` applicability and required fields |
 | Guideline decisions and policy revision history | `decisions.json` | Closed `D-OPEN-01` to `D-OPEN-15` resolutions and per-revision change log |
-| Unimplemented checks and targets | `GAPS.md` | What current tools check vs. what remains open or manual |
+| Examination boundary | `evidence/gaps.md` | Offline source, assessment and build evidence, plus hosted, consumer and human review obligations |
 | Policy version, upstream pin, and file index | `guidelines.json` | Policy `version`, `source.revision`, upstream SHA-256/commit, and indexed paths |
 
 ## Single-record `jq` queries

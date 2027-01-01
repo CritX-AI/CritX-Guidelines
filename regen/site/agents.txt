@@ -27,7 +27,7 @@ Use quick for routine, spec-free edits: no authored record. Apply the highest ri
 {{ e.target }}: {{ e.minimum }}.
 {%- endfor %}
 
-Apply the rules to existing and new implementations alike. Check GAPS.md for the availability of intended checks.
+Apply the rules to existing and new implementations alike. Verify tool and reader support before crediting a result. Report unavailable or unrun checks as unexamined.
 {% for f in families %}
 ## {{ f.title }} ({{ f.prefix }}*)
 {% for r in f.rules %}

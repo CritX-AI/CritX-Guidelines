@@ -52,8 +52,6 @@ The [release policy](../policies/release.md) governs these guidelines as well; a
   Choose a proof method by language.
 - [Cross-platform code and testing](platforms.md)\
   Check target measurements and timing.
-- [Check gaps](../GAPS.md)\
-  Find missing checks and open reviews.
 
 ### Lifecycle
 

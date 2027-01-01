@@ -16,7 +16,7 @@ Use `critx-workflow work` to select scope and `critx-workflow run` to dispatch t
 
 ### Map existing reports
 
-Select the ReGen mapping for the producer's report format in the trusted catalog. Record its version, the original and mapped digests and any omitted fields (CX-ADD-TRANSFORM). The following mapping names identify the required conversion. Check the installed tools and [custom mappings](../GAPS.md) before relying on a conversion.
+Select the ReGen mapping for the producer's report format in the trusted catalog. Record its version, the original and mapped digests and any omitted fields (CX-ADD-TRANSFORM). Verify that the installed tools support the selected mapping. For custom mappings, compare the original and converted IDs and outcomes.
 
 | ReGen mapping | Compare | Unresolved evidence |
 | --- | --- | --- |
@@ -145,7 +145,7 @@ Fix each denominator before running when claiming completeness. Report skipped, 
 
 ## Activities by release type
 
-Use the [work mode settings](work-modes.md#select-a-work-profile) to identify the applicable scope. The table gives the required activities and freshness for `development`, `candidate` and `release`. Check IDs refer to entries in the trusted catalog. See [check gaps](../GAPS.md) for current availability.
+Use the [work mode settings](work-modes.md#select-a-work-profile) to identify the applicable scope. The table gives the required activities and freshness for `development`, `candidate` and `release`. Resolve each check ID in the trusted catalog and verify that the runner supports it for the selected target.
 
 Keep language-specific checks distinct. For C and C++ claims, map the selected tests, analysis and proofs to their own catalog entries with the required targets and freshness. A CBMC result cannot satisfy a required `kani` check, and agreement with C++ cannot establish `lean-rust-agreement` for a Rust kernel.
 
