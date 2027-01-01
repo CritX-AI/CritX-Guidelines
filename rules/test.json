@@ -8,9 +8,9 @@
       "id": "CX-TEST-CI-ENV",
       "title": "CI runs the native suite on a matching environment",
       "level": "must",
-      "statement": "Run CI on explicit request, via a CI branch or manual dispatch, and only for the requested targets; run every release-blocking target for each release candidate. Match the native round's target, OS generation, pinned toolchain, and tool versions, running the suite's own stage commands and nextest profile. Pin hosted images explicitly without floating labels. When no hosted image matches the tested OS generation, keep the target and architecture, pick the nearest available desktop or server build, and document every difference and its reason; fail any requested job whose image misses that selection. Enrolled native rounds supply platform evidence; hosted images never establish support for their OS version.",
+      "statement": "Run CI on explicit request, via a CI branch or manual dispatch, and only for the requested targets; run every release-blocking target for each release candidate. Match the native round's target, OS generation, pinned toolchain, and tool versions, running the suite's own stage commands and nextest profile. Pin hosted images explicitly without floating labels. When no hosted image matches the tested OS generation, keep the target and architecture, pick the nearest available desktop or server build, and document every difference and its reason; fail any requested job whose image misses that selection. Enrolled native rounds supply platform evidence; hosted images never establish support for their OS version. Keep deterministic rendering, asset, and script checks gating, and isolate live UI and browser-engine runs in a separate, informational CI job that reports warnings and summaries without failing native suite jobs.",
       "checked_by": [
-        {"kind": "review", "by": "Compare the workflow with the enrolled environment, tool pins, suite stages and nextest configuration."}
+        {"kind": "review", "by": "Compare the workflow with the enrolled environment, tool pins, suite stages, nextest configuration and informational UI/browser job separation."}
       ],
       "rationale": "A CI failure should be reproducible on the tested runner without translating the suite.",
       "serves": ["G1"],
