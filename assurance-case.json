@@ -6,8 +6,8 @@
     "subject": "The CritX development guidelines, version 1.3.0, as bound by cert-input.json",
     "root_goal": "G1",
     "revision": {
-      "number": 151,
-      "predecessor_sha256": "sha256:77336981720a2c432f676720794425ef45ccbce4d0f5a444c44a24d676f1f5ff"
+      "number": 153,
+      "predecessor_sha256": "sha256:c5c2b483e643ea0221b977d1383ad1e516f23c5ff8b3dea57f651174682541ec"
     },
     "modules": []
   },
@@ -193,7 +193,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:83acc0506165604d8e851fc6b016676854d3ab667a9f942f1edb51570979044e",
+        "sha256": "sha256:73de68bd68b0beaa14d7c21733afdd5941c9de14f8ef86a207a5044e7b33dd26",
         "kind": "observed",
         "dimension": "schema_validated",
         "class": "technical_check",
@@ -209,7 +209,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:83acc0506165604d8e851fc6b016676854d3ab667a9f942f1edb51570979044e",
+        "sha256": "sha256:73de68bd68b0beaa14d7c21733afdd5941c9de14f8ef86a207a5044e7b33dd26",
         "kind": "observed",
         "dimension": "evidence_linked",
         "class": "technical_check",
@@ -225,7 +225,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/double-build.json",
-        "sha256": "sha256:9e75b6a34d22617bc9a84647a7508517fb213c79ae471ba3b9b6a39377c90eac",
+        "sha256": "sha256:77099b7fde3d69ea298c2bd58dc64c6f077195fc61e04329bbf87268a86cdb0c",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
