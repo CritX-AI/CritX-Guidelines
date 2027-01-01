@@ -2,7 +2,7 @@
   "source_revision": {
     "policy_version": "1.3.0",
     "policy_revision": 74,
-    "assessment_sha256": "1ae19edf4b5ec996ffd32d718190be648c4836bc762b706076264f7e9e87478d"
+    "assessment_sha256": "168e147b0f57ccb8c3b6f98caad87d3ddffd124378749e3f446e805498bf1fa3"
   },
   "tool": {
     "name": "regen",
@@ -28,7 +28,7 @@
     }
   ],
   "comparison": {
-    "command": "diff -qr build/first/public build/second/public",
+    "command": "diff -qr build/renew159/first/public build/renew159/second/public",
     "exit": 0,
     "scope": "two local trees only"
   },
