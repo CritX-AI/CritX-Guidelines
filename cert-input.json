@@ -11,9 +11,9 @@
       "sha256": "fae2d3a2e4722287df70ec9811edffc0f676265cdd7c0b124cdc2353b7260cec"
     },
     {
-      "byte_len": 10836,
+      "byte_len": 8821,
       "key": ".github/workflows/ci.yml",
-      "sha256": "3532f7852a1db8ceeb76d634f483d57ee9b6b2bf5d62651cfabe8cb2b4b0ea36"
+      "sha256": "9a2465b77723c3b572c335e82119fb6fa737ae14c7cc6a9cf5068584ceb759ae"
     },
     {
       "byte_len": 474,
@@ -36,14 +36,14 @@
       "sha256": "7c94689fcca698ee7e78e7d8c5494cf2165eb8fc1b21ecc1cb06cefa4a4cfee5"
     },
     {
-      "byte_len": 25902,
+      "byte_len": 25633,
       "key": "README.md",
-      "sha256": "e4974ce1f3f35ca52ffa7aab32767654ddb9e5b225a3ebfac898a677d6652450"
+      "sha256": "ffe52b2f6b3273c4a801b368660bfa9603eda232138d93db5de5b1173f13b207"
     },
     {
       "byte_len": 13152,
       "key": "assurance-case.json",
-      "sha256": "2b7a5702c9e6679b0ae452d55db3828fa645d2892a69a4aed2bbf560808ba850"
+      "sha256": "0ad8cf735ce685812429b970d8fc1930aafee9e207e6c5f48ed0a6069e6a7821"
     },
     {
       "byte_len": 4368,
@@ -236,14 +236,14 @@
       "sha256": "5d18674c039b824dd4c67c8dc3bce7f430a2386fd81ee2842795eea328d07059"
     },
     {
-      "byte_len": 169721,
+      "byte_len": 169719,
       "key": "evidence/assessment.json",
-      "sha256": "8007fed7fde1feb88d2dadac1c3ed4aac050cc5675209041609fcaf9e3285886"
+      "sha256": "1ae19edf4b5ec996ffd32d718190be648c4836bc762b706076264f7e9e87478d"
     },
     {
-      "byte_len": 14238,
+      "byte_len": 14232,
       "key": "evidence/double-build.json",
-      "sha256": "86f9c9e0c1cdd1b6b8862a62e9ef55d422b57161599d9bfea80a00f9333c827f"
+      "sha256": "b53c5b694cec18170612cc062e2e98d35845f0af98f4813c436731e5178b0aa1"
     },
     {
       "byte_len": 1848,

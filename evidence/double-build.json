@@ -2,7 +2,7 @@
   "source_revision": {
     "policy_version": "1.3.0",
     "policy_revision": 74,
-    "assessment_sha256": "8007fed7fde1feb88d2dadac1c3ed4aac050cc5675209041609fcaf9e3285886"
+    "assessment_sha256": "1ae19edf4b5ec996ffd32d718190be648c4836bc762b706076264f7e9e87478d"
   },
   "tool": {
     "name": "regen",
@@ -28,7 +28,7 @@
     }
   ],
   "comparison": {
-    "command": "critx-guidelines-evidence (recursive byte comparison)",
+    "command": "diff -qr build/first/public build/second/public",
     "exit": 0,
     "scope": "two local trees only"
   },
