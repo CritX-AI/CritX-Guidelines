@@ -96,8 +96,8 @@ jobs:
         run: |
           cd "$RUNNER_TEMP"
           rustup toolchain install 1.100.1 --profile minimal
-          cargo +1.100.1 install --locked --root "$RUNNER_TEMP/tools" regen-cli --version 2.2.0 --bin regen
-          cargo +1.100.1 install --locked --root "$RUNNER_TEMP/tools" critx-cert --version 0.3.0 \
+          cargo +1.100.1 install --locked --root "$RUNNER_TEMP/tools" regen-cli --version "=2.2.0" --bin regen
+          cargo +1.100.1 install --locked --root "$RUNNER_TEMP/tools" critx-cert --version "=0.3.0" \
             --features cli,mcp,archive,review-graph,db-snapshots,transformation-receipts --bin critx-cert
           echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
       - name: Verify offline sources and compare the complete guide with two HEAD builds

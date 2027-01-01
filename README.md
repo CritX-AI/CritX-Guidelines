@@ -183,7 +183,7 @@ Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) 0.
 cargo build --locked --offline -p critx-workflow --no-default-features --features guidelines-evidence --bin critx-guidelines-evidence
 ```
 
-Add the directory containing the built command to `PATH`, and from the Guidelines checkout set `REVISION` to the reviewed commit while leaving the preceding case, inventory, assessment, and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to resolved absolute paths to regular executable files outside the export (for example via `readlink -f`, not symlinks), because `critx-guidelines-evidence` rejects symlinks for `--examiner` and `--regen`. Set `EXAMINER_SHA256` and `REGEN_SHA256` to their expected SHA-256 digests from the trusted build records, and set `REGEN_COMMIT` to the full [ReGen build](#build-from-source) commit or the exact tag (`v2.2.0`) for a tagged build.
+Add the directory containing the built command to `PATH`, and from the Guidelines checkout set `REVISION` to the reviewed commit while leaving the preceding case, inventory, assessment, and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to resolved absolute paths to regular executable files outside the export (for example via `readlink -f`, not symlinks), because `critx-guidelines-evidence` rejects symlinks for `--examiner` and `--regen`. Set `EXAMINER_SHA256` and `REGEN_SHA256` to their expected SHA-256 digests from the trusted build records, and set `REGEN_COMMIT` to `v2.2.0` for the [ReGen release installed from crates.io](#build-from-source).
 
 ```bash
 set -eo pipefail
