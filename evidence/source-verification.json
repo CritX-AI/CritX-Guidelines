@@ -52,7 +52,7 @@
       "verification.json#/levels": 5
     },
     "source_sha256": {
-      "decisions.json": "8d74ddfc1146de85d89fff0122388238345e2ad260e13b2acde9d85a9a7aaffb",
+      "decisions.json": "2f533bce0f0a4f48a62d9bd674abf7f73a5dd75fea432f20162b1e23a20d8c17",
       "glossary.json": "5c77609159710d807cb0a72b0227ca76280864b34ca0414c4b4e96a8520dee4c",
       "goals.json": "4ded0128eb2d690c16d23d1932385ec057e2684c3579e20dd5e52ff8fe16445a",
       "justifications.json": "337696ec5170b827ded6b2af5911d0d745b62a2abf1d24cf6fa98908dc0a0b2c",
@@ -62,7 +62,7 @@
       "rules/platform.json": "cee3d5f9a33f389ecac3a8ec978036bcbcb6f3215855d86b53df85eb30638a1d",
       "rules/rust.json": "fbc8580785ca64179562df2a59b6892bf231f6d0a31eb28f01c931a9cec0d393",
       "rules/scripting.json": "30ead31b11d681100bb49c2dc2bea71865053d4e439bde76a37f050832b6f018",
-      "rules/test.json": "f2d69373c49064af52bcfa21c1330ba963bea10cd992cb8fa994e90821cf2ecd",
+      "rules/test.json": "541154fd4a856a4468a45c32c8f6c5cd2a49ea43374a67a80e13200a2cec7bb0",
       "rules/trace.json": "c5b58ff41fef1ddc2aca92c0f9a1ffc0b9b0ffaaa4c6eee11cd5d7efef55ac1a",
       "rules/verify.json": "9b3208d24d674ce3f828e8bcd11c2fe286d0c075f11dfec490842cd286d3fee3",
       "verification.json": "4d835e603ff9c8b2b9b08f11147fdf00c4d9d5506d306caf91a021b202fc7acd"

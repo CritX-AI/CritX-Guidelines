@@ -80,7 +80,7 @@
       "id": "D-OPEN-12",
       "state": "closed",
       "decision": "Support and CI follow the tested environments",
-      "resolution": "The tested versions are the minimum supported versions. Raise them with runner upgrades, without backports or support for older Windows or macOS releases. Use one CI template to match the native suites and tested environments. When no hosted image matches the tested OS generation, choose the nearest image for the same target and architecture, including Windows x64, and document each difference. For this release, private and public repositories run CI only for targets requested through a CI branch or manual dispatch. Run every release-blocking target for each release candidate. Only enrolled native runs support platform claims. Isolate live UI and browser-engine checks in a separate, informational CI job so browser package or rendering-engine quirks report warnings without blocking native target suites."
+      "resolution": "The tested versions are the minimum supported versions. Raise them with runner upgrades, without backports or support for older Windows or macOS releases. Use one CI template to match the native suites and tested environments. When no hosted image matches the tested OS generation, choose the nearest image for the same target and architecture, including Windows x64, and document each difference. For this release, private and public repositories run CI only for targets requested through a CI branch or manual dispatch. Run every release-blocking target for each release candidate. Only enrolled native runs support platform claims. Within the native-suite boundary of CX-TEST-CI-ENV, deterministic build, rendering, link, and script checks stay gating in CI. Live UI and browser-engine diagnostics run in a separate, informational CI job rather than inside native target suite jobs, reporting warnings without blocking native suites."
     },
     {
       "id": "D-OPEN-13",
@@ -650,14 +650,12 @@
     },
     {
       "revision": 73,
-      "summary": "Document separated, informational UI and browser diagnostics in CI while keeping deterministic build, rendering, link, and script checks release-blocking. Policy 1.3.0 obligations and profile versions remain unchanged.",
+      "summary": "Source revision 73 clarifies separated, informational UI and browser CI diagnostics in chapters/platforms.md and D-OPEN-12 under the native-suite boundary of CX-TEST-CI-ENV while keeping deterministic build, rendering, link, and script checks gating. Normative rule obligations, policy_sha256, examiner criteria, and profile versions remain unchanged.",
       "changes": [
         {"id": "guidelines.json", "by": ["advance the source revision within policy 1.3.0"]},
-        {"id": "D-OPEN-12", "by": ["owner", "separate live UI and browser-engine diagnostics from release-blocking native suites"]},
-        {"id": "CX-TEST-CI-ENV", "by": ["owner", "D-OPEN-12", "isolate live UI and browser-engine runs in a separate informational CI job"]},
-        {"id": "rules/test.json", "by": ["D-OPEN-12", "add informational UI and browser job separation to CX-TEST-CI-ENV"]},
-        {"id": "chapters/platforms.md", "by": ["owner", "D-OPEN-12", "explain why live browser diagnostics stay separate from native target cells"]},
-        {"id": "README.md", "by": ["identify source revision 73 and note separated informational UI and browser CI diagnostics"]},
+        {"id": "D-OPEN-12", "by": ["owner", "clarify how CX-TEST-CI-ENV's native-suite boundary separates gating deterministic checks from an informational UI and browser CI job"]},
+        {"id": "chapters/platforms.md", "by": ["owner", "D-OPEN-12", "clarify why live UI and browser diagnostics run in a separate informational CI job and state claim-bounded reporting"]},
+        {"id": "README.md", "by": ["identify source revision 73 and clarify separated informational UI and browser CI diagnostics"]},
         {"id": "decisions.json", "by": ["record the causes of revision 73"]},
         {"id": "evidence/source-verification.json", "by": ["bind the revision 73 index and policy records"]},
         {"id": "evidence/assessment.json", "by": ["assess the sources with the solutions under renewal detached"]},
