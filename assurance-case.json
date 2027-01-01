@@ -48,7 +48,7 @@
     {
       "id": "C2",
       "kind": "context",
-      "statement": "The build comparison covers the complete local output, including agent text and assets. Semantic fidelity, published bytes, consumer catalog coverage and consumer target verification campaigns remain outside this examination (GAPS.md, rows 2, 11 and 12).",
+      "statement": "The build comparison covers the complete local guide, including agent text and assets. The examination boundary in evidence/gaps.md distinguishes these local results from hosted CI, deployed bytes, consumer campaigns, physical qualification and human review.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false
@@ -95,13 +95,13 @@
     {
       "id": "Sn6",
       "kind": "solution",
-      "statement": "The revision 73 index identifies the Microsoft commit, text digest, source and notice and lists the policy records and chapters.",
+      "statement": "The revision 74 index identifies the Microsoft commit, text digest, source and notice and lists the policy records, profiles, workspace lints, chapters and release policy.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "guidelines.json",
-        "sha256": "sha256:4728983de5069a736e78b3f8f84c6f851d8547304aef2203630a1a41e5954104",
+        "sha256": "sha256:0a156b1abb145b3c1f7e73be6a9acef79eebf6b673f836b08137da4971c9a753",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -155,17 +155,17 @@
     {
       "id": "Sn7",
       "kind": "solution",
-      "statement": "ci/verify_sources.py finds 188 distinct IDs across goals, assumptions of use, justification classes, verification levels, activities, decisions, glossary domains and entries, and all rules. It checks the three release type IDs for uniqueness separately.",
+      "statement": "For source revision 74, ci/verify_sources.py finds 188 distinct definition IDs and checks the three release type IDs separately. It resolves policy citations, goal references and 82 explicit glossary links. It checks the parsed Rust and Clippy settings, four profiles, 16 activities and verification methods for all 75 rules.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:1687935931060580c928cd4ea1a36d96a48e4a6b082fa4bae9c0508dcba9a92c",
+        "sha256": "sha256:a035148a7e68f6d247f31fd50902bb85ff8fdb7d7763a86bde15764b88ee853f",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
-        "property": "The commit pins agree, the Microsoft text and MIT notice match their digests and all 25 cited anchors resolve. Each ID population is internally unique."
+        "property": "The commit pins agree and the Microsoft text and MIT notice match their digests. Each of the 90 rule anchors belongs to one group. The adoption record names 23 rules individually and assigns 67 by heading."
       }
     },
     {
@@ -177,7 +177,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:1687935931060580c928cd4ea1a36d96a48e4a6b082fa4bae9c0508dcba9a92c",
+        "sha256": "sha256:a035148a7e68f6d247f31fd50902bb85ff8fdb7d7763a86bde15764b88ee853f",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -235,7 +235,7 @@
     {
       "id": "G6",
       "kind": "goal",
-      "statement": "Source revision 73 indexes the 1.3.0 goals, rules, verification levels, activities, glossary and chapters. The offline check confirms that the SHA-256-bound records define G13 and its six CX-ADD-* rules and require add-bundle with add-check for candidates and releases.",
+      "statement": "In source revision 74, policy citations, glossary links and profile checks resolve to indexed definitions. The workspace lints match the Rust and Clippy baseline, each activity specifies catalog checks and release-type obligations, and each rule names a verification method. The six CX-ADD-* rules serve G13. Candidates and releases require add-bundle with add-check.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
