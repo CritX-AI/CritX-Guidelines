@@ -28,7 +28,13 @@ The [activity table](assurance.md#activities-by-release-type) requires native `p
 
 Run suites unattended on [[enrolled-runner|enrolled runners]]. The controller verifies collection before accepting a result for the original cell, attempt, and input digests. Missing or unstarted cells stay in the required population, and late or duplicate replies never replace the selected attempt. Retain every attempt: a passing retry may recover a settled infrastructure interruption, whereas a failed test on identical inputs stays on record.
 
-Select suites for the code you actually ship. A fixture exercising Clippy does not establish product lint coverage; report any target or feature set without a bound result as unexamined (GAPS.md row 5).
+Select suites for the code you actually ship. A Clippy run on a fixture covers only that fixture. Report any product target or feature set without a bound result as unexamined.
+
+## Separate UI and browser diagnostics in CI
+
+Within the native-suite boundary of CX-TEST-CI-ENV, static builds, guide rendering, link verification, and script syntax or DOM contract checks remain gating [[deterministic-check|deterministic checks]] in CI. Live headless browser walks (Chromium, Firefox, WebDriver, or BiDi sessions) run as informational diagnostics in a separate Linux CI job rather than inside native target suite jobs.
+
+Browser engines depend on host graphics libraries, font rasterization metrics, and compositor or driver timing outside the repository's pinned Rust, C, and C++ closure. Running them inside a native target cell couples platform qualification to browser package updates and viewport focus or scroll quirks. Non-blocking browser setup and structured warning output (CI annotations, step summaries, and retained capture artifacts where applicable) report detected layout, keyboard-navigation, and theme regressions when browser checks complete and emit explicit warnings when browser setup is unavailable, without invalidating native target evidence.
 
 ## Check the execution environment and probe effects
 

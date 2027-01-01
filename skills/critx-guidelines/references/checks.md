@@ -10,7 +10,7 @@ Verify `critx-guidelines.lock` digests (`policy_sha256` for normative policy fil
 critx-workflow guidelines update --from "$GUIDELINES_ROOT" --check
 ```
 
-Covers: `CX-RUST-LINTS`. Verify the pinned `rust-toolchain.toml` and MSRV (`CX-RUST-TOOLCHAIN`) separately via Cargo and CI builds (`GAPS.md` row 6).
+This checks `CX-RUST-LINTS`. Verify the pinned `rust-toolchain.toml` and MSRV (`CX-RUST-TOOLCHAIN`) separately via Cargo and CI builds.
 
 ## 2. Clippy ratchet and suppressions
 
@@ -46,8 +46,8 @@ Covers: `CX-RUST-NEXTEST`, `CX-RUST-DOCS`, `CX-RUST-TESTS`, `CX-RUST-PARITY`, `C
 ## 5. Traceability, docs, and evidence examination
 
 - Run `ci/check_trace.py` where configured to check `Implements:` and `Verifies:` tag syntax and target existence (`CX-TRACE-TAG`, `CX-TRACE-CHECK`).
-- Use `critx-workflow verify --incremental` for changes. Check each reused cell's input digest and evidence freshness. Rerun affected or unresolved cells and keep release runs unfiltered (`CX-TRACE-IMPACT`, `GAPS.md` rows 4 and 5).
-- Run `regen run --root .` to build guides, check glossary term diagnostics (`CX-DOC-TERMS`), and render agent text; example execution and claim-to-evidence parity (`CX-DOC-TASK`, `CX-DOC-CLAIMS`), page and prose budgets (`CX-DOC-8020`), and keyboard and accessible text-view checks on representative visualizations (`CX-DOC-SHOW`) require their dedicated test suites or review (`GAPS.md` row 7).
+- Use `critx-workflow verify --incremental` for changes. Check each reused cell's input digest and evidence freshness. Rerun affected or unresolved cells and keep release runs unfiltered (`CX-TRACE-IMPACT`, `CX-VERIFY-FRESH`).
+- Run `regen run --root .` to build guides, check glossary term diagnostics (`CX-DOC-TERMS`), and render agent text. Use the applicable suites or review to check examples and claims (`CX-DOC-TASK`, `CX-DOC-CLAIMS`), page and prose budgets (`CX-DOC-8020`), and keyboard navigation and equivalent text views (`CX-DOC-SHOW`).
 - Run `critx-cert assess`, `analyze`, and `audit` against bound originals without re-executing producers.
 - Inspect outgoing content before every public write, including contribution-flow pushes and pull requests (`AoU-5`).
 
@@ -58,7 +58,7 @@ For consequential or severe changes, challenge the GSN goal and plan before disp
 - Start with `critx-workflow repo-graph brief`. Use `critx-workflow repo-graph impact` per target to select checks and set disjoint write fences for parallel worktrees (`AoU-4`).
 - Run `critx-workflow repo-graph check` against current sources. A stale overlay note blocks handoff. Review the invariant before rebinding it with `critx-workflow repo-graph overlay verify-note --target PATH` (`CX-ADD-GRAPH-IMPACT`).
 - Check ReGen provenance and losses, then verify staged runner bindings with `critx-workflow infra verify` (`CX-ADD-TRANSFORM`, `CX-ADD-SEPARATION`).
-- Resolve `add-check` for the `add-bundle` activity. Run `critx-workflow add check` and `critx-workflow add bundle`, then examine the frozen handoff offline with `critx-cert verify add-bundle.json --reader critx.add-bundle/2 --input inventory.json` (`CX-ADD-BUNDLE-GATE`). Report affected goals in development. Require current results for candidate goals or deferrals and for all shipped claims at release. Missing tools leave checks unexamined (`GAPS.md` row 10).
+- Resolve `add-check` for the `add-bundle` activity. Run `critx-workflow add check` and `critx-workflow add bundle`, then examine the frozen handoff offline with `critx-cert verify add-bundle.json --reader critx.add-bundle/2 --input inventory.json` (`CX-ADD-BUNDLE-GATE`). Report affected goals in development. Require current results for candidate goals or deferrals and for all shipped claims at release.
 
 ## 7. Formal proofs and execution evidence
 
@@ -66,9 +66,9 @@ For consequential or severe changes, challenge the GSN goal and plan before disp
 - Run guarded Kani or CBMC harnesses against production code. Check `kani::cover!` reachability for Rust and separate CBMC coverage goals for C and supported C++. Require passing property and unwinding assertions. Distinguish property failure, insufficient unwinding, timeout and resource exhaustion (CX-VERIFY-CLAIM, CX-VERIFY-RUN). Preserve mandatory Kani coverage under CX-VERIFY-SCOPE.
 - For Lean, run `lake build` and check `#print axioms` for each theorem. Allow only `propext`, `Classical.choice`, `Quot.sound` and the native-computation axiom for listed `native_decide` uses on finite enumerations. Reject `sorryAx` and any unlisted axiom (CX-VERIFY-CLEAN). Transferring a model theorem to C, C++ or Rust at `V5` requires exhaustive mechanical agreement, including encodings and rejections. Samples support `V2` or `V3` for systematic input classes. Untied models are documentation (CX-VERIFY-TIE).
 - For deductive proofs, trace ACSL contracts and Frama-C WP or SMT obligations to the production source. Check the preconditions and every required outcome. An unknown result leaves the obligation open (CX-VERIFY-INTENT, CX-VERIFY-CLAIM).
-- Examine frozen `critx-proof-receipt/1` records separately from independent `critx.verification-recipe/1` replay. Check installed capabilities before crediting either result (CX-ADD-SEPARATION, `GAPS.md` row 12).
-- Compare the required environment with the measured one. A simulation leaves a required bench or device check open (CX-VERIFY-TARGET). For distinct binaries, inspect paired traces, probe isolation and timing budgets (CX-VERIFY-EQUIV). Check `critx-cert capabilities` for both readers before crediting automated examination (`GAPS.md` row 12).
-- **Freshness and incremental scope (`CX-VERIFY-FRESH`, `CX-VERIFY-INCREMENTAL`):** Bind proof artifacts to the exact input digests they cover and re-verify affected harnesses when covered code, harnesses, dependencies, flags, bounds, or tool pins change (`GAPS.md` row 5).
+- Examine frozen `critx-proof-receipt/1` records separately from independent `critx.verification-recipe/1` replay. Check installed capabilities before crediting either result (CX-ADD-SEPARATION).
+- Compare the required environment with the measured one. A simulation leaves a required bench or device check open (CX-VERIFY-TARGET). For distinct binaries, inspect paired traces, probe isolation and timing budgets (CX-VERIFY-EQUIV). Check `critx-cert capabilities` for both readers before crediting automated examination.
+- Bind proof artifacts to the exact input digests they cover and re-verify affected harnesses when covered code, harnesses, dependencies, flags, bounds, or tool pins change (`CX-VERIFY-FRESH`, `CX-VERIFY-INCREMENTAL`).
 
 ## 8. Review-only rules (29) and proportionality
 
@@ -83,6 +83,8 @@ Inspect these rules directly during code or design review, including existing im
 
 Check `git diff --stat` against `AoU-1`, `AoU-4`, and `AoU-6` to confirm the change adds no speculative local-adversary defenses, extra lock layers, or verification ceremony outside scope.
 
-## Result discipline and gaps
+## Examination boundary
 
-Keep failed, refused, and unrun checks distinct; a missing or skipped check is unexamined, never a pass. Check `GAPS.md` before claiming automated coverage for any rule whose tool check is still open or partial. Passing checks describe only the examined bytes and never grant owner acceptance or release authorization.
+In the guidelines repository, run `python3 ci/verify_sources.py` with Python 3.11 or later to check the source receipt. See `evidence/gaps.md` for the scope of offline examination and the evidence required from hosted jobs, consumers and reviewers.
+
+Distinguish failures and refusals from unavailable or skipped checks, which remain unexamined. Passing checks describe only the examined bytes and never grant acceptance or release authorization.

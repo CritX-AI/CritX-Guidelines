@@ -46,4 +46,4 @@ Run [affected checks](references/checks.md). Of 75 `CX-*` rules, 46 name a tool 
 
 Use Workflow's `repo-graph brief` for context, `repo-graph overlay` for invariants and `verify --incremental` for changes. See `rules/add.json` for `critx.add-bundle/2`.
 
-Distinguish failures, refusals and unexamined checks. Consult `GAPS.md` before claiming coverage. A pass covers only examined bytes and never authorizes acceptance or publication.
+See `evidence/gaps.md` for offline scope. Report failures, refusals and unexamined checks separately. A pass covers only examined bytes and never authorizes acceptance or publication.

@@ -6,7 +6,7 @@
   "status": "release",
   "source": {
     "document": "CritX development guidelines",
-    "revision": 72
+    "revision": 74
   },
   "upstream": {
     "name": "Microsoft Pragmatic Rust Guidelines",

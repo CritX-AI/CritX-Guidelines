@@ -20,14 +20,13 @@
     {"source": "chapters/maintenance.md", "title": "Maintenance", "slug": "maintenance", "id": "p08-maintenance", "assurance": ["guidelines:G2", "guidelines:CG2"]},
     {"source": "chapters/rollout.md", "title": "Rollout and guideline decisions", "slug": "rollout", "id": "p09-rollout", "assurance": ["guidelines:G2", "guidelines:C2"]},
     {"source": "policies/release.md", "title": "Release policy", "slug": "release-policy", "id": "p10-release-policy", "assurance": ["guidelines:C1", "guidelines:C2", "assurance:AddPolicy"]},
-    {"source": "GAPS.md", "title": "Check gaps", "slug": "gaps", "id": "p11-gaps", "assurance": ["guidelines:G6", "guidelines:C2"]},
     {"source": "chapters/glossary.md", "title": "Glossary", "slug": "glossary", "id": "p99-glossary", "assurance": ["guidelines:G4", "guidelines:G6"]},
     {"source": "LICENSE", "title": "MIT License", "slug": "footer-notices/license", "id": "footer-notice-license"}
   ],
   "groups": [
     {"id": "overview", "label": "Overview", "icon": "compass", "pages": ["p00-index", "p00a-culture", "p01-use-case", "p01a-work-modes", "p99-glossary"]},
     {"id": "implementation", "label": "Implementation", "icon": "code", "pages": ["p03-documentation", "p04-rust", "p04a-scripting", "p04b-configuration", "p04c-diagnostics"]},
-    {"id": "verification", "label": "Verification", "icon": "shield-check", "pages": ["p02-assurance", "p02a-add", "p05-verification", "p06-platforms", "p11-gaps"]},
+    {"id": "verification", "label": "Verification", "icon": "shield-check", "pages": ["p02-assurance", "p02a-add", "p05-verification", "p06-platforms"]},
     {"id": "lifecycle", "label": "Lifecycle", "icon": "git-branch", "pages": ["p07-enforcement", "p08-maintenance", "p09-rollout", "p10-release-policy"]}
   ],
   "supplementary_roots": [],

@@ -66,7 +66,6 @@ Use the [strength records](verification.json) to select evidence for each claim.
 - [Assurance-driven design](chapters/assurance-driven-design.md). Apply [Foundation's design model](https://critx.ai/foundation/assurance-driven-design/) and the `CX-ADD-*` rules to state falsifiable claims, challenge assumptions, and examine the repository handoff offline.
 - [Formal verification](chapters/verification.md). Select a proof method by language, check its bounds and assumptions, and separate offline receipt examination from independent replay.
 - [Cross-platform code and testing](chapters/platforms.md). Plan native suites for each supported target and verify execution environments, target measurements, and instrumentation equivalence.
-- [Check gaps](GAPS.md). Review checks that still need implementation, execution, or human review.
 
 ### Lifecycle
 
@@ -91,9 +90,11 @@ The template runs `critx-cert` (`0.3.0`) offline to compare `nextest` discovery 
 
 ## Policy revision
 
-Policy `1.3.0` (source revision 72) aligns the [ADD handoff](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) with version `0.4.0` of `critx-wire` (`CX-ADD-GRAPH-IMPACT`, `CX-ADD-BUNDLE-GATE`). The `critx.add-bundle/2` format separates the observed repository graph (`critx.repo-graph/2`) from its optional architectural overlay (`critx.repo-graph-overlay/1`), and CritX Workflow summarizes the graph in a session brief (`critx.repo-brief/1`). The policy clarifies [when incremental checks can reuse results](rules/trace.json) and extends the [Kani harness requirement](rules/verify.json) to selected ReGen and Workflow kernels (`CX-TRACE-IMPACT`, `CX-VERIFY-SCOPE`).
+Source revision 74 expands the [offline source checks](#verify-sources-and-guide-output) and records the [examination boundary](evidence/gaps.md) alongside the evidence. The normative policy digest remains unchanged.
 
-A [verification recipe](chapters/verification.md#offline-examination-and-independent-replay) (`critx.verification-recipe/1`) specifies the inputs, tool pins, steps, and expected results for independent replay. For [cross-platform and target execution checks](chapters/platforms.md#check-the-execution-environment-and-probe-effects), `CX-VERIFY-TARGET` limits measurement claims to the environment recorded in `critx.target-measurement/1`, and `CX-VERIFY-EQUIV` requires evidence of binary identity or behavioral equivalence in `critx.instrumentation-equivalence/1` before an instrumented run can support a claim about the shipped binary.
+Policy `1.3.0` aligns the [ADD handoff](chapters/assurance-driven-design.md#enforcing-the-repository-handoff) with version `0.4.0` of `critx-wire` (`CX-ADD-GRAPH-IMPACT`, `CX-ADD-BUNDLE-GATE`). The `critx.add-bundle/2` format separates the observed repository graph (`critx.repo-graph/2`) from its optional architectural overlay (`critx.repo-graph-overlay/1`), and CritX Workflow summarizes the graph in a session brief (`critx.repo-brief/1`). The policy clarifies [when incremental checks can reuse results](rules/trace.json) and extends the [Kani harness requirement](rules/verify.json) to selected ReGen and Workflow kernels (`CX-TRACE-IMPACT`, `CX-VERIFY-SCOPE`).
+
+A [verification recipe](chapters/verification.md#offline-examination-and-independent-replay) (`critx.verification-recipe/1`) specifies the inputs, tool pins, steps, and expected results for independent replay. For [cross-platform and target execution checks](chapters/platforms.md#check-the-execution-environment-and-probe-effects), `CX-VERIFY-TARGET` limits measurement claims to the environment recorded in `critx.target-measurement/1`, and `CX-VERIFY-EQUIV` requires evidence of binary identity or behavioral equivalence in `critx.instrumentation-equivalence/1` before an instrumented run can support a claim about the shipped binary. Under `CX-TEST-CI-ENV`, deterministic build, rendering, link, and script checks remain gating in CI while [live UI and browser diagnostics](chapters/platforms.md#separate-ui-and-browser-diagnostics-in-ci) run in a separate, informational job.
 
 Under [assurance-driven design](chapters/assurance-driven-design.md) (`G13`), identify an observation that would overturn the design before consequential or severe implementation. Use ReGen to keep projections tied to their sources, CritX Workflow to coordinate checks, and CritX CERT to examine frozen evidence offline.
 
@@ -105,19 +106,26 @@ The policy applies to both existing and new implementations, including how they 
 
 The [release policy](policies/release.md) limits routine pushes to private remotes. A named public contribution flow covers only its branch or fork push and pull request, never a default-branch landing. The owner may acknowledge release operations individually or in a named batch, either in the conversation driving the work or in a recorded release authorization; an unfinished batch resumes in a later session while its bytes and destinations still match and the owner has not withdrawn permission.
 
-The [decision records](decisions.json) state how the policy resolves each issue, and each policy revision appends a `history` entry listing every changed record and the reason for the change. Verification strengths and release-type activities in the [Assurance chapter](chapters/assurance.md) render from [verification records](verification.json); check IDs identify catalog checks a runner must resolve, so consult [check gaps and targets](GAPS.md) before assuming a named check is implemented or has run.
+The [decision records](decisions.json) state how the policy resolves each issue, and each policy revision appends a `history` entry listing every changed record and the reason for the change. Verification strengths and release-type activities in the [Assurance chapter](chapters/assurance.md) render from [verification records](verification.json). Resolve check IDs in the runner's trusted catalog and verify the results for the selected inputs and targets before crediting a check.
 
 ## Build from source
 
-Use a [ReGen](https://github.com/CritX-AI/ReGen) 2.2.0 source checkout at `../ReGen`. The build accepts a full reviewed commit in `REGEN_COMMIT` for pre-publication builds and defaults to the tag `v2.2.0`. It requires Rust 1.100.1 and Cargo's bin directory on `PATH`.
+Install [ReGen](https://regen.critx.ai/) 2.2.0 from [crates.io](https://crates.io/crates/regen-cli/2.2.0) with Rust 1.100.1 and Cargo's bin directory on `PATH`.
 
 ```sh
 rustup toolchain install 1.100.1 --profile minimal
-git -C ../ReGen checkout --detach "${REGEN_COMMIT:-v2.2.0}"
-cargo +1.100.1 install --locked --path ../ReGen/crates/regen-cli
+cargo +1.100.1 install regen-cli --version "=2.2.0" --locked
 ```
 
-Build the guide from the repository root:
+If Cargo has cached the ReGen crate, registry index and locked dependencies, add `--offline` to the installation command.
+
+To build the guide with the [Linux container](https://regen.critx.ai/guide/start/#run-the-container), run Docker from the repository root.
+
+```sh
+docker run --rm --network=none --user "$(id -u):$(id -g)" -v "$PWD:/work" ghcr.io/critx-ai/regen:v2.2.0 run --root .
+```
+
+After installing ReGen with Cargo, build the guide from the repository root.
 
 ```sh
 regen run --root .
@@ -127,7 +135,9 @@ ReGen reads the current records and renders the guide offline with the [componen
 
 ## Verify sources and guide output
 
-Run `python3 ci/verify_sources.py` from the repository root with Python 3.10 or later. It checks the [offline receipt](evidence/source-verification.json) against the local Microsoft text, cited heading anchors, MIT notice, definition IDs, and [frozen 1.2.0 criteria](cert/baseline-1.2.0-policy.json). The verifier uses the governing policy's Microsoft commit identifier and runs offline.
+Run `python3 ci/verify_sources.py` from the repository root with Python 3.11 or later. The verifier recomputes the [offline receipt](evidence/source-verification.json) from local sources. It checks the Microsoft commit and text digest against the [frozen 1.2.0 criteria](cert/baseline-1.2.0-policy.json), verifies the MIT notice and resolves each rule to its [group or individual decision](upstream/decisions.json). Of the 90 pinned rules, 23 have individual entries and 67 inherit their group's decision by heading.
+
+The verifier checks definition IDs, citations, explicit glossary links and rule verification methods. It parses the workspace lint tables and resolves profile checks to activities. Each activity must name at least one catalog check and specify a valid obligation, scope and freshness for each release type. The [examination boundary](evidence/gaps.md) identifies the results that require hosted jobs, consumer runs or human review.
 
 Policy `1.3.0` preserves all 30 criteria with updated version and status expectations, then adds `prefix-add` for [the new rule family](rules/add.json). The schema digest covers the sorted, compact JSON map from role to path and file SHA-256; only the [rules schema](schema/rules.schema.json) changed.
 
@@ -135,9 +145,14 @@ Use `python3 ci/verify_sources.py --guide public` to compare every file with two
 
 ## Examine the bound sources
 
-Reading the [assessment](evidence/assessment.json) or building the guide requires no examiner. To run the examination commands below, install `critx-cert` from [CritX CERT](https://critx.ai/cert) and point `EVIDENCE_EXAMINER` to it. Without the pinned CLI, report the bound sources as unexamined.
+Install [CritX CERT](https://critx.ai/cert) 0.3.0 from [crates.io](https://crates.io/crates/critx-cert/0.3.0) with the features used for the [assessment](evidence/assessment.json). This version supports `0.2.x` and `0.3.x` contract readers.
 
-Examiner: CritX CERT 0.3.0 (compatible with `0.2.x` and `0.3.x` contract readers), built with `cli,mcp,review-graph,archive,db-snapshots,transformation-receipts`.
+```sh
+cargo +1.100.1 install critx-cert --version "=0.3.0" --locked --features cli,mcp,review-graph,archive,db-snapshots,transformation-receipts
+EVIDENCE_EXAMINER="$(command -v critx-cert)"
+```
+
+Run both checks from the repository root.
 
 ```sh
 "$EVIDENCE_EXAMINER" assess guidelines.json --input cert-input.json --reader critx.guidelines/2 --policy cert/policy.json --view baseline:guidelines.json=cert-input.json --format json
@@ -148,11 +163,11 @@ Examiner: CritX CERT 0.3.0 (compatible with `0.2.x` and `0.3.x` contract readers
 
 Read the objection and follow the challenged inference before using the result. For example, two local builds can agree without establishing that the delivered guide matches either build.
 
-These examinations neither run the checks in a consuming repository nor grant acceptance or release authority.
+Reading the assessment or building the guide requires no examiner. Without the pinned CLI, report the bound sources as unexamined. These examinations neither run the checks in a consuming repository nor grant acceptance or release authority.
 
 ## Rebind after a reviewed change
 
-Without the pinned examiner, never renew `evidence/` or rebind `cert-input.json`; report the change as unexamined.
+Without the pinned examiner, leave the assessment, double-build comparison and `cert-input.json` unchanged. Report the bound sources as unexamined.
 
 The two commands above evaluate a proposed policy on its own terms rather than proving it preserves the governing policy. When reviewing a policy change, bind the governing base inventory via `--view baseline:guidelines.json=BASE_INVENTORY` and the governing policy bytes as a separate key via `--policy BASE_POLICY_KEY`. Supply planned version or upstream-pin expectations independently instead of copying them from the proposal, and inspect obligation changes before adoption; a proposal cannot clear a base obligation by deleting it.
 
@@ -162,13 +177,13 @@ After reviewing changes to the offline checks or their inputs, regenerate the so
 
 To renew directly with the pinned examiner, use the same order as the maintainer command below. Keep Sn6, Sn7 and Sn8 attached to G2, G6, CG1 and CG2 while detaching Sn3 through Sn5, then reattach Sn3 through Sn5 in the final case. Recompute each selected file's byte length and SHA-256, excluding the assessment and double-build comparison under renewal. Save the passing `assess` JSON as `evidence/assessment.json`, then compare the guide with the two exports. Record the compared paths, sizes, digests, tool identity and assessment digest in `evidence/double-build.json`. Attach the solutions, advance the case revision, restore both evidence entries, rebind the final inventory and repeat both examinations.
 
-Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) checkout with its locked dependencies.
+Build the maintainer command in a [CritX Workflow](https://critx.ai/workflow) 0.2.0 checkout with the `guidelines-evidence` feature and locked dependencies.
 
 ```sh
 cargo build --locked --offline -p critx-workflow --no-default-features --features guidelines-evidence --bin critx-guidelines-evidence
 ```
 
-Add the directory containing the built command to `PATH`, and from the Guidelines checkout set `REVISION` to the reviewed commit while leaving the preceding case, inventory, assessment, and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to resolved absolute paths to regular executable files outside the export (for example via `readlink -f`, not symlinks), because `critx-guidelines-evidence` rejects symlinks for `--examiner` and `--regen`. Set `EXAMINER_SHA256` and `REGEN_SHA256` to their expected SHA-256 digests from the trusted build records, and set `REGEN_COMMIT` to the full [ReGen build](#build-from-source) commit or the exact tag (`v2.2.0`) for a tagged build.
+Add the directory containing the built command to `PATH`, and from the Guidelines checkout set `REVISION` to the reviewed commit while leaving the preceding case, inventory, assessment, and double-build comparison intact. Set `EVIDENCE_EXAMINER` and `REGEN` to resolved absolute paths to regular executable files outside the export (for example via `readlink -f`, not symlinks), because `critx-guidelines-evidence` rejects symlinks for `--examiner` and `--regen`. Set `EXAMINER_SHA256` and `REGEN_SHA256` to their expected SHA-256 digests from the trusted build records, and set `REGEN_COMMIT` to `v2.2.0` for the [ReGen release installed from crates.io](#build-from-source).
 
 ```bash
 set -eo pipefail

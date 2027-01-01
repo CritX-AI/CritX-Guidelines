@@ -34,7 +34,7 @@ rules-trace
 
 ## Drift checks
 
-Run these checks in repository CI wherever the underlying tool exists; any missing check remains a documented gap, never a pass (see [`GAPS.md`](../GAPS.md)).
+Run the applicable drift checks in repository CI. Report unavailable or skipped checks as unexamined.
 
 1. Compare each cited interface digest against the generated interface, listing affected pages whenever a command, MCP tool, or schema changes.
 2. Compare cited digests against the exact bytes in the active baseline, run, or delivery view because one logical path can resolve to different bytes across views.

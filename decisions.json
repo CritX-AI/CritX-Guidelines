@@ -80,7 +80,7 @@
       "id": "D-OPEN-12",
       "state": "closed",
       "decision": "Support and CI follow the tested environments",
-      "resolution": "The tested versions are the minimum supported versions. Raise them with runner upgrades, without backports or support for older Windows or macOS releases. Use one CI template to match the native suites and tested environments. When no hosted image matches the tested OS generation, choose the nearest image for the same target and architecture, including Windows x64, and document each difference. For this release, private and public repositories run CI only for targets requested through a CI branch or manual dispatch. Run every release-blocking target for each release candidate. Only enrolled native runs support platform claims."
+      "resolution": "The tested versions are the minimum supported versions. Raise them with runner upgrades, without backports or support for older Windows or macOS releases. Use one CI template to match the native suites and tested environments. When no hosted image matches the tested OS generation, choose the nearest image for the same target and architecture, including Windows x64, and document each difference. For this release, private and public repositories run CI only for targets requested through a CI branch or manual dispatch. Run every release-blocking target for each release candidate. Only enrolled native runs support platform claims. Within the native-suite boundary of CX-TEST-CI-ENV, deterministic build, rendering, link, and script checks stay gating in CI. Live UI and browser-engine diagnostics run in a separate, informational CI job rather than inside native target suite jobs, reporting warnings without blocking native suites."
     },
     {
       "id": "D-OPEN-13",
@@ -646,6 +646,52 @@
         {"id": "evidence/double-build.json", "by": ["record the comparison of two clean guide builds"]},
         {"id": "assurance-case.json", "by": ["link the case to its predecessor and the renewed evidence for source revision 72"]},
         {"id": "cert-input.json", "by": ["bind the reviewed sources, case and evidence"]}
+      ]
+    },
+    {
+      "revision": 73,
+      "summary": "Source revision 73 clarifies separated, informational UI and browser CI diagnostics in chapters/platforms.md and D-OPEN-12 under the native-suite boundary of CX-TEST-CI-ENV while keeping deterministic build, rendering, link, and script checks gating. Normative rule obligations, policy_sha256, examiner criteria, and profile versions remain unchanged.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["advance the source revision within policy 1.3.0"]},
+        {"id": "D-OPEN-12", "by": ["owner", "clarify how CX-TEST-CI-ENV's native-suite boundary separates gating deterministic checks from an informational UI and browser CI job"]},
+        {"id": "chapters/platforms.md", "by": ["owner", "D-OPEN-12", "clarify why live UI and browser diagnostics run in a separate informational CI job and state claim-bounded reporting"]},
+        {"id": "README.md", "by": ["identify source revision 73 and clarify separated informational UI and browser CI diagnostics"]},
+        {"id": "decisions.json", "by": ["record the causes of revision 73"]},
+        {"id": "evidence/source-verification.json", "by": ["bind the revision 73 index and policy records"]},
+        {"id": "evidence/assessment.json", "by": ["assess the sources with the solutions under renewal detached"]},
+        {"id": "evidence/double-build.json", "by": ["record the comparison of two clean guide builds"]},
+        {"id": "assurance-case.json", "by": ["link the case to its predecessor and the renewed evidence for source revision 73"]},
+        {"id": "cert-input.json", "by": ["bind the reviewed sources, case and evidence"]}
+      ]
+    },
+    {
+      "revision": 74,
+      "summary": "Move the examination boundary out of the rendered guide to evidence/gaps.md. Extend ci/verify_sources.py to resolve Microsoft rule dispositions, glossary links, policy citations and profile references, parse workspace lints and check every activity and rule verification method. The normative policy digest remains unchanged.",
+      "changes": [
+        {"id": "guidelines.json", "by": ["advance the source revision within policy 1.3.0"]},
+        {"id": "evidence/gaps.md", "by": ["replace the former guide chapter with the offline examination boundary and external evidence requirements"]},
+        {"id": "docs/guide-pages.json", "by": ["remove the evidence record from the rendered pages and verification group"]},
+        {"id": "chapters/index.md", "by": ["align chapter navigation with the guide selection"]},
+        {"id": "chapters/culture.md", "by": ["identify the scope of each automated verdict"]},
+        {"id": "chapters/work-modes.md", "by": ["report trace links the checker did not inspect"]},
+        {"id": "chapters/assurance.md", "by": ["check report mappings and target support in the trusted catalog"]},
+        {"id": "chapters/assurance-driven-design.md", "by": ["verify reader support for the consumer handoff"]},
+        {"id": "chapters/documentation.md", "by": ["report unavailable drift checks as unexamined"]},
+        {"id": "chapters/platforms.md", "by": ["limit lint evidence to the tested targets and features"]},
+        {"id": "chapters/enforcement.md", "by": ["distinguish recorded results from unrun checks"]},
+        {"id": "chapters/maintenance.md", "by": ["retain base obligations and report unexamined comparisons"]},
+        {"id": "chapters/rollout.md", "by": ["report unavailable checks in the pilot"]},
+        {"id": "regen/site/agents.txt", "by": ["state the tool and reader checks in the agent edition"]},
+        {"id": "README.md", "by": ["document Python 3.11 and the scope of offline verification"]},
+        {"id": "AGENTS.md", "by": ["distinguish the source receipt from post-review examination"]},
+        {"id": "skills/critx-guidelines/SKILL.md", "by": ["locate the examination boundary alongside the evidence"]},
+        {"id": "skills/critx-guidelines/references/lookup.md", "by": ["index the offline examination boundary"]},
+        {"id": "skills/critx-guidelines/references/checks.md", "by": ["separate repository checks from consumer evidence"]},
+        {"id": "ci/verify_sources.py", "by": ["resolve the full upstream rule partition and policy references", "check parsed lint settings, profiles, activity columns and rule verification methods"]},
+        {"id": "ci/test_verify_sources.py", "by": ["exercise missing mappings, unknown references, weakened lints and invalid verification records"]},
+        {"id": "decisions.json", "by": ["record the causes of revision 74"]},
+        {"id": "evidence/source-verification.json", "by": ["bind the expanded verifier and its revision 74 inputs"]},
+        {"id": "assurance-case.json", "by": ["link the revised index and source receipt and state the offline examination boundary"]}
       ]
     }
   ]

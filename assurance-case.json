@@ -6,8 +6,8 @@
     "subject": "The CritX development guidelines, version 1.3.0, as bound by cert-input.json",
     "root_goal": "G1",
     "revision": {
-      "number": 143,
-      "predecessor_sha256": "sha256:eb5c5b4dcef6a6beb903677dfd290e9f9ef5cdd30e0b53ccd8981a2afa5ba5b6"
+      "number": 159,
+      "predecessor_sha256": "sha256:5807a3afedfb86c092ed7a4ee3072cdb765278ddf0d04f99806263f3d2466d14"
     },
     "modules": []
   },
@@ -48,7 +48,7 @@
     {
       "id": "C2",
       "kind": "context",
-      "statement": "The build comparison covers the complete local output, including agent text and assets. Semantic fidelity, published bytes, consumer catalog coverage and consumer target verification campaigns remain outside this examination (GAPS.md, rows 2, 11 and 12).",
+      "statement": "The build comparison covers the complete local guide, including agent text and assets. The examination boundary in evidence/gaps.md distinguishes these local results from hosted CI, deployed bytes, consumer campaigns, physical qualification and human review.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false
@@ -95,13 +95,13 @@
     {
       "id": "Sn6",
       "kind": "solution",
-      "statement": "The revision 72 index identifies the Microsoft commit, text digest, source and notice and lists the policy records and chapters.",
+      "statement": "The revision 74 index identifies the Microsoft commit, text digest, source and notice and lists the policy records, profiles, workspace lints, chapters and release policy.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "guidelines.json",
-        "sha256": "sha256:135dda57cae55374780e9c655e6833ee8e3161cda2ec39bcc7f16d99b67d3840",
+        "sha256": "sha256:0a156b1abb145b3c1f7e73be6a9acef79eebf6b673f836b08137da4971c9a753",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -155,17 +155,17 @@
     {
       "id": "Sn7",
       "kind": "solution",
-      "statement": "ci/verify_sources.py finds 188 distinct IDs across goals, assumptions of use, justification classes, verification levels, activities, decisions, glossary domains and entries, and all rules. It checks the three release type IDs for uniqueness separately.",
+      "statement": "For source revision 74, ci/verify_sources.py finds 188 distinct definition IDs and checks the three release type IDs separately. It resolves policy citations, goal references and 83 explicit glossary links. The verifier checks 12 Rust lints, 20 Clippy lints, one Cargo lint and one binary-only Clippy adjustment. It also checks four profiles, 16 activities and verification methods for all 75 rules.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:1d89e7a7e933ff393e8fbf1b72b85a06894b18252a46d82553753ba8618e8bad",
+        "sha256": "sha256:b768453090e597ad4636b866f704bb277562e3e9d435f113688c64b0e2b1089e",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
-        "property": "The commit pins agree, the Microsoft text and MIT notice match their digests and all 25 cited anchors resolve. Each ID population is internally unique."
+        "property": "The commit pins agree and the Microsoft text and MIT notice match their digests. Each of the 90 rule anchors belongs to one group. The adoption record names 23 rules individually and assigns 67 by heading."
       }
     },
     {
@@ -177,7 +177,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/source-verification.json",
-        "sha256": "sha256:1d89e7a7e933ff393e8fbf1b72b85a06894b18252a46d82553753ba8618e8bad",
+        "sha256": "sha256:b768453090e597ad4636b866f704bb277562e3e9d435f113688c64b0e2b1089e",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -193,7 +193,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:0b6171a17243d5a84fce50993be6cdc42d3c9573e91d53aad2c64abd3f9e9659",
+        "sha256": "sha256:168e147b0f57ccb8c3b6f98caad87d3ddffd124378749e3f446e805498bf1fa3",
         "kind": "observed",
         "dimension": "schema_validated",
         "class": "technical_check",
@@ -209,7 +209,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/assessment.json",
-        "sha256": "sha256:0b6171a17243d5a84fce50993be6cdc42d3c9573e91d53aad2c64abd3f9e9659",
+        "sha256": "sha256:168e147b0f57ccb8c3b6f98caad87d3ddffd124378749e3f446e805498bf1fa3",
         "kind": "observed",
         "dimension": "evidence_linked",
         "class": "technical_check",
@@ -225,7 +225,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "evidence/double-build.json",
-        "sha256": "sha256:2021b968c61fedbfbb777e379b56a2186d16125c03b1e5f8e4197d5cf801badd",
+        "sha256": "sha256:ded517c4828547246c4ff1ab72a595598e20e2ba7170a34f3505b43b17e68bb9",
         "kind": "observed",
         "dimension": "observed_execution",
         "class": "technical_check",
@@ -235,7 +235,7 @@
     {
       "id": "G6",
       "kind": "goal",
-      "statement": "Source revision 72 indexes the 1.3.0 goals, rules, verification levels, activities, glossary and chapters. The offline check confirms that the SHA-256-bound records define G13 and its six CX-ADD-* rules and require add-bundle with add-check for candidates and releases.",
+      "statement": "In source revision 74, policy citations, glossary links and profile checks resolve to indexed definitions. The Rust, Clippy and Cargo lint tables and the binary-only Clippy adjustment match the baseline. Each activity specifies catalog checks and release-type obligations, and each rule names a verification method. The six CX-ADD-* rules serve G13. Candidates and releases require add-bundle with add-check.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,

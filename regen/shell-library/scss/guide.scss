@@ -386,8 +386,7 @@ svg {
   }
 }
 
-.icon-btn svg,
-.tool-link svg {
+.icon-btn svg {
   flex: none;
   width: 1.05rem;
   height: 1.05rem;
@@ -851,9 +850,6 @@ svg {
 
 .page-tools {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
   margin-bottom: 1.125rem;
   font-size: 0.8125rem;
 }
@@ -869,25 +865,6 @@ svg {
   color: var(--section-ink);
   font-weight: 600;
   letter-spacing: 0.01em;
-}
-
-.tool-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  color: var(--muted-ink);
-  text-decoration: none;
-  font-weight: 500;
-
-  &:is(:hover, :focus-visible) {
-    border-color: var(--context-ink);
-    background: var(--context-hover);
-    color: var(--context-ink);
-    text-decoration: none;
-  }
 }
 
 .doc-assurance-menu {
@@ -1753,45 +1730,109 @@ pre .tk-prompt {
 
 // 10. Narrow and mobile screens (<= 58rem) ------------------------------------
 
-@media (max-width: 58rem) {
-  // Search occupies a second row in the sticky header.
+@media screen and (max-width: 58rem) {
+  :root {
+    --mobile-brand-row: 3.125rem;
+  }
+
   html {
-    scroll-padding-top: calc(var(--header-height) + 4.5rem);
+    scroll-padding-top: 4.5rem;
+  }
+
+  // Scroll the brand row away and keep the reading controls pinned.
+  .site-header {
+    top: calc(-1 * var(--mobile-brand-row));
+
+    &:has(.brand-link:focus-visible, .repository-link:focus-visible) {
+      top: 0;
+    }
   }
 
   .site-header-inner {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
+    padding-block: 0.35rem;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .header-controls {
+    display: contents;
   }
 
   .brand-link {
+    order: 1;
     flex: 1 1 0;
+    min-height: 2.75rem;
     gap: 0.5rem;
     margin-inline-end: auto;
   }
 
+  .brand-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
   .brand-title {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
+    font-size: 1rem;
+  }
+
+  .repository-link {
+    order: 2;
+  }
+
+  .repository-link,
+  .reading-options > summary.icon-btn {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
   }
 
   .guide-search {
     order: 3;
-    flex: 1 1 100%;
+    flex: 1 1 calc(100% - 3.25rem);
     max-width: none;
+    position: static;
+  }
+
+  .guide-search-input {
+    min-height: 2.75rem;
+  }
+
+  .reading-options {
+    order: 4;
+    flex: none;
+    position: static;
+  }
+
+  .icon-btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  // Both panels use the full header as their containing block.
+  #search-results,
+  .reading-sheet {
+    max-width: calc(100vw - 2 * var(--page-gutter));
   }
 
   #search-results {
-    width: 100%;
+    inset-inline: var(--page-gutter) auto;
     max-height: min(38rem, calc(100dvh - var(--header-height) - 5rem));
   }
 
-  .guide-shell {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding-bottom: 2.5rem;
+  .reading-options[open] .reading-sheet {
+    inset-inline-end: var(--page-gutter);
+    max-height: min(32rem, calc(100dvh - 5rem));
   }
 
   .guide-sidebar {
@@ -1800,7 +1841,15 @@ pre .tk-prompt {
     position: static;
     max-height: none;
     overflow: visible;
-    padding: 0.875rem 0 0;
+    padding: 0.55rem 0 0;
+  }
+}
+
+@media (max-width: 58rem) {
+  .guide-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-bottom: 2.5rem;
   }
 
   .docs-navigation {
@@ -1884,42 +1933,6 @@ pre .tk-prompt {
 
     td:last-child {
       color: var(--muted-ink);
-    }
-  }
-}
-
-@media (max-width: 30rem) {
-  .icon-btn-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .brand-title {
-    font-size: 0.92rem;
-  }
-}
-
-@media (max-width: 26rem) {
-  .page-tools:has(.doc-assurance-menu) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-
-    .tool-link {
-      width: fit-content;
-      min-height: 2rem;
-    }
-
-    .doc-assurance-menu {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      align-self: start;
     }
   }
 }
