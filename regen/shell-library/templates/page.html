@@ -248,20 +248,8 @@
     {%- endif %}
 
     <main id="content" class="guide-main" tabindex="-1"{% if page.data.terms is defined and page.data.terms %} data-regen-terms-glossary="{{ page.data.terms.glossary }}" data-regen-terms-exclude="{{ page.data.terms.exclude }}"{% endif %}>
+      {%- if page.data.assurance is defined and page.data.assurance | length > 0 %}
       <nav class="page-tools" aria-label="Page tools">
-        <a class="tool-link" href="{{ page.data.source_url }}">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 2v10m-4-4 4 4 4-4M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/>
-          </svg>
-          {% if translation_id is starting_with("footer-notice-") %}Raw text{% else %}Original Markdown{% endif %}
-        </a>
-        <a class="tool-link" href="{{ site_root }}agents/all.txt">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 2h8l4 4v12H4zM12 2v4h4M7 10h6m-6 4h4"/>
-          </svg>
-          Plain-text agent edition
-        </a>
-        {%- if page.data.assurance is defined and page.data.assurance | length > 0 %}
         <details class="doc-assurance-menu">
           <summary>Assurance</summary>
           <ul aria-label="Related assurance claims">
@@ -272,8 +260,8 @@
             {%- endfor %}
           </ul>
         </details>
-        {%- endif %}
       </nav>
+      {%- endif %}
 
       {%- if translation_id == "p06-platforms" %}
       <!-- Ant Design Icons, MIT (see shell notice). -->
@@ -317,7 +305,7 @@
 
       <details class="source-note">
         <summary>Page source and route</summary>
-        <dl>
+        <dl id="regen-documentation-source-path">
           <dt>Source file</dt>
           <dd><a href="{{ page.data.source_url }}">{{ page.data.source }}</a> ({{ page.data.source_bytes }} bytes)</dd>
           <dt>Source SHA-256</dt>
@@ -329,7 +317,7 @@
     </main>
 
     <footer class="guide-footer">
-      <span>© 2026 Jan Toennemann</span>
+      <span>© 2027 Jan Toennemann</span>
       <nav class="guide-footer-links" aria-label="License and notices">
         {%- set license = navigation | filter(attribute="id", value="footer-notice-license") | first %}
         <a href="{{ license.path }}"{% if license.id == translation_id %} aria-current="page"{% endif %}>License (MIT)</a>
