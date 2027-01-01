@@ -74,6 +74,8 @@
     "activities": 16,
     "checked_rules": 75,
     "lints": {
+      "binary_only_clippy": 1,
+      "cargo": 1,
       "clippy": 20,
       "rust": 12,
       "sha256": "54ea43ae05da11c45f1fb2416837a92ceef442fb06cef7b661026c7adc53b041",
@@ -142,9 +144,10 @@
       "classes",
       "decisions",
       "goals",
-      "rules"
+      "rules",
+      "upstream"
     ],
-    "glossary_links": 82,
+    "glossary_links": 83,
     "source_sha256": {
       "chapters/assurance-driven-design.md": "6957603c99c22b3132ea32b86640f68e6b0868b01b4196dc39119781a5221f22",
       "chapters/assurance.md": "b50f87d08829fae9e0f96c4fa4b660144c1987ae1f3215af0372bd8ff44acf1d",
@@ -268,5 +271,5 @@
     ],
     "text_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
   },
-  "verifier_sha256": "3d6a100ea345cc6b74986c8ee445765b60048597b3cdb3768a02963cdc825dd4"
+  "verifier_sha256": "e179bd0f254de0922643fc6f0a3da7a03499404b1515e02674b09ecc31567d2e"
 }

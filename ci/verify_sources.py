@@ -30,7 +30,7 @@ ADD_RULE_IDS = [
 # Match complete IDs, leaving family prefixes such as CX-ADD- and CX-ADD-* intact.
 CITATION = re.compile(
     r"\b(?:(?P<rules>CX-[A-Z0-9-]+)|(?P<assumptions_of_use>AoU-[0-9]+)|(?P<goals>G[0-9]+)"
-    r"|(?P<decisions>D-OPEN-[0-9]+)|(?P<classes>J-[A-Z-]+))\b(?!-)"
+    r"|(?P<decisions>D-OPEN-[0-9]+)|(?P<classes>J-[A-Z-]+)|(?P<upstream>M-[A-Z0-9-]+))\b(?!-)"
 )
 GLOSSARY_LINK = re.compile(r"\[\[([^\[\]|\r\n]*)(?:\|[^\[\]\r\n]*)?\]\]")
 
@@ -196,10 +196,6 @@ def check_upstream(index: dict, policy: dict, rules: dict) -> dict:
     for family in rules.values():
         for rule in family["rules"]:
             cited.update(rule.get("upstream", []))
-    # Tailoring notes and rationales also name rules outside the structured lists.
-    for document in [adoption, *rules.values()]:
-        for field in text_fields(document):
-            cited.update(re.findall(r"\bM-[A-Z0-9-]+", field))
     require(bool(cited), "no upstream references to check")
     for name in sorted(cited):
         require(name in anchors, f"unresolved Microsoft heading #{name[:128]}")
@@ -223,7 +219,7 @@ def collect_ids(rows: list, location: str, seen: dict[str, str]) -> None:
         seen[key] = here
 
 
-def check_ids(rules: dict) -> tuple[dict, dict[str, set[str]]]:
+def check_ids(rules: dict, records: dict) -> tuple[dict, dict[str, set[str]]]:
     groups = {
         "goals.json": ["goals", "assumptions_of_use"],
         "justifications.json": ["classes"],
@@ -236,7 +232,7 @@ def check_ids(rules: dict) -> tuple[dict, dict[str, set[str]]]:
     definitions = {}
     groups.update({name: ["rules"] for name in rules})
     for path, fields in groups.items():
-        document = rules[path] if path in rules else record(Path(path))
+        document = rules[path] if path in rules else records[path]
         for field in fields:
             location = f"{path}#/{field}"
             rows = document[field]
@@ -248,10 +244,18 @@ def check_ids(rules: dict) -> tuple[dict, dict[str, set[str]]]:
     return receipt, definitions
 
 
-def check_references(index: dict, rules: dict, profiles: dict, definitions: dict[str, set[str]]) -> dict:
+def check_references(index: dict, rules: dict, profiles: dict, records: dict,
+                     definitions: dict[str, set[str]]) -> dict:
     def check_citations(path: str, text: str) -> None:
         for match in CITATION.finditer(text):
             require(match[0] in definitions[match.lastgroup], f"{path}: unresolved citation {match[0][:128]}")
+
+    def check_links(path: str, text: str) -> int:
+        count = 0
+        for match in GLOSSARY_LINK.finditer(text):
+            require(match[1] in definitions["entries"], f"{path}: unknown glossary term {match[1][:128]!r}")
+            count += 1
+        return count
 
     for name, family in rules.items():
         for rule in family["rules"]:
@@ -263,7 +267,10 @@ def check_references(index: dict, rules: dict, profiles: dict, definitions: dict
                             f"{name}: {rule['id']}.serves cites unknown goal {str(goal)[:128]}")
 
     adoption = "upstream/decisions.json"
-    for name, document in (rules | profiles | {adoption: record(Path(adoption))}).items():
+    for name, document in (rules | profiles | records | {adoption: record(Path(adoption))}).items():
+        if name == "decisions.json":
+            # History can refer to retired IDs and whole rule families.
+            document = document["decisions"]
         for field in text_fields(document):
             check_citations(name, field)
 
@@ -271,20 +278,20 @@ def check_references(index: dict, rules: dict, profiles: dict, definitions: dict
     require(index["release_policy"] == release.as_posix(), "restore the indexed release policy")
     chapters = indexed_files("chapters/*.md", index["chapters"])
     hashes = {}
-    links = 0
+    entries = records["glossary.json"]["entries"]
+    links = sum(check_links("glossary.json", field) for field in text_fields(entries))
     for path in [*chapters, release]:
         data = read(path)
         text = data.decode("utf-8")
         hashes[path.as_posix()] = digest(data)
         check_citations(path.as_posix(), text)
-        for match in GLOSSARY_LINK.finditer(text):
-            require(match[1] in definitions["entries"], f"{path}: unknown glossary term {match[1][:128]!r}")
-            links += 1
+        links += check_links(path.as_posix(), text)
     return {"glossary_links": links, "citation_namespaces": sorted(CITATION.groupindex), "source_sha256": hashes}
 
 
-def check_add_contract(rules: dict, verification: dict) -> dict:
-    goals = record(Path("goals.json"))["goals"]
+def check_add_contract(rules: dict, records: dict) -> dict:
+    goals = records["goals.json"]["goals"]
+    verification = records["verification.json"]
     require(any(goal["id"] == "G13" and goal.get("title") == "Assurance-driven design" for goal in goals),
             "goals.json: restore G13 (Assurance-driven design)")
     require("rules/add.json" in rules, "restore rules/add.json and its index entry")
@@ -331,10 +338,7 @@ def check_lints(index: dict) -> dict:
     path = Path("lints/workspace-lints.toml")
     require(index["lints"] == path.as_posix(), "restore the indexed workspace lints")
     data = read(path)
-    workspace = tomllib.loads(data.decode("utf-8")).get("workspace")
-    require(isinstance(workspace, dict) and isinstance(workspace.get("lints"), dict),
-            f"{path}: missing workspace.lints")
-    lints = workspace["lints"]
+    document = tomllib.loads(data.decode("utf-8"))
     warn_group = {"level": "warn", "priority": -1}
     baseline = {
         "rust": {
@@ -357,21 +361,41 @@ def check_lints(index: dict) -> dict:
                 "unused_result_ok", "ignore_without_reason", "non_std_lazy_statics",
             ), "warn"),
         },
+        "cargo": {"unused_dependencies": "deny"},
     }
-    for group, settings in baseline.items():
-        table = lints.get(group)
-        require(isinstance(table, dict), f"{path}: missing workspace.lints.{group}")
-        for lint, expected in settings.items():
-            require(canonical(table.get(lint)) == canonical(expected),
-                    f"{path}: restore workspace.lints.{group}.{lint} to {expected!r}")
+    binary_clippy = {"pedantic": {"level": "allow", "priority": -1}}
+    metadata = {"critx-guidelines": {"binary-only": {"lints": {"clippy": binary_clippy}}}}
 
-    # Rust 1.100.1 warns by default. The frozen table leaves this lint implicit.
-    rust = lints["rust"]
-    for lint in ("warnings", "unused", "unused_must_use", "unused-must-use"):
-        require(rust.get(lint, "warn") in ("warn", "deny", "forbid"),
-                f"{path}: {lint} must preserve the unused_must_use warning")
-    return {"sha256": digest(data), "rust": len(baseline["rust"]), "clippy": len(baseline["clippy"]),
-            "unused_must_use": rust.get("unused_must_use", rust.get("unused-must-use", "rustc default (warn)"))}
+    # Rust 1.100.1 warns by default. Admit at most one explicit spelling.
+    unused_must_use = "rustc default (warn)"
+    match document:
+        case {"workspace": {"lints": {"rust": dict() as rust}}}:
+            for lint in ("unused_must_use", "unused-must-use"):
+                if lint in rust:
+                    unused_must_use = rust[lint]
+                    require(unused_must_use in ("warn", "deny", "forbid"),
+                            f"{path}: {lint} must preserve the unused_must_use warning")
+                    baseline["rust"][lint] = unused_must_use
+                    break
+
+    def check_table(table: object, expected: dict, location: str = "") -> None:
+        if not isinstance(table, dict):
+            raise ValueError(f"{path}: restore table {location}")
+        prefix = f"{location}." if location else ""
+        for key in table:
+            require(key in expected, f"{path}: remove unexpected key {prefix + key[:128]!r}")
+        for key, setting in expected.items():
+            name = prefix + key
+            value = table.get(key)
+            if isinstance(setting, dict):
+                check_table(value, setting, name)
+            else:
+                require(type(value) is type(setting) and value == setting,
+                        f"{path}: restore {name} to {setting!r}")
+
+    check_table(document, {"workspace": {"lints": baseline, "metadata": metadata}})
+    return {"sha256": digest(data), **{group: len(settings) for group, settings in baseline.items()},
+            "binary_only_clippy": len(binary_clippy), "unused_must_use": unused_must_use}
 
 
 def check_lints_and_profiles(index: dict, rules: dict, profiles: dict, verification: dict) -> dict:
@@ -423,19 +447,23 @@ def verify_sources() -> bytes:
     policy = check_policy(index)
     rules = {path.as_posix(): record(path) for path in indexed_files("rules/*.json", index["records"]["rules"])}
     profiles = {path.as_posix(): record(path) for path in indexed_files("profiles/*.json", index["profiles"])}
+    records = {}
     for role in ("goals", "justifications", "verification", "decisions", "glossary"):
-        require(index["records"][role] == f"{role}.json", f"guidelines.json: restore the {role}.json binding")
-    ids, definitions = check_ids(rules)
-    verification = record(Path("verification.json"))
+        name = f"{role}.json"
+        require(index["records"][role] == name, f"guidelines.json: restore the {name} binding")
+        records[name] = record(Path(name))
+    ids, definitions = check_ids(rules, records)
+    upstream = check_upstream(index, policy, rules)
+    definitions["upstream"] = set(upstream["resolved_anchors"])
     result = {
         "scope": "Offline checks of policy and schema baselines, Microsoft rule dispositions, IDs, citations, "
                  "glossary links, workspace lints, profiles, activities, rule verification methods and the ADD contract",
         "verifier_sha256": digest(read(Path(__file__))),
         "index_sha256": digest(read(Path("guidelines.json"))),
-        "policy": policy, "ids": ids, "add_contract": check_add_contract(rules, verification),
-        "upstream": check_upstream(index, policy, rules),
-        "references": check_references(index, rules, profiles, definitions),
-        "lints_and_profiles": check_lints_and_profiles(index, rules, profiles, verification),
+        "policy": policy, "ids": ids, "add_contract": check_add_contract(rules, records),
+        "upstream": upstream,
+        "references": check_references(index, rules, profiles, records, definitions),
+        "lints_and_profiles": check_lints_and_profiles(index, rules, profiles, records["verification.json"]),
     }
     return (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
 

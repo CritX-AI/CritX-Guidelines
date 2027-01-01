@@ -81,14 +81,27 @@ class VerifySourcesTests(unittest.TestCase):
                     verify_sources.verify_sources()
 
     def test_unknown_record_references(self) -> None:
-        for path, field, citation in (
-            ("rules/rust.json", "title", "G99"),
-            ("upstream/decisions.json", "summary", "D-OPEN-99"),
-            ("profiles/quick.json", "name", "J-UNKNOWN"),
+        for path, collection, field, citation in (
+            ("rules/rust.json", None, "title", "G99"),
+            ("upstream/decisions.json", None, "summary", "D-OPEN-99"),
+            ("profiles/quick.json", None, "name", "J-UNKNOWN"),
+            ("goals.json", "goals", "statement", "CX-NO-SUCH-RULE"),
+            ("justifications.json", "classes", "example", "M-UNKNOWN"),
+            ("verification.json", "levels", "evidence", "AoU-99"),
+            ("glossary.json", "entries", "definition", "G99"),
+            ("decisions.json", "decisions", "resolution", "D-OPEN-99"),
         ):
-            with self.subTest(citation=citation), edited_record(path) as document:
-                document[field] += f"\n{citation}"
+            with self.subTest(path=path, citation=citation), edited_record(path) as document:
+                row = document[collection][0] if collection else document
+                row[field] += f"\n{citation}"
                 with self.assertRaisesRegex(ValueError, f"unresolved citation {citation}"):
+                    verify_sources.verify_sources()
+
+    def test_unknown_link_in_glossary_definition(self) -> None:
+        for link in ("[[no-such-term]]", "[[no-such-term|GSN argument]]"):
+            with self.subTest(link=link), edited_record("glossary.json") as glossary:
+                glossary["entries"][0]["definition"] += f"\n{link}"
+                with self.assertRaisesRegex(ValueError, "unknown glossary term 'no-such-term'"):
                     verify_sources.verify_sources()
 
     def test_serves_requires_goal_ids(self) -> None:
@@ -103,14 +116,54 @@ class VerifySourcesTests(unittest.TestCase):
         for original, replacement, lint in (
             ('unsafe_code = "forbid"', 'unsafe_code = "deny" # unsafe_code = "forbid"', "unsafe_code"),
             ("[workspace.lints.rust]", '[workspace.lints.rust]\nunused_must_use = "allow"', "unused_must_use"),
+            ("[workspace.lints.rust]", '[workspace.lints.rust]\nunused-must-use = "allow"', "unused-must-use"),
             ('unwrap_used = "warn"', 'unwrap_used = "allow"', "unwrap_used"),
             ('pedantic = { level = "warn", priority = -1 }', 'pedantic = "warn"', "pedantic"),
             ('todo = "deny"', "", "todo"),
+            ('unused_dependencies = "deny"', "", "unused_dependencies"),
+            ('unused_dependencies = "deny"', 'unused_dependencies = "warn"', "unused_dependencies"),
+            ('pedantic = { level = "allow", priority = -1 }', "", "pedantic"),
+            ('pedantic = { level = "allow", priority = -1 }',
+             'pedantic = { level = "allow", priority = 1 }', "pedantic"),
         ):
             data = source.replace(original.encode(), replacement.encode())
-            with self.subTest(lint=lint), edited_source(path, data):
+            with self.subTest(lint=lint, replacement=replacement), edited_source(path, data):
                 with self.assertRaisesRegex(ValueError, lint):
                     verify_sources.verify_sources()
+
+    def test_unexpected_lint_tables_and_overrides(self) -> None:
+        path = "lints/workspace-lints.toml"
+        source = verify_sources.read(Path(path))
+        for table, addition, key in (
+            (None, "[extra]", "extra"),
+            (None, "[workspace.lints.other]", "other"),
+            ("workspace.lints.rust", 'unsafe-code = "allow"', "unsafe-code"),
+            ("workspace.lints.rust", 'unused_must_use = "deny"\nunused-must-use = "warn"', "unused-must-use"),
+            ("workspace.lints.clippy", 'all = { level = "allow", priority = 1 }', "all"),
+            ("workspace.lints.clippy", 'restriction = { level = "allow", priority = 1 }', "restriction"),
+            ("workspace.lints.cargo", 'unused-dependencies = "allow"', "unused-dependencies"),
+            ("workspace.metadata.critx-guidelines.binary-only.lints.clippy", 'panic = "allow"', "panic"),
+        ):
+            line = b"\n" + addition.encode()
+            if table:
+                header = f"[{table}]".encode()
+                data = source.replace(header, header + line)
+            else:
+                data = source + line
+            with self.subTest(addition=addition), edited_source(path, data):
+                with self.assertRaisesRegex(ValueError, f"unexpected key .*{key}"):
+                    verify_sources.verify_sources()
+
+    def test_explicit_unused_must_use(self) -> None:
+        path = "lints/workspace-lints.toml"
+        source = verify_sources.read(Path(path))
+        header = b"[workspace.lints.rust]"
+        for key in ("unused_must_use", "unused-must-use"):
+            for level in ("warn", "deny", "forbid"):
+                data = source.replace(header, header + f'\n{key} = "{level}"'.encode())
+                with self.subTest(key=key, level=level), edited_source(path, data):
+                    lints = verify_sources.check_lints({"lints": path})
+                    self.assertEqual(lints["unused_must_use"], level)
 
     def test_profile_requires_activity_id_and_release_type(self) -> None:
         with edited_record("profiles/change.json") as profile:
