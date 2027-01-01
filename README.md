@@ -117,20 +117,15 @@ rustup toolchain install 1.100.1 --profile minimal
 cargo +1.100.1 install regen-cli --version "=2.2.0" --locked
 ```
 
+If Cargo has cached the ReGen crate, registry index and locked dependencies, add `--offline` to the installation command.
+
 To build the guide with the [Linux container](https://regen.critx.ai/guide/start/#run-the-container), run Docker from the repository root.
 
 ```sh
 docker run --rm --network=none --user "$(id -u):$(id -g)" -v "$PWD:/work" ghcr.io/critx-ai/regen:v2.2.0 run --root .
 ```
 
-For an offline installation, use a [ReGen checkout](https://github.com/CritX-AI/ReGen) at `../ReGen` with the locked dependencies cached locally. The checkout defaults to `v2.2.0`. Set `REGEN_COMMIT` to the full SHA when testing a reviewed commit.
-
-```sh
-git -C ../ReGen checkout --detach "${REGEN_COMMIT:-v2.2.0}"
-cargo +1.100.1 install --locked --offline --path ../ReGen/crates/regen-cli
-```
-
-With either Cargo installation, build the guide from the repository root.
+After installing ReGen with Cargo, build the guide from the repository root.
 
 ```sh
 regen run --root .
